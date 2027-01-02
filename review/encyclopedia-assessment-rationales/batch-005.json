@@ -1,0 +1,1994 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-005",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-081",
+      "title": "Water Potential and the Soil-Plant-Atmosphere Continuum",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-081.json",
+      "prompts": [
+        "For \"Water Potential and the Soil-Plant-Atmosphere Continuum\", explain the mechanism behind this objective: Explain water movement through substrate, roots, xylem, leaves, and air using water-potential gradients rather than the vague idea that roots simply pull water upward. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Wet means available\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Diagnose wilting by checking the whole pathway: root-zone water content and EC, root condition, recent irrigation, leaf temperature, light load, VPD, airflow, and the time course of recovery. Adding water without checking oxygen and salinity can worsen an already saturated or saline root zone. Build a verification plan using the lesson's record set (Root-zone state, Atmospheric demand, Plant response). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-081-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain water movement through substrate, roots, xylem, leaves, and air using water-potential gradients rather than the vague idea that roots simply pull water upward.",
+            "Use the lesson mechanism or workflow: Water moves spontaneously from higher water potential to lower water potential. In a hydrated crop, the substrate is usually less negative than the root, xylem, leaf, and evaporating air pathway. The gradient is maintained by evaporation from moist cell walls inside the leaf and diffusion through stomata. Roots do not create an isolated upward pump; they are one hydraulic segment in a continuous pathway.",
+            "Select a discriminating observation or measurement: Root-zone state: Substrate type, water content or mass, matric-potential method if used, EC, temperature, and sampling position.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-081-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Wet means available: Water can be present while oxygen is restricted, salinity is high, or hydraulic contact and uptake are poor.",
+            "Correct it using controlled lesson science: Total water potential may be represented as the sum of solute, pressure, gravitational, and matric components, with the relevant terms depending on the system and scale. A nutrient solution can be physically present yet difficult to acquire when its solute concentration is high. Likewise, a peat or coco substrate can contain substantial water while holding part of it at a matric potential that roots access only slowly.",
+            "Apply the stated transfer limit: Water-potential thresholds from another crop, cultivar, organ, instrument, or time of day are not universal cannabis irrigation triggers. Interpret the value with the complete method and environment.",
+            "Name a measurement that could distinguish the explanations: Atmospheric demand: Canopy air temperature, RH, air VPD, leaf temperature, and airflow condition."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-081-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Diagnose wilting by checking the whole pathway: root-zone water content and EC, root condition, recent irrigation, leaf temperature, light load, VPD, airflow, and the time course of recovery. Adding water without checking oxygen and salinity can worsen an already saturated or saline root zone.",
+            "Record a baseline and the intervention with the same method: Root-zone state: Substrate type, water content or mass, matric-potential method if used, EC, temperature, and sampling position. | Atmospheric demand: Canopy air temperature, RH, air VPD, leaf temperature, and airflow condition. | Plant response: Leaf angle, wilting score, stomatal or gas-exchange measurement if available, and recovery time.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Water-potential thresholds from another crop, cultivar, organ, instrument, or time of day are not universal cannabis irrigation triggers. Interpret the value with the complete method and environment."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Water-potential thresholds from another crop, cultivar, organ, instrument, or time of day are not universal cannabis irrigation triggers. Interpret the value with the complete method and environment.",
+        "Water potential and moisture measurements are method- and location-dependent. A local sensor or container mass cannot establish the hydraulic state of every root or leaf, and visible wilt is not a unique indicator of the underlying limitation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-081-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-081-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-081-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-082",
+      "title": "Transpiration as a Physical and Biological Process",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-082.json",
+      "prompts": [
+        "For \"Transpiration as a Physical and Biological Process\", explain the mechanism behind this objective: Separate the physical diffusion of water vapor from the biological controls that regulate stomata, leaf temperature, and whole-canopy water loss. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Transpiration is just evaporation\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Do not interpret a high irrigation total as proof of productive transpiration. Leaks, evaporation, drainage, and luxury application must be separated from actual plant water use. A crop can also show low water use because of low light, high humidity, cold roots, damaged roots, or stomatal closure. Build a verification plan using the lesson's record set (Environment, Water balance, Canopy). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-082-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate the physical diffusion of water vapor from the biological controls that regulate stomata, leaf temperature, and whole-canopy water loss.",
+            "Use the lesson mechanism or workflow: Transpiration begins with evaporation from wet cell-wall surfaces into internal leaf air spaces, which are commonly treated as nearly saturated. Water vapor then diffuses through stomata and the leaf boundary layer into drier surrounding air. The rate depends on vapor-pressure difference and on stomatal and boundary-layer resistances, not on RH alone.",
+            "Select a discriminating observation or measurement: Environment: Air and leaf temperature, RH, VPD method, PPFD, photoperiod position, and fan state.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-082-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Transpiration is just evaporation: Physical evaporation is regulated by living stomata and the plant hydraulic system.",
+            "Correct it using controlled lesson science: Stomata respond to light, internal carbon dioxide, abscisic acid, leaf water status, temperature, circadian regulation, and other signals. Opening permits CO2 entry for photosynthesis but also increases water loss. Closing conserves water, yet can reduce carbon assimilation and leaf cooling. These responses are dynamic and may differ among leaves within one canopy.",
+            "Apply the stated transfer limit: Whole-crop transpiration cannot be calculated accurately from VPD alone. Robust estimates require canopy conductance, energy balance, leaf area, and system-specific validation.",
+            "Name a measurement that could distinguish the explanations: Water balance: Applied water, collected drainage, substrate mass or water-content change, and interval."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-082-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Do not interpret a high irrigation total as proof of productive transpiration. Leaks, evaporation, drainage, and luxury application must be separated from actual plant water use. A crop can also show low water use because of low light, high humidity, cold roots, damaged roots, or stomatal closure.",
+            "Record a baseline and the intervention with the same method: Environment: Air and leaf temperature, RH, VPD method, PPFD, photoperiod position, and fan state. | Water balance: Applied water, collected drainage, substrate mass or water-content change, and interval. | Canopy: Leaf area proxy, canopy density, cultivar or clone, and developmental stage.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Whole-crop transpiration cannot be calculated accurately from VPD alone. Robust estimates require canopy conductance, energy balance, leaf area, and system-specific validation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press.",
+        "Buckley T.N. (2017). Modeling stomatal conductance. Plant Physiology 174:572-582.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Whole-crop transpiration cannot be calculated accurately from VPD alone. Robust estimates require canopy conductance, energy balance, leaf area, and system-specific validation.",
+        "Container water loss is not identical to plant transpiration unless evaporation and leakage are accounted for. Stomatal and whole-canopy responses vary with genotype, stage, light, roots, and measurement scale, so one water-use target is not universal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-082-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-082-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-082-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-083",
+      "title": "Relative Humidity, Dew Point, and Condensation",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-083.json",
+      "prompts": [
+        "For \"Relative Humidity, Dew Point, and Condensation\", explain the mechanism behind this objective: Use relative humidity and dew point correctly to identify condensation risk on leaves, walls, ducts, and other crop-space surfaces. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"RH below 100% means no condensation\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Calculate dew point from a verified temperature and RH pair, then compare it with the coldest relevant surfaces. Map lights-off transitions, exterior corners, supply-air paths, and the interior of dense canopies rather than trusting one wall sensor. Build a verification plan using the lesson's record set (Air state, Surface state, Transition). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-083-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use relative humidity and dew point correctly to identify condensation risk on leaves, walls, ducts, and other crop-space surfaces.",
+            "Use the lesson mechanism or workflow: Relative humidity is temperature-dependent. Air can contain the same amount of water vapor while RH rises as it cools and falls as it warms. Dew point is tied more directly to vapor content: when a surface temperature drops to or below the local dew point, condensation becomes possible.",
+            "Select a discriminating observation or measurement: Air state: Temperature, RH, calculated dew point, sensor ID, location, and timestamp.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-083-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: RH below 100% means no condensation: A colder surface can reach the dew point while warmer room air remains unsaturated.",
+            "Correct it using controlled lesson science: A room can average below 100% RH and still produce wet leaves. Cold exterior walls, chilled supply air, a night-time canopy, uninsulated pipes, dense flowers, and pockets with weak air mixing may have surface temperatures below the sensor-derived dew point. Condensation is therefore a surface-temperature problem as well as a room-humidity problem.",
+            "Apply the stated transfer limit: Dew-point formulas are approximations and sensor error propagates into the result. Use calibrated measurements and a safety margin when surfaces are close to the calculated dew point.",
+            "Name a measurement that could distinguish the explanations: Surface state: Leaf, flower, wall, duct, pipe, or glazing temperature and measurement method."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-083-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Calculate dew point from a verified temperature and RH pair, then compare it with the coldest relevant surfaces. Map lights-off transitions, exterior corners, supply-air paths, and the interior of dense canopies rather than trusting one wall sensor.",
+            "Record a baseline and the intervention with the same method: Air state: Temperature, RH, calculated dew point, sensor ID, location, and timestamp. | Surface state: Leaf, flower, wall, duct, pipe, or glazing temperature and measurement method. | Transition: Lights, heating, cooling, irrigation, ventilation, and dehumidification status before the event.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Dew-point formulas are approximations and sensor error propagates into the result. Use calibrated measurements and a safety margin when surfaces are close to the calculated dew point."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "University of Massachusetts Extension. Reducing Humidity in the Greenhouse.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Dew-point formulas are approximations and sensor error propagates into the result. Use calibrated measurements and a safety margin when surfaces are close to the calculated dew point.",
+        "Dew-point calculations inherit sensor error and may not represent a distant microclimate. Absence of visible condensation during one inspection does not prove that a surface never crossed dew point earlier or in another canopy zone."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-083-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-083-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-083-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-084",
+      "title": "Saturation Vapor Pressure and Temperature",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-084.json",
+      "prompts": [
+        "For \"Saturation Vapor Pressure and Temperature\", explain the mechanism behind this objective: Calculate saturation vapor pressure consistently and explain why temperature errors change RH, dew-point, and VPD interpretations. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Warm air holds water like a container\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Standardize one approved formula, units, rounding rule, and source-temperature pair across dashboards and logs. Confirm whether a controller reports kPa, hPa, mbar, or another unit before comparing values. Build a verification plan using the lesson's record set (Inputs, Formula, Outputs). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-084-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Calculate saturation vapor pressure consistently and explain why temperature errors change RH, dew-point, and VPD interpretations.",
+            "Use the lesson mechanism or workflow: Saturation vapor pressure rises nonlinearly as temperature rises. A practical horticultural approximation for temperature T in degrees Celsius is e_s(T) = 0.6108 x exp[17.27T/(T + 237.3)], yielding kilopascals over liquid water. Other valid formulas use slightly different constants and temperature ranges, so calculation method must be recorded.",
+            "Select a discriminating observation or measurement: Inputs: Temperature value and unit, RH, exact location, time, and sensor IDs.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-084-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Warm air holds water like a container: The useful relationship is between temperature and equilibrium vapor pressure, not a literal holding capacity.",
+            "Correct it using controlled lesson science: Actual vapor pressure can be estimated as RH/100 x e_s(T_air) when temperature and RH describe the same air parcel. Because e_s changes rapidly with temperature, a small temperature bias changes derived vapor pressure, VPD, and dew point. Mixing an RH reading from one location with temperature from another creates a number that may describe neither location.",
+            "Apply the stated transfer limit: The stated equation is a practical approximation over ordinary cultivation temperatures, not a universal thermodynamic standard for every pressure, ice condition, or extreme temperature.",
+            "Name a measurement that could distinguish the explanations: Formula: Equation, constants, liquid-water or ice convention where relevant, and software version."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-084-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Standardize one approved formula, units, rounding rule, and source-temperature pair across dashboards and logs. Confirm whether a controller reports kPa, hPa, mbar, or another unit before comparing values.",
+            "Record a baseline and the intervention with the same method: Inputs: Temperature value and unit, RH, exact location, time, and sensor IDs. | Formula: Equation, constants, liquid-water or ice convention where relevant, and software version. | Outputs: Saturation vapor pressure, actual vapor pressure, dew point or VPD, units, and rounding.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The stated equation is a practical approximation over ordinary cultivation temperatures, not a universal thermodynamic standard for every pressure, ice condition, or extreme temperature."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Michigan State University Extension (2015). Why Should Greenhouse Growers Pay Attention to Vapor-Pressure Deficit?",
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses."
+      ],
+      "evidenceLimits": [
+        "The stated equation is a practical approximation over ordinary cultivation temperatures, not a universal thermodynamic standard for every pressure, ice condition, or extreme temperature.",
+        "Calculated vapor pressure is only as accurate as the temperature and humidity measurements and the chosen convention. It is a derived atmospheric quantity and does not directly measure plant water status, stomatal behavior, or root-zone water availability."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-084-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-084-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-084-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-085",
+      "title": "Vapor Pressure Deficit: Meaning and Calculation",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-085.json",
+      "prompts": [
+        "For \"Vapor Pressure Deficit: Meaning and Calculation\", explain the mechanism behind this objective: Calculate air VPD and interpret it as one atmospheric driver of water loss rather than a universal crop prescription. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"VPD is the plant's thirst number\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use air VPD to compare room air states and anticipate demand, then validate the interpretation with leaf temperature, substrate water use, plant posture, and disease observations. Keep propagation domes, young seedlings, established vegetative plants, and dense flowering canopies as separate control contexts. Build a verification plan using the lesson's record set (Paired inputs, Calculation, Control context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-085-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Calculate air VPD and interpret it as one atmospheric driver of water loss rather than a universal crop prescription.",
+            "Use the lesson mechanism or workflow: For air temperature T_air and relative humidity RH, air VPD can be estimated as e_s(T_air) x (1 - RH/100). At the same RH, warmer air produces a larger VPD because saturation vapor pressure is higher. At the same temperature, lowering RH increases VPD.",
+            "Select a discriminating observation or measurement: Paired inputs: Canopy air temperature, RH, time, location, and sensor IDs.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-085-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: VPD is the plant's thirst number: It describes an air-state gradient and cannot diagnose root supply or plant water status by itself.",
+            "Correct it using controlled lesson science: VPD is a vapor-pressure difference, not a direct measurement of transpiration, stomatal conductance, plant water status, or disease. Radiation, leaf temperature, boundary-layer conductance, stomatal regulation, root supply, and canopy size determine how strongly a plant responds.",
+            "Apply the stated transfer limit: Published greenhouse VPD ranges are often crop- and system-specific. Cannabis studies remain too limited to support one universal chart across all genotypes, stages, light levels, and facilities.",
+            "Name a measurement that could distinguish the explanations: Calculation: Approved saturation formula, air-VPD equation, units, and software."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-085-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use air VPD to compare room air states and anticipate demand, then validate the interpretation with leaf temperature, substrate water use, plant posture, and disease observations. Keep propagation domes, young seedlings, established vegetative plants, and dense flowering canopies as separate control contexts.",
+            "Record a baseline and the intervention with the same method: Paired inputs: Canopy air temperature, RH, time, location, and sensor IDs. | Calculation: Approved saturation formula, air-VPD equation, units, and software. | Control context: Stage, cultivar, PPFD, irrigation state, canopy density, and CO2 condition.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published greenhouse VPD ranges are often crop- and system-specific. Cannabis studies remain too limited to support one universal chart across all genotypes, stages, light levels, and facilities."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Michigan State University Extension. Water vapor-pressure deficit.",
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Published greenhouse VPD ranges are often crop- and system-specific. Cannabis studies remain too limited to support one universal chart across all genotypes, stages, light levels, and facilities.",
+        "A VPD value does not diagnose drought, calcium transport, disease risk, or stomatal function by itself. Different temperature/RH combinations can yield the same VPD, and leaf VPD can differ substantially from air VPD when leaf temperature diverges from air."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-085-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-085-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-085-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-086",
+      "title": "Air VPD Versus Leaf VPD",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-086.json",
+      "prompts": [
+        "For \"Air VPD Versus Leaf VPD\", explain the mechanism behind this objective: Calculate leaf-to-air VPD using measured leaf temperature and explain when it differs materially from air VPD. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Leaf temperature always equals air temperature\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use representative leaf-temperature measurements when environmental decisions depend on plant demand or condensation risk. Pair each leaf measurement with nearby air temperature and RH, and identify whether the leaf was directly lit, shaded, wet, diseased, or in a strong air stream. Build a verification plan using the lesson's record set (Leaf target, Leaf temperature, Nearby air). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-086-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Calculate leaf-to-air VPD using measured leaf temperature and explain when it differs materially from air VPD.",
+            "Use the lesson mechanism or workflow: A common leaf-VPD estimate is e_s(T_leaf) - [RH/100 x e_s(T_air)]. This treats internal leaf air as saturated at measured leaf temperature and uses the actual vapor pressure of nearby air. If the leaf is warmer than air, leaf VPD exceeds air VPD; if active transpiration or cool radiation keeps it cooler, leaf VPD may be lower.",
+            "Select a discriminating observation or measurement: Leaf target: Plant ID, leaf position, canopy layer, lit or shaded status, and surface condition.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-086-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Leaf temperature always equals air temperature: Radiation, transpiration, airflow, and water status commonly create a difference.",
+            "Correct it using controlled lesson science: Leaf temperature is determined by energy balance. Light and long-wave radiation add energy, while convection and transpiration remove it. Water stress, fan changes, fixture position, leaf angle, and canopy location can therefore change leaf VPD even when a wall-mounted temperature and RH sensor is unchanged.",
+            "Apply the stated transfer limit: Leaf VPD remains an estimate based on assumptions about internal saturation and local air. It is not a direct measurement of stomatal aperture or exact transpiration.",
+            "Name a measurement that could distinguish the explanations: Leaf temperature: Instrument, emissivity setting, distance, angle, spot size, time, and reading."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-086-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use representative leaf-temperature measurements when environmental decisions depend on plant demand or condensation risk. Pair each leaf measurement with nearby air temperature and RH, and identify whether the leaf was directly lit, shaded, wet, diseased, or in a strong air stream.",
+            "Record a baseline and the intervention with the same method: Leaf target: Plant ID, leaf position, canopy layer, lit or shaded status, and surface condition. | Leaf temperature: Instrument, emissivity setting, distance, angle, spot size, time, and reading. | Nearby air: Temperature, RH, sensor ID, shield or aspiration, location, and synchronized time.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Leaf VPD remains an estimate based on assumptions about internal saturation and local air. It is not a direct measurement of stomatal aperture or exact transpiration."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press.",
+        "Grossiord C. et al. (2020). Plant Responses to Rising Vapor Pressure Deficit. New Phytologist 226:1550-1566.",
+        "Cernusak L.A. et al. (2018). Unsaturation of Vapour Pressure Inside Leaves of Two Conifer Species. Scientific Reports 8:7667.",
+        "Shamshiri R.R. et al. (2018). Review of Optimum Temperature, Humidity and Vapour Pressure Deficit for Greenhouse Microclimate Evaluation and Control. International Agrophysics 32:287-302."
+      ],
+      "evidenceLimits": [
+        "Leaf VPD remains an estimate based on assumptions about internal saturation and local air. It is not a direct measurement of stomatal aperture or exact transpiration.",
+        "Leaf-temperature and leaf-VPD estimates are sensitive to instrument geometry and microclimate. A few leaves cannot represent the entire canopy, and calculated leaf VPD still does not directly measure stomatal conductance or tissue water potential."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-086-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-086-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-086-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-087",
+      "title": "Leaf Temperature Measurement",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-087.json",
+      "prompts": [
+        "For \"Leaf Temperature Measurement\", explain the mechanism behind this objective: Collect defensible leaf-temperature data with infrared or contact methods and avoid common targeting, emissivity, and reflection errors. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The laser dot is the measurement spot\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Build a canopy-temperature map using a defined grid and repeated representative leaves. Compare leaf-to-air temperature over time rather than reacting to one isolated reading. Abrupt warm zones can indicate high radiation, weak water supply, poor mixing, or measurement error. Build a verification plan using the lesson's record set (Instrument, Geometry, Plant target). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-087-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Collect defensible leaf-temperature data with infrared or contact methods and avoid common targeting, emissivity, and reflection errors.",
+            "Use the lesson mechanism or workflow: Infrared instruments measure radiation from a field of view, not an invisible point. If the spot includes background, pot, lamp, wall, or multiple leaves, the result is a mixed surface temperature. The leaf must fill the field of view, and the instrument's distance-to-spot specification must be respected.",
+            "Select a discriminating observation or measurement: Instrument: Model, serial number, emissivity, distance-to-spot ratio, calibration or verification date, and lens condition.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-087-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The laser dot is the measurement spot: The dot is an aiming aid; the actual field of view is usually larger.",
+            "Correct it using controlled lesson science: Healthy plant leaves generally have high infrared emissivity, but instrument setting, surface wetness, angle, reflections, sensor-body temperature, and protective windows can affect readings. Contact thermocouples provide an alternative check but can shade, compress, or alter the leaf boundary layer. Method comparison is valuable during setup.",
+            "Apply the stated transfer limit: Instrument specifications and verification procedures are model-specific. Follow the current manual and do not transfer one device's emissivity or distance assumptions to another.",
+            "Name a measurement that could distinguish the explanations: Geometry: Distance, angle, target diameter, leaf fill, and background."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-087-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Build a canopy-temperature map using a defined grid and repeated representative leaves. Compare leaf-to-air temperature over time rather than reacting to one isolated reading. Abrupt warm zones can indicate high radiation, weak water supply, poor mixing, or measurement error.",
+            "Record a baseline and the intervention with the same method: Instrument: Model, serial number, emissivity, distance-to-spot ratio, calibration or verification date, and lens condition. | Geometry: Distance, angle, target diameter, leaf fill, and background. | Plant target: Plant and leaf ID, canopy zone, surface, orientation, and lit or shaded status.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Instrument specifications and verification procedures are model-specific. Follow the current manual and do not transfer one device's emissivity or distance assumptions to another."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Fluke Corporation. 566/568 Infrared Thermometers Users Manual.",
+        "Apogee Instruments. SI-100 Series Infrared Radiometer Owner's Manual.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Instrument specifications and verification procedures are model-specific. Follow the current manual and do not transfer one device's emissivity or distance assumptions to another.",
+        "Infrared surface temperature is not a direct measure of internal leaf temperature or plant stress severity. Reflections, target size, wet surfaces, emissivity assumptions, and spatial selection can bias readings, so comparisons require consistent geometry and context."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-087-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-087-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-087-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-088",
+      "title": "Boundary Layers and Air Movement",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-088.json",
+      "prompts": [
+        "For \"Boundary Layers and Air Movement\", explain the mechanism behind this objective: Explain how leaf size, surface structure, canopy density, and air speed alter heat and vapor exchange at the leaf surface. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"If leaves move, airflow is uniform\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Evaluate air movement with a map, not by standing at the doorway. Use appropriate low-velocity measurement tools, smoke or neutrally buoyant visualization only when safe and uncontaminating, leaf-temperature patterns, and condensation observations. Build a verification plan using the lesson's record set (Fan system, Air map, Canopy). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-088-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how leaf size, surface structure, canopy density, and air speed alter heat and vapor exchange at the leaf surface.",
+            "Use the lesson mechanism or workflow: Air at the leaf surface moves more slowly than the surrounding stream, forming a boundary layer that resists heat, CO2, and water-vapor exchange. Larger leaves, sheltered positions, dense canopies, and low air speed generally support thicker boundary layers; smaller leaves and greater turbulence tend to thin them.",
+            "Select a discriminating observation or measurement: Fan system: Fan IDs, settings, direction, height, oscillation, duty cycle, and maintenance status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-088-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: If leaves move, airflow is uniform: Visible motion at one layer does not describe the canopy interior.",
+            "Correct it using controlled lesson science: Air movement can increase convective heat transfer and boundary-layer conductance, changing leaf temperature and transpiration. The outcome depends on leaf-to-air temperature, VPD, stomatal state, and root supply. A fan can cool a hot leaf, but it can also accelerate water loss or create localized desiccation if the air stream is excessive.",
+            "Apply the stated transfer limit: There is no universal air-speed target for every canopy. Acceptable velocity depends on measurement height, instrument response, plant size, leaf mechanics, environment, and facility geometry.",
+            "Name a measurement that could distinguish the explanations: Air map: Measurement method, grid positions, heights, minimum, median, maximum, and dead zones."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-088-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Evaluate air movement with a map, not by standing at the doorway. Use appropriate low-velocity measurement tools, smoke or neutrally buoyant visualization only when safe and uncontaminating, leaf-temperature patterns, and condensation observations.",
+            "Record a baseline and the intervention with the same method: Fan system: Fan IDs, settings, direction, height, oscillation, duty cycle, and maintenance status. | Air map: Measurement method, grid positions, heights, minimum, median, maximum, and dead zones. | Canopy: Height, density, trellis fill, pruning state, and obstructed aisles.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: There is no universal air-speed target for every canopy. Acceptable velocity depends on measurement height, instrument response, plant size, leaf mechanics, environment, and facility geometry."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press.",
+        "Grossiord C. et al. (2020). Plant Responses to Rising Vapor Pressure Deficit. New Phytologist 226:1550-1566.",
+        "Kittas C. et al. (2010). Canopy Microclimate Gradients in a Greenhouse. Biosystems Engineering 106:58-66.",
+        "Shamshiri R.R. et al. (2018). Review of Optimum Temperature, Humidity and Vapour Pressure Deficit for Greenhouse Microclimate Evaluation and Control. International Agrophysics 32:287-302."
+      ],
+      "evidenceLimits": [
+        "There is no universal air-speed target for every canopy. Acceptable velocity depends on measurement height, instrument response, plant size, leaf mechanics, environment, and facility geometry.",
+        "Boundary-layer thickness is rarely measured directly in production, and a single air-speed reading does not describe turbulence around every leaf. Plant architecture and canopy development can change airflow even when fan settings remain unchanged."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-088-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-088-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-088-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-089",
+      "title": "Canopy Microclimates and Dead Zones",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-089.json",
+      "prompts": [
+        "For \"Canopy Microclimates and Dead Zones\", explain the mechanism behind this objective: Map spatial and temporal differences in temperature, humidity, leaf temperature, airflow, and CO2 within a crop canopy. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The controller reading is the canopy climate\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a repeatable grid with canopy-top, mid-canopy, and lower-canopy points. Log temperature and RH synchronously, add leaf temperature and air movement where risk is high, and compare minimum, median, maximum, and duration outside the accepted envelope. Build a verification plan using the lesson's record set (Map design, Air variables, Plant variables). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-089-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Map spatial and temporal differences in temperature, humidity, leaf temperature, airflow, and CO2 within a crop canopy.",
+            "Use the lesson mechanism or workflow: Leaves release water vapor, absorb radiation, block air streams, and consume CO2 in light. Dense canopies can therefore develop warmer, cooler, wetter, drier, or CO2-depleted pockets even when the room average appears stable. Night transitions can reverse gradients as lights switch off and surfaces cool.",
+            "Select a discriminating observation or measurement: Map design: Room drawing, grid coordinates, heights, sensor IDs, sample interval, and operating state.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-089-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The controller reading is the canopy climate: It describes the sensor location and response, not the full distribution.",
+            "Correct it using controlled lesson science: Dead zones arise from facility geometry and changing crop structure: corners, walls, underside layers, tightly packed plants, dense flowers, blocked returns, short-circuiting supply air, failed fans, and loaded filters. A single control sensor may keep the HVAC system stable while the biological canopy experiences a wider distribution.",
+            "Apply the stated transfer limit: Map resolution should match risk and room scale. Sparse maps can miss small flower-zone pockets; very dense maps can create false confidence if sensors are biased or unsynchronized.",
+            "Name a measurement that could distinguish the explanations: Air variables: Temperature, RH, dew point, VPD, CO2 if used, and air movement."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-089-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a repeatable grid with canopy-top, mid-canopy, and lower-canopy points. Log temperature and RH synchronously, add leaf temperature and air movement where risk is high, and compare minimum, median, maximum, and duration outside the accepted envelope.",
+            "Record a baseline and the intervention with the same method: Map design: Room drawing, grid coordinates, heights, sensor IDs, sample interval, and operating state. | Air variables: Temperature, RH, dew point, VPD, CO2 if used, and air movement. | Plant variables: Leaf temperature, canopy density, wetness, stress, and disease observations.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Map resolution should match risk and room scale. Sparse maps can miss small flower-zone pockets; very dense maps can create false confidence if sensors are biased or unsynchronized."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Kittas C. et al. (2010). Canopy Microclimate Gradients in a Greenhouse. Biosystems Engineering 106:58-66.",
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "University of Massachusetts Extension. Reducing Humidity in the Greenhouse.",
+        "Shamshiri R.R. et al. (2018). Review of Optimum Temperature, Humidity and Vapour Pressure Deficit for Greenhouse Microclimate Evaluation and Control. International Agrophysics 32:287-302."
+      ],
+      "evidenceLimits": [
+        "Map resolution should match risk and room scale. Sparse maps can miss small flower-zone pockets; very dense maps can create false confidence if sensors are biased or unsynchronized.",
+        "Microclimate maps are snapshots unless repeated over representative operating states. Sensor placement can disturb or miss local conditions, and interpolated maps should not imply precision beyond the measured points or their calibration uncertainty."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-089-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-089-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-089-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-090.json",
+      "prompts": [
+        "For \"Root-Zone Moisture and Plant Water Status\", explain the mechanism behind this objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A moisture percentage is universal\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Place multiple sensors where irrigation and roots actually interact, not against container walls or directly under one emitter unless that is the intended sampling zone. Compare sensor trends with pot mass, drainage, root observations, leaf temperature, and plant posture. Build a verification plan using the lesson's record set (Substrate, Sensor, Water status). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-090-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis.",
+            "Use the lesson mechanism or workflow: Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+            "Select a discriminating observation or measurement: Substrate: Batch, composition, bulk density, container geometry, fill method, and age.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-090-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+            "Correct it using controlled lesson science: The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+            "Apply the stated transfer limit: Sensor factory calibrations may be suitable for trend monitoring but not accurate absolute VWC in every cannabis substrate. Validate the actual medium and installation.",
+            "Name a measurement that could distinguish the explanations: Sensor: Technology, model, serial number, calibration equation, position, depth, orientation, and installation date."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-090-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Place multiple sensors where irrigation and roots actually interact, not against container walls or directly under one emitter unless that is the intended sampling zone. Compare sensor trends with pot mass, drainage, root observations, leaf temperature, and plant posture.",
+            "Record a baseline and the intervention with the same method: Substrate: Batch, composition, bulk density, container geometry, fill method, and age. | Sensor: Technology, model, serial number, calibration equation, position, depth, orientation, and installation date. | Water status: VWC, matric potential or mass, temperature, EC context, timestamp, and replicate.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Sensor factory calibrations may be suitable for trend monitoring but not accurate absolute VWC in every cannabis substrate. Validate the actual medium and installation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidenceLimits": [
+        "Sensor factory calibrations may be suitable for trend monitoring but not accurate absolute VWC in every cannabis substrate. Validate the actual medium and installation.",
+        "Moisture sensor output is not universally transferable among substrates or placements. Local readings cannot establish whole-container water availability, and a high water-content value does not prove adequate oxygen, low salinity, or normal root hydraulic function."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-090-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-090-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-090-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-091.json",
+      "prompts": [
+        "For \"Irrigation Volume, Frequency, and Distribution Uniformity\", explain the mechanism behind this objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Equal run time means equal volume\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Before changing nutrient concentration or diagnosing cultivar variation, confirm that plants receive comparable solution. Measure representative emitters from the beginning, middle, and end of lines and from high-risk elevations or pressure zones. Build a verification plan using the lesson's record set (Event design, Delivery test, Uniformity). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-091-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity.",
+            "Use the lesson mechanism or workflow: Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+            "Select a discriminating observation or measurement: Event design: Start time, duration, target volume, pulse count, pause, and trigger logic.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-091-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+            "Correct it using controlled lesson science: An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+            "Apply the stated transfer limit: A DU threshold must be chosen for the actual system and crop risk. Field, greenhouse, drip, ebb-and-flow, and hand-watered systems require different sampling designs.",
+            "Name a measurement that could distinguish the explanations: Delivery test: Emitter or location ID, collected volume, flow rate, pressure condition, and operator."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-091-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Before changing nutrient concentration or diagnosing cultivar variation, confirm that plants receive comparable solution. Measure representative emitters from the beginning, middle, and end of lines and from high-risk elevations or pressure zones.",
+            "Record a baseline and the intervention with the same method: Event design: Start time, duration, target volume, pulse count, pause, and trigger logic. | Delivery test: Emitter or location ID, collected volume, flow rate, pressure condition, and operator. | Uniformity: Mean, lowest-quarter mean, DU calculation, sample count, and acceptance rule.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: A DU threshold must be chosen for the actual system and crop risk. Field, greenhouse, drip, ebb-and-flow, and hand-watered systems require different sampling designs."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "A DU threshold must be chosen for the actual system and crop risk. Field, greenhouse, drip, ebb-and-flow, and hand-watered systems require different sampling designs.",
+        "A distribution-uniformity statistic describes the sampled outlets under the tested operating condition, not every future irrigation. Equal discharge also does not prove identical root-zone wetting because substrate packing, roots, drainage, and container geometry vary."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-091-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-091-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-091-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-092",
+      "title": "Dryback: Measurement, Interpretation, and Limits",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-092.json",
+      "prompts": [
+        "For \"Dryback: Measurement, Interpretation, and Limits\", explain the mechanism behind this objective: Define dryback with explicit units and reference points, then interpret the change without turning an industry shorthand into a universal plant target. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Dryback is always a percentage\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define a standard curve: pre-first irrigation, each post-event peak, last irrigation, lights-off, overnight minimum, and next-day pre-irrigation. Use the same sensor positions and label drainage periods separately. Build a verification plan using the lesson's record set (Definition, Sensor context, Curve). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-092-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Define dryback with explicit units and reference points, then interpret the change without turning an industry shorthand into a universal plant target.",
+            "Use the lesson mechanism or workflow: Dryback is not one standardized number. It may mean loss of container mass, decline in VWC percentage points, relative decline from post-irrigation peak, or movement in matric potential. A report of '20% dryback' is uninterpretable unless the numerator, denominator, units, sensor, start time, and end time are stated.",
+            "Select a discriminating observation or measurement: Definition: Metric, units, start point, end point, formula, and whether change is absolute or relative.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-092-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Dryback is always a percentage: It may be mass, VWC percentage points, relative VWC, or matric potential.",
+            "Correct it using controlled lesson science: The water-content curve reflects plant uptake, surface evaporation, drainage, redistribution, substrate shrinkage, sensor location, and temperature or EC effects on the probe. Early post-irrigation decline may include free drainage, while later decline may more closely reflect crop water use. Treating both segments as one physiological response can mislead.",
+            "Apply the stated transfer limit: Cannabis research does not validate universal dryback percentages for all media, containers, cultivars, and stages. Use controlled trials and publish the full measurement definition.",
+            "Name a measurement that could distinguish the explanations: Sensor context: Calibration, location, substrate, container, EC, and temperature."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-092-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define a standard curve: pre-first irrigation, each post-event peak, last irrigation, lights-off, overnight minimum, and next-day pre-irrigation. Use the same sensor positions and label drainage periods separately.",
+            "Record a baseline and the intervention with the same method: Definition: Metric, units, start point, end point, formula, and whether change is absolute or relative. | Sensor context: Calibration, location, substrate, container, EC, and temperature. | Curve: Post-irrigation peak, drainage segment, daytime slope, overnight slope, and minimum.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis research does not validate universal dryback percentages for all media, containers, cultivars, and stages. Use controlled trials and publish the full measurement definition."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Caplan D., Dixon M., and Zheng Y. (2019). Increasing Inflorescence Dry Weight and Cannabinoid Content in Medical Cannabis Using Controlled Drought Stress. HortScience 54:964-969.",
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis research does not validate universal dryback percentages for all media, containers, cultivars, and stages. Use controlled trials and publish the full measurement definition.",
+        "Dryback percentages are not comparable when the denominator, sensor method, substrate, container, or reference point differs. The trace combines drainage, redistribution, evaporation, uptake, and sensor behavior; it does not directly isolate plant transpiration."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-092-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-092-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-092-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-093",
+      "title": "Runoff, Leaching Fraction, and Salt Movement",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-093.json",
+      "prompts": [
+        "For \"Runoff, Leaching Fraction, and Salt Movement\", explain the mechanism behind this objective: Measure drainage and leaching consistently and interpret runoff EC as a method-dependent indicator rather than a direct sample of the entire root zone. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Runoff EC equals root-zone EC\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use the same extraction or leachate method each time. Record input and drainage volumes, pH, EC, collection start and end, and irrigation history. Interpret the trend with substrate water content and plant response rather than reacting to one value. Build a verification plan using the lesson's record set (Input, Drainage, Fraction). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-093-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Measure drainage and leaching consistently and interpret runoff EC as a method-dependent indicator rather than a direct sample of the entire root zone.",
+            "Use the lesson mechanism or workflow: Leaching moves soluble ions downward when enough solution passes through the occupied root zone. A simple event leaching fraction is drainage volume divided by applied volume, but interpretation requires a defined collection period and correction for solution already in saucers, channels, or recirculation plumbing.",
+            "Select a discriminating observation or measurement: Input: Volume, pH, EC, temperature, recipe or source, and plant or zone count.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-093-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Runoff EC equals root-zone EC: It is a method- and pathway-dependent sample.",
+            "Correct it using controlled lesson science: Drainage composition is shaped by input EC, resident pore solution, evapoconcentration, ion uptake, exchange reactions, dissolution, channeling, and sampling time. The first drainage may be concentrated or may follow a preferential pathway. A grab sample is not automatically the average root-zone solution.",
+            "Apply the stated transfer limit: Leaching fraction is a water-balance ratio, not a complete nutrient-balance calculation. Recirculating and field systems require different accounting and discharge controls.",
+            "Name a measurement that could distinguish the explanations: Drainage: Collected volume, start and end time, collection hardware, and pooled or individual status."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-093-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use the same extraction or leachate method each time. Record input and drainage volumes, pH, EC, collection start and end, and irrigation history. Interpret the trend with substrate water content and plant response rather than reacting to one value.",
+            "Record a baseline and the intervention with the same method: Input: Volume, pH, EC, temperature, recipe or source, and plant or zone count. | Drainage: Collected volume, start and end time, collection hardware, and pooled or individual status. | Fraction: Leaching-fraction formula, event or interval, exclusions, and result.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Leaching fraction is a water-balance ratio, not a complete nutrient-balance calculation. Recirculating and field systems require different accounting and discharge controls."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Virginia Cooperative Extension. Leaching Fraction: A Tool to Schedule Irrigation for Container-Grown Nursery Crops.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Leaching fraction is a water-balance ratio, not a complete nutrient-balance calculation. Recirculating and field systems require different accounting and discharge controls.",
+        "Drainage chemistry is method-dependent and may overrepresent preferential flow paths. It should not be treated as identical to rhizosphere solution or used alone to diagnose nutrient deficiency, toxicity, or uniform salt removal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-093-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-093-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-093-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-094",
+      "title": "Drought Stress and Recovery",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-094.json",
+      "prompts": [
+        "For \"Drought Stress and Recovery\", explain the mechanism behind this objective: Recognize progressive water-deficit responses, distinguish reversible regulation from injury, and evaluate recovery with plant and root-zone measurements. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Wilting always means dry substrate\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A controlled drought study in one medical-cannabis chemovar reported altered cannabinoid and yield outcomes after a specific late-flowering water-potential treatment. That experiment does not establish a general recipe; stress intensity, duration, stage, genotype, and measurement method were integral to the result. Build a verification plan using the lesson's record set (Pre-stress state, Symptoms, Diagnosis). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-094-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize progressive water-deficit responses, distinguish reversible regulation from injury, and evaluate recovery with plant and root-zone measurements.",
+            "Use the lesson mechanism or workflow: As water availability declines, cells lose turgor, leaf expansion slows, abscisic-acid signaling increases, and stomata tend to close. Photosynthesis and transpiration decline, while leaf temperature may rise because evaporative cooling is reduced. Prolonged or severe stress can impair membranes, enzymes, roots, and vascular function.",
+            "Select a discriminating observation or measurement: Pre-stress state: Last irrigation, substrate water status, EC, root condition, and environmental demand.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-094-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Wilting always means dry substrate: Root failure, salinity, disease, heat, or hypoxia can limit water uptake.",
+            "Correct it using controlled lesson science: Visible wilting is a late and nonspecific signal. High EC, root disease, hypoxia, heat load, transplant damage, or a blocked emitter can produce similar symptoms. Drought diagnosis requires evidence that substrate supply or hydraulic continuity was insufficient under the measured demand.",
+            "Apply the stated transfer limit: Intentional crop stress carries yield, quality, and disease risks. Do not generalize a single-chemovar experiment or use visible wilt as a standardized dose.",
+            "Name a measurement that could distinguish the explanations: Symptoms: Plant and leaf position, wilting score, leaf temperature, growth change, and onset time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-094-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A controlled drought study in one medical-cannabis chemovar reported altered cannabinoid and yield outcomes after a specific late-flowering water-potential treatment. That experiment does not establish a general recipe; stress intensity, duration, stage, genotype, and measurement method were integral to the result.",
+            "Record a baseline and the intervention with the same method: Pre-stress state: Last irrigation, substrate water status, EC, root condition, and environmental demand. | Symptoms: Plant and leaf position, wilting score, leaf temperature, growth change, and onset time. | Diagnosis: Emitter test, root inspection, competing causes, and evidence for water deficit.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Intentional crop stress carries yield, quality, and disease risks. Do not generalize a single-chemovar experiment or use visible wilt as a standardized dose."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Caplan D., Dixon M., and Zheng Y. (2019). Increasing Inflorescence Dry Weight and Cannabinoid Content in Medical Cannabis Using Controlled Drought Stress. HortScience 54:964-969.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidenceLimits": [
+        "Intentional crop stress carries yield, quality, and disease risks. Do not generalize a single-chemovar experiment or use visible wilt as a standardized dose.",
+        "Visible drought symptoms overlap with root hypoxia, vascular injury, salinity, disease, and heat stress. Rewatering response supports a water-supply hypothesis but does not by itself prove the original mechanism or exclude lasting physiological damage."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-094-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-094-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-094-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-095",
+      "title": "Overwatering, Hypoxia, and Root Decline",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-095.json",
+      "prompts": [
+        "For \"Overwatering, Hypoxia, and Root Decline\", explain the mechanism behind this objective: Explain how excessive water-filled pore space and poor drainage restrict root respiration and increase the risk of secondary root decline. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Overwatering is simply too many milliliters\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Correct the hydraulic cause: verify drain holes and slope, emitter output, event size, pause, substrate physical properties, container geometry, standing drainage, solution temperature, and root occupancy. More fan speed above the canopy does not restore pore-space oxygen when the container stays saturated. Build a verification plan using the lesson's record set (Water history, Root-zone structure, Oxygen context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-095-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how excessive water-filled pore space and poor drainage restrict root respiration and increase the risk of secondary root decline.",
+            "Use the lesson mechanism or workflow: Roots require oxygen for mitochondrial respiration, active transport, maintenance, growth, and defense. Gas diffusion through water-filled pores is far slower than through air-filled pores, so saturation, compaction, perched water, blocked drains, warm solution, and high root respiration can deplete oxygen near roots.",
+            "Select a discriminating observation or measurement: Water history: Event volume and frequency, drainage time, standing water, VWC or mass curve, and recent changes.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-095-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Overwatering is simply too many milliliters: Frequency, drainage, pore structure, root demand, and saturation duration determine the oxygen result.",
+            "Correct it using controlled lesson science: Hypoxic roots lose energy for membrane transport and ion regulation. Water and nutrient uptake can decline even though the substrate is wet. Roots may discolor, lose fine branches, shed cells, and produce abnormal odors, but color and odor alone do not identify a pathogen or prove oxygen concentration.",
+            "Apply the stated transfer limit: Root-zone oxygen thresholds and visual symptoms are system-specific. Confirm pathogens with appropriate diagnostics and treat pesticides or biological products only under current labels and law.",
+            "Name a measurement that could distinguish the explanations: Root-zone structure: Substrate batch, porosity information, compaction, container, drains, and root occupancy."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-095-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Correct the hydraulic cause: verify drain holes and slope, emitter output, event size, pause, substrate physical properties, container geometry, standing drainage, solution temperature, and root occupancy. More fan speed above the canopy does not restore pore-space oxygen when the container stays saturated.",
+            "Record a baseline and the intervention with the same method: Water history: Event volume and frequency, drainage time, standing water, VWC or mass curve, and recent changes. | Root-zone structure: Substrate batch, porosity information, compaction, container, drains, and root occupancy. | Oxygen context: Dissolved oxygen if measured, root-zone temperature, saturation duration, and sampling method.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Root-zone oxygen thresholds and visual symptoms are system-specific. Confirm pathogens with appropriate diagnostics and treat pesticides or biological products only under current labels and law."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Drew M.C. (1997). Oxygen Deficiency and Root Metabolism: Injury and Acclimation Under Hypoxia and Anoxia. Annual Review of Plant Physiology and Plant Molecular Biology 48:223-250. doi:10.1146/annurev.arplant.48.1.223.",
+        "Striker G.G. (2023). An Overview of Oxygen Transport in Plants: Diffusion and Convection. Plant Biology 25:842-847.",
+        "Punja Z.K. (2021). Emerging Diseases of Cannabis sativa and Sustainable Management. Pest Management Science 77:3857-3870.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidenceLimits": [
+        "Root-zone oxygen thresholds and visual symptoms are system-specific. Confirm pathogens with appropriate diagnostics and treat pesticides or biological products only under current labels and law.",
+        "Dissolved oxygen readings from a reservoir do not directly measure oxygen at the root surface in a solid substrate; sensor placement, temperature and substrate heterogeneity matter."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-095-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-095-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-095-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-096",
+      "title": "Heat Stress and Cooling Responses",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-096.json",
+      "prompts": [
+        "For \"Heat Stress and Cooling Responses\", explain the mechanism behind this objective: Separate warm growth conditions from heat stress and evaluate leaf energy balance, root-zone temperature, and recovery before assigning setpoints. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A warm room is automatically heat stress\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use leaf-temperature maps, canopy air measurements, root-zone temperature, PPFD, irrigation status, and HVAC state to identify the pathway. Cooling may involve reducing radiant load, improving heat exchange, restoring water supply, shading a greenhouse, increasing ventilation, or using evaporative cooling where climate and water quality allow. Build a verification plan using the lesson's record set (Exposure, Location, Plant response). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-096-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate warm growth conditions from heat stress and evaluate leaf energy balance, root-zone temperature, and recovery before assigning setpoints.",
+            "Use the lesson mechanism or workflow: Leaf temperature, not room temperature alone, determines the thermal condition of photosynthetic tissue. Radiation can warm leaves above air; transpiration and convection can cool them. When water supply or stomatal conductance declines, evaporative cooling weakens and leaf temperature may rise rapidly.",
+            "Select a discriminating observation or measurement: Exposure: Air, leaf, and root-zone temperature; duration; rate of change; PPFD; RH; and VPD.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-096-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A warm room is automatically heat stress: Stress is defined by tissue temperature, duration, plant state, and functional response.",
+            "Correct it using controlled lesson science: Moderate warming changes enzyme kinetics, respiration, development, and VPD. At damaging temperatures, membranes become unstable, proteins lose function, photosystems are impaired, and reproductive tissues may be especially sensitive. High night temperature can increase respiratory carbon loss even without visible daytime scorch.",
+            "Apply the stated transfer limit: Cannabis temperature-response studies often use specific genotypes, leaf-level measurements, or short exposures. Do not convert one experimental optimum into a universal room setpoint.",
+            "Name a measurement that could distinguish the explanations: Location: Mapped zone, leaf class, equipment or radiation source, and distance."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-096-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use leaf-temperature maps, canopy air measurements, root-zone temperature, PPFD, irrigation status, and HVAC state to identify the pathway. Cooling may involve reducing radiant load, improving heat exchange, restoring water supply, shading a greenhouse, increasing ventilation, or using evaporative cooling where climate and water quality allow.",
+            "Record a baseline and the intervention with the same method: Exposure: Air, leaf, and root-zone temperature; duration; rate of change; PPFD; RH; and VPD. | Location: Mapped zone, leaf class, equipment or radiation source, and distance. | Plant response: Leaf angle, edge or tip injury, bleaching, growth change, water use, and reproductive symptoms.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis temperature-response studies often use specific genotypes, leaf-level measurements, or short exposures. Do not convert one experimental optimum into a universal room setpoint."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Chandra S. et al. (2008). Photosynthetic Response of Cannabis sativa L. to Variations in Photosynthetic Photon Flux Densities, Temperature and CO2 Conditions. Physiology and Molecular Biology of Plants 14:299-306.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press.",
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302."
+      ],
+      "evidenceLimits": [
+        "Cannabis temperature-response studies often use specific genotypes, leaf-level measurements, or short exposures. Do not convert one experimental optimum into a universal room setpoint.",
+        "The energy-balance diagram is qualitative; arrow size is not a measured energy flux. The simplified equation omits storage and other minor terms."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-096-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-096-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-096-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-097",
+      "title": "Cold Stress and Chilling Injury",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-097.json",
+      "prompts": [
+        "For \"Cold Stress and Chilling Injury\", explain the mechanism behind this objective: Identify how low tissue and root-zone temperatures alter membranes, metabolism, photosynthesis, water transport, and recovery in cannabis. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"No frost means no cold injury\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Investigate minimum and duration, not only the daily average. Map cold surfaces and supply-air paths, measure root-zone and leaf temperature, and inspect equipment histories. During recovery, warm gradually and coordinate light so photosynthetic demand does not outrun repair. Build a verification plan using the lesson's record set (Exposure, Dew risk, Plant response). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-097-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify how low tissue and root-zone temperatures alter membranes, metabolism, photosynthesis, water transport, and recovery in cannabis.",
+            "Use the lesson mechanism or workflow: Cold slows enzyme activity, membrane transport, respiration, root growth, and water movement. Leaves may remain exposed to substantial light while carbon metabolism and repair slow, increasing photoinhibition risk. Chilled roots can restrict uptake even when air conditions appear acceptable.",
+            "Select a discriminating observation or measurement: Exposure: Minimum air, leaf, and root-zone temperature; duration; cooling and warming rate; and operating state.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-097-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: No frost means no cold injury: Chilling-sensitive function can decline above freezing.",
+            "Correct it using controlled lesson science: Membrane lipids, genotype, prior acclimation, tissue age, duration, and rate of cooling influence injury. Symptoms can include slowed growth, drooping, discoloration, marginal injury, delayed rooting, and nutrient-like patterns. These signs are not unique and may appear after the cold event.",
+            "Apply the stated transfer limit: Cold tolerance differs widely among cannabis germplasm and developmental stages. Use facility-specific alarm limits based on measured crop response, not folklore labels such as indica or sativa.",
+            "Name a measurement that could distinguish the explanations: Dew risk: RH, dew point, surface temperature, condensation, and wetness duration."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-097-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Investigate minimum and duration, not only the daily average. Map cold surfaces and supply-air paths, measure root-zone and leaf temperature, and inspect equipment histories. During recovery, warm gradually and coordinate light so photosynthetic demand does not outrun repair.",
+            "Record a baseline and the intervention with the same method: Exposure: Minimum air, leaf, and root-zone temperature; duration; cooling and warming rate; and operating state. | Dew risk: RH, dew point, surface temperature, condensation, and wetness duration. | Plant response: Tissue and location, symptom onset, growth rate, water use, and root condition.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cold tolerance differs widely among cannabis germplasm and developmental stages. Use facility-specific alarm limits based on measured crop response, not folklore labels such as indica or sativa."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cold tolerance differs widely among cannabis germplasm and developmental stages. Use facility-specific alarm limits based on measured crop response, not folklore labels such as indica or sativa.",
+        "No single cannabis-specific chilling threshold applies to all cultivars, organs or developmental stages."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-097-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-097-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-097-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-098",
+      "title": "Carbon Dioxide Supply, Ventilation, and Enrichment Context",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-098.json",
+      "prompts": [
+        "For \"Carbon Dioxide Supply, Ventilation, and Enrichment Context\", explain the mechanism behind this objective: Manage CO2 as a measured photosynthetic input and occupational hazard, coordinated with light, ventilation, crop demand, and fail-safe controls. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More CO2 always increases yield\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Establish the un-enriched baseline under actual ventilation, lights, and canopy demand. If enrichment is justified, interlock injection with lights and ventilation status, use independent safety monitoring and alarms, prevent occupancy during unsafe conditions, and verify shutdown and purge behavior. Build a verification plan using the lesson's record set (Baseline, Supply, Control). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-098-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Manage CO2 as a measured photosynthetic input and occupational hazard, coordinated with light, ventilation, crop demand, and fail-safe controls.",
+            "Use the lesson mechanism or workflow: Cannabis is a C3 plant, and leaf photosynthesis can respond to elevated CO2 when light, temperature, water, mineral supply, leaf area, and sink capacity are adequate. Short-term leaf responses do not guarantee proportional whole-crop yield, quality, or economic return. Acclimation and other limiting factors can reduce the benefit.",
+            "Select a discriminating observation or measurement: Baseline: Outdoor or incoming CO2, room concentration by zone, ventilation state, lights, and canopy condition.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-098-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More CO2 always increases yield: Response is limited by light, temperature, water, nutrition, canopy, sinks, and duration.",
+            "Correct it using controlled lesson science: A dense lit canopy can draw CO2 below the incoming-air level in poorly ventilated zones, while enrichment can be rapidly lost through exhaust. Distribution matters: injection near one sensor can satisfy the controller without supplying the canopy uniformly. Combustion sources add heat, moisture, and potential contaminants and require qualified design.",
+            "Apply the stated transfer limit: This lesson does not design a CO2 system. Compressed gas, combustion, detection, ventilation, and occupational exposure controls require qualified design and current jurisdictional compliance.",
+            "Name a measurement that could distinguish the explanations: Supply: Source, purity or combustion system, flow, distribution points, schedule, and consumption."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-098-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Establish the un-enriched baseline under actual ventilation, lights, and canopy demand. If enrichment is justified, interlock injection with lights and ventilation status, use independent safety monitoring and alarms, prevent occupancy during unsafe conditions, and verify shutdown and purge behavior.",
+            "Record a baseline and the intervention with the same method: Baseline: Outdoor or incoming CO2, room concentration by zone, ventilation state, lights, and canopy condition. | Supply: Source, purity or combustion system, flow, distribution points, schedule, and consumption. | Control: Sensor IDs, target logic, interlocks, alarms, shutdown, purge, and access controls.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: This lesson does not design a CO2 system. Compressed gas, combustion, detection, ventilation, and occupational exposure controls require qualified design and current jurisdictional compliance."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Chandra S. et al. (2008). Photosynthetic Response of Cannabis sativa L. to Variations in Photosynthetic Photon Flux Densities, Temperature and CO2 Conditions. Physiology and Molecular Biology of Plants 14:299-306.",
+        "Chandra S. et al. (2011). Photosynthetic Response of Cannabis sativa L., an Important Medicinal Plant, to Elevated Levels of CO2. Physiology and Molecular Biology of Plants 17:291-295.",
+        "National Institute for Occupational Safety and Health. NIOSH Pocket Guide to Chemical Hazards: Carbon Dioxide.",
+        "Oklahoma State University Extension (2023). Greenhouse Carbon Dioxide Supplementation. HLA-6723."
+      ],
+      "evidenceLimits": [
+        "This lesson does not design a CO2 system. Compressed gas, combustion, detection, ventilation, and occupational exposure controls require qualified design and current jurisdictional compliance.",
+        "The schematic depicts a conceptual well-mixed control volume, not a validated room model or flow-rate specification."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-098-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-098-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-098-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-099",
+      "title": "Sensor Placement, Mapping, and Calibration",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-099.json",
+      "prompts": [
+        "For \"Sensor Placement, Mapping, and Calibration\", explain the mechanism behind this objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A new sensor is calibrated for this room\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create a sensor register with unique IDs, model, serial number, range, accuracy specification, location, height, shield, calibration history, battery or power status, and data-system channel. Flag substituted or moved sensors as controlled changes. Build a verification plan using the lesson's record set (Identity, Placement, Calibration). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-099-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices.",
+            "Use the lesson mechanism or workflow: A sensor measures its own location and exposure. Direct fixture radiation, cold walls, supply jets, humidifier plumes, wet leaves, irrigation splash, body heat, and poor shielding can bias temperature, RH, CO2, and leaf-temperature readings. Representative placement is a design decision, not whatever wall position is convenient.",
+            "Select a discriminating observation or measurement: Identity: Sensor ID, variable, model, serial, range, stated accuracy, firmware, and data channel.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-099-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A new sensor is calibrated for this room: Factory specification does not prove field placement or current agreement with a reference.",
+            "Correct it using controlled lesson science: Control and mapping require different architectures. A stable shielded canopy-level control sensor may drive HVAC, while a grid of portable or fixed sensors reveals spatial distribution. Independent safety sensors should not be treated as interchangeable with plant-control sensors, especially for CO2.",
+            "Apply the stated transfer limit: Calibration methods and tolerances depend on sensor technology and intended use. Follow manufacturer instructions, safety standards, and traceability requirements for the actual instrument.",
+            "Name a measurement that could distinguish the explanations: Placement: Map coordinate, height, orientation, shield, distance from plant and equipment, and photograph."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-099-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create a sensor register with unique IDs, model, serial number, range, accuracy specification, location, height, shield, calibration history, battery or power status, and data-system channel. Flag substituted or moved sensors as controlled changes.",
+            "Record a baseline and the intervention with the same method: Identity: Sensor ID, variable, model, serial, range, stated accuracy, firmware, and data channel. | Placement: Map coordinate, height, orientation, shield, distance from plant and equipment, and photograph. | Calibration: Reference, points, as-found error, tolerance, adjustment, as-left error, date, and operator.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Calibration methods and tolerances depend on sensor technology and intended use. Follow manufacturer instructions, safety standards, and traceability requirements for the actual instrument."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Calibration methods and tolerances depend on sensor technology and intended use. Follow manufacturer instructions, safety standards, and traceability requirements for the actual instrument.",
+        "The diagram is an illustrative placement comparison, not a measured temperature or humidity map."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-099-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-099-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-099-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "canonicalFile": "content/encyclopedia/volume-05/lessons/thc-enc-100.json",
+      "prompts": [
+        "For \"Stage-Aware Environmental Setpoints and Risk Review\", explain the mechanism behind this objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A stage chart is a universal recipe\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Begin with evidence-aware starting envelopes, then qualify them through a room test and crop response. Review leaf temperature, air and leaf VPD, dew-point margin, substrate water use, root health, growth, disease, CO2, and energy demand together. Build a verification plan using the lesson's record set (Control envelope, Coupled conditions, Equipment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-100-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart.",
+            "Use the lesson mechanism or workflow: Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+            "Select a discriminating observation or measurement: Control envelope: Stage, variable, normal band, warning, action, emergency limit, location, and persistence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-100-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+            "Correct it using controlled lesson science: Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+            "Apply the stated transfer limit: This volume intentionally does not publish one cannabis temperature-RH-VPD chart as settled science. Final envelopes require facility qualification, cultivar records, current safety rules, and repeated crop review.",
+            "Name a measurement that could distinguish the explanations: Coupled conditions: PPFD, photoperiod, leaf temperature, dew point, VPD method, CO2, irrigation, and airflow."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-100-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Begin with evidence-aware starting envelopes, then qualify them through a room test and crop response. Review leaf temperature, air and leaf VPD, dew-point margin, substrate water use, root health, growth, disease, CO2, and energy demand together.",
+            "Record a baseline and the intervention with the same method: Control envelope: Stage, variable, normal band, warning, action, emergency limit, location, and persistence. | Coupled conditions: PPFD, photoperiod, leaf temperature, dew point, VPD method, CO2, irrigation, and airflow. | Equipment: Capacity, staging, deadband, minimum run time, redundancy, alarm, and fail-safe state.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: This volume intentionally does not publish one cannabis temperature-RH-VPD chart as settled science. Final envelopes require facility qualification, cultivar records, current safety rules, and repeated crop review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "This volume intentionally does not publish one cannabis temperature-RH-VPD chart as settled science. Final envelopes require facility qualification, cultivar records, current safety rules, and repeated crop review.",
+        "The diagram shows decision flow rather than quantitative control thresholds. Site-specific bands require facility qualification."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-100-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-100-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-100-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

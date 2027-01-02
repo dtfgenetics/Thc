@@ -1,0 +1,1907 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-129",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "02ee1721218bdccf0354397ef5e0b5502997c286cc5add214d479393d980b89b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_04_measurement-or-data-reference.png",
+      "candidateSha256": "5aa22270b03c2b33e273a51e54ee83754a9e12c111e03808a23f242a08458fc9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_05_comparison-or-contrast.png",
+      "candidateSha256": "54ea3343690d987c8244cbe0d46b77e47eabf2fd7aa718a4113d0430638ef6c6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "bde11f12ea1db49583497791345e150228dfe46ee19cea2de3166a5d0442f80c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_07_environment-or-cultivation-context.png",
+      "candidateSha256": "7c8546d466eb174c0d79207826a1fbfff0a1de2a343990397353970d49baf020",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_08_microscopy-or-detail-view.png",
+      "candidateSha256": "69f2e95dbf3254c6441e25087b993788fa0ac61839dbc26311a04ba2acc3cee3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_09_misconception-correction.png",
+      "candidateSha256": "e367c33c32943f10324f519de0b8ddc0d2140ac8a0c903e13dc767c06fc1506c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "visualTaskId": "THC-ENC-308:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Leaf Spots and Foliar Pathogen Differentiation. Objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-308_10_summary-reference-graphic.png",
+      "candidateSha256": "f96575f2e77c9a098d5179219946c0bc26347aaf4624ce567d0fe88d955ecaae",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-308_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Leaf Spots and Foliar Pathogen Differentiation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Leaf Spots and Foliar Pathogen Differentiation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf spot",
+        "Septoria cannabis",
+        "Alternaria alternata",
+        "pycnidium",
+        "differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+        "Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+        "Alternaria alternata has been demonstrated as a causal hemp leaf-spot pathogen through morphology, multilocus sequencing, inoculation, symptom reproduction, and re-isolation. However, Alternaria can also be isolated from seeds, residues, or plant tissues without proving it caused a particular lesion, so pathogenicity evidence remains important."
+      ],
+      "misconceptionGuards": [
+        "A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+        "Every Alternaria isolate recovered from Cannabis caused the observed lesion: An isolate may represent a secondary colonizer rather than the initiating cause of tissue damage."
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-022",
+          "ENC-AUTH-041",
+          "ENC-AUTH-117"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0171"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_01_core-concept-overview.png",
+      "candidateSha256": "cc48dc5a50897705ca83e9c888318ba7bc9853e8347f7ec3e3ceae7d745e40ab",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "5636a982b5c7deb0a6bc71eb15de42bf220632ee5ec7e09d71dd62e9532b5a89",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "d088093827d7a8397d983591f9bd8837de24d5ba1d8259c50efc318fb384df32",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_04_measurement-or-data-reference.png",
+      "candidateSha256": "03826ad0210f0844e444f84b9ba14e4d7b3edddd716762e18e92f509afedda91",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_05_comparison-or-contrast.png",
+      "candidateSha256": "7f65e6f488acb95e37539565ca3229c2f0681b2812c2ea38a7638a220081da3e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "0e597c000ee8c0a35bbdce7405c52630c1ee6dc77e6be001d6cd3640ac2bb625",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_07_environment-or-cultivation-context.png",
+      "candidateSha256": "5978626975c1f7ada4647bf9e44f4bc4765eced199a533bec6c2ad30fc3d88a8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_08_microscopy-or-detail-view.png",
+      "candidateSha256": "d25ce6c1307bf48d65166eaf1c64500522f86763404a70c98aecd011d16ebcc0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_09_misconception-correction.png",
+      "candidateSha256": "97a00a114ce05f55048547653f9c147bce14b036a376f85b964117c403ad0b12",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "visualTaskId": "THC-ENC-309:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Bacterial Diseases and Opportunistic Infection. Objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-309_10_summary-reference-graphic.png",
+      "candidateSha256": "f33f4b26ca9ed23c0ff548ac21c329eba2d14df26d1e26991d16adae6f878585",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-309_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Bacterial Diseases and Opportunistic Infection: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Bacterial Diseases and Opportunistic Infection — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "bacterial leaf spot",
+        "opportunistic pathogen",
+        "endophyte",
+        "epiphyte",
+        "bacterial streaming"
+      ],
+      "accuracyRequirements": [
+        "Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+        "Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+        "Bacterial foliar symptoms can overlap with Septoria, Alternaria, other fungal leaf spots, spray injury, nutrient or environmental disorders, and mechanical damage. Water-soaking, angular or vein-limited lesions, chlorotic halos, and bacterial streaming can increase suspicion but are not species-level proof."
+      ],
+      "misconceptionGuards": [
+        "Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+        "A yellow halo identifies Xanthomonas: Yellow margins occur in multiple disorders and cannot identify a bacterial genus independently."
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UF/IFAS. Field Guide to Hemp (Cannabis sativa) Diseases. Xanthomonas leaf spot section; notes limited information for the hemp disease complex. https://ask.ifas.ufl.edu/publication/PP379"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-041"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0052"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "visualTaskId": "THC-ENC-310:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Hop Latent Viroid",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Hop Latent Viroid. Objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-310_01_core-concept-overview.png",
+      "candidateSha256": "c9b4fce31fd138c95c50c208bef566ed26ebd632fb63876426959b420fb137b7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-310_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Hop Latent Viroid: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Hop Latent Viroid — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hop latent viroid",
+        "viroid",
+        "dudding",
+        "RT-qPCR",
+        "latent/asymptomatic infection"
+      ],
+      "accuracyRequirements": [
+        "HLVd is a 256-nucleotide infectious RNA and is a well-documented cause of Cannabis stunt or dudding disease. Infected plants may be symptomless for a period or may develop stunting, malformed or yellowing foliage, reduced vigor, altered rooting, and reduced floral/metabolite performance. These symptoms overlap with many other disorders, so molecular testing is central to diagnosis.",
+        "A 2025 Cannabis transmission study detected HLVd in asymptomatic stock plants and rooted cuttings, in recirculated nutrient solution from propagation systems, and demonstrated plant-to-plant spread through root infection in hydroponic cultivation. After experimental stem inoculation, roots became detectably infected before foliage in the tested system, showing that tissue choice and timing affect test sensitivity.",
+        "HLVd RNA was detectable in multiple plant tissues, including roots, leaves, inflorescences, trichome glands, pollen/anthers, and seeds in controlled studies. Seed transmission has also been demonstrated in hemp experiments. These findings establish several biologically plausible pathways, but their relative importance under a specific production system should be measured rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "A healthy-looking Cannabis plant cannot have HLVd: Viroid infection may be asymptomatic and requires evidence beyond visual appearance.",
+        "Dudding symptoms alone are enough to diagnose HLVd: Reduced vigor is nonspecific and cannot independently identify a viroid infection."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid, a Widespread and Destructive Pathogen Affecting Cannabis (Cannabis sativa L.) Plants in North America. Plants. 2025;14(5):830. PMID:40094815. PMCID:PMC11902214. doi:10.3390/plants14050830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. PMCID:PMC10819085. doi:10.3390/v16010030. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/",
+        "Ong M, et al. Acquisition of hop latent viroid from viroid-infected cannabis plants by rice root aphids and cannabis aphids. Arch Virol. 2025. PMID:41065859. doi:10.1007/s00705-025-06422-2. https://pubmed.ncbi.nlm.nih.gov/41065859/",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). 2023. PMCID:PMC10385567. Compares tissue and developmental-stage HLVd detection with RT-qPCR. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0034",
+          "ENC-EVID-0035"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "visualTaskId": "THC-ENC-310:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Hop Latent Viroid",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Hop Latent Viroid. Objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-310_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "27d7bf3fd0a329a275e71bcf55ccde95edd0f2b574ecb40595fd345eae25578b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-310_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Hop Latent Viroid: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Hop Latent Viroid — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hop latent viroid",
+        "viroid",
+        "dudding",
+        "RT-qPCR",
+        "latent/asymptomatic infection"
+      ],
+      "accuracyRequirements": [
+        "HLVd is a 256-nucleotide infectious RNA and is a well-documented cause of Cannabis stunt or dudding disease. Infected plants may be symptomless for a period or may develop stunting, malformed or yellowing foliage, reduced vigor, altered rooting, and reduced floral/metabolite performance. These symptoms overlap with many other disorders, so molecular testing is central to diagnosis.",
+        "A 2025 Cannabis transmission study detected HLVd in asymptomatic stock plants and rooted cuttings, in recirculated nutrient solution from propagation systems, and demonstrated plant-to-plant spread through root infection in hydroponic cultivation. After experimental stem inoculation, roots became detectably infected before foliage in the tested system, showing that tissue choice and timing affect test sensitivity.",
+        "HLVd RNA was detectable in multiple plant tissues, including roots, leaves, inflorescences, trichome glands, pollen/anthers, and seeds in controlled studies. Seed transmission has also been demonstrated in hemp experiments. These findings establish several biologically plausible pathways, but their relative importance under a specific production system should be measured rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "A healthy-looking Cannabis plant cannot have HLVd: Viroid infection may be asymptomatic and requires evidence beyond visual appearance.",
+        "Dudding symptoms alone are enough to diagnose HLVd: Reduced vigor is nonspecific and cannot independently identify a viroid infection."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid, a Widespread and Destructive Pathogen Affecting Cannabis (Cannabis sativa L.) Plants in North America. Plants. 2025;14(5):830. PMID:40094815. PMCID:PMC11902214. doi:10.3390/plants14050830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. PMCID:PMC10819085. doi:10.3390/v16010030. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/",
+        "Ong M, et al. Acquisition of hop latent viroid from viroid-infected cannabis plants by rice root aphids and cannabis aphids. Arch Virol. 2025. PMID:41065859. doi:10.1007/s00705-025-06422-2. https://pubmed.ncbi.nlm.nih.gov/41065859/",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). 2023. PMCID:PMC10385567. Compares tissue and developmental-stage HLVd detection with RT-qPCR. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0034",
+          "ENC-EVID-0035"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "visualTaskId": "THC-ENC-310:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Hop Latent Viroid",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Hop Latent Viroid. Objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-310_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "2bf722de995f0fa24b2ac233ac3ec035e7c67dfbbd5e0c52cccd2a7bbc4ad9b8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-310_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Hop Latent Viroid: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Hop Latent Viroid — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hop latent viroid",
+        "viroid",
+        "dudding",
+        "RT-qPCR",
+        "latent/asymptomatic infection"
+      ],
+      "accuracyRequirements": [
+        "HLVd is a 256-nucleotide infectious RNA and is a well-documented cause of Cannabis stunt or dudding disease. Infected plants may be symptomless for a period or may develop stunting, malformed or yellowing foliage, reduced vigor, altered rooting, and reduced floral/metabolite performance. These symptoms overlap with many other disorders, so molecular testing is central to diagnosis.",
+        "A 2025 Cannabis transmission study detected HLVd in asymptomatic stock plants and rooted cuttings, in recirculated nutrient solution from propagation systems, and demonstrated plant-to-plant spread through root infection in hydroponic cultivation. After experimental stem inoculation, roots became detectably infected before foliage in the tested system, showing that tissue choice and timing affect test sensitivity.",
+        "HLVd RNA was detectable in multiple plant tissues, including roots, leaves, inflorescences, trichome glands, pollen/anthers, and seeds in controlled studies. Seed transmission has also been demonstrated in hemp experiments. These findings establish several biologically plausible pathways, but their relative importance under a specific production system should be measured rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "A healthy-looking Cannabis plant cannot have HLVd: Viroid infection may be asymptomatic and requires evidence beyond visual appearance.",
+        "Dudding symptoms alone are enough to diagnose HLVd: Reduced vigor is nonspecific and cannot independently identify a viroid infection."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid, a Widespread and Destructive Pathogen Affecting Cannabis (Cannabis sativa L.) Plants in North America. Plants. 2025;14(5):830. PMID:40094815. PMCID:PMC11902214. doi:10.3390/plants14050830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. PMCID:PMC10819085. doi:10.3390/v16010030. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/",
+        "Ong M, et al. Acquisition of hop latent viroid from viroid-infected cannabis plants by rice root aphids and cannabis aphids. Arch Virol. 2025. PMID:41065859. doi:10.1007/s00705-025-06422-2. https://pubmed.ncbi.nlm.nih.gov/41065859/",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). 2023. PMCID:PMC10385567. Compares tissue and developmental-stage HLVd detection with RT-qPCR. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0034",
+          "ENC-EVID-0035"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "visualTaskId": "THC-ENC-310:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Hop Latent Viroid",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Hop Latent Viroid. Objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-310_04_measurement-or-data-reference.png",
+      "candidateSha256": "6422dba1817ef8ba973eee3908ed4a1b55fa6b798f7f4437b11999d759752495",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-310_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Hop Latent Viroid: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Hop Latent Viroid — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hop latent viroid",
+        "viroid",
+        "dudding",
+        "RT-qPCR",
+        "latent/asymptomatic infection"
+      ],
+      "accuracyRequirements": [
+        "HLVd is a 256-nucleotide infectious RNA and is a well-documented cause of Cannabis stunt or dudding disease. Infected plants may be symptomless for a period or may develop stunting, malformed or yellowing foliage, reduced vigor, altered rooting, and reduced floral/metabolite performance. These symptoms overlap with many other disorders, so molecular testing is central to diagnosis.",
+        "A 2025 Cannabis transmission study detected HLVd in asymptomatic stock plants and rooted cuttings, in recirculated nutrient solution from propagation systems, and demonstrated plant-to-plant spread through root infection in hydroponic cultivation. After experimental stem inoculation, roots became detectably infected before foliage in the tested system, showing that tissue choice and timing affect test sensitivity.",
+        "HLVd RNA was detectable in multiple plant tissues, including roots, leaves, inflorescences, trichome glands, pollen/anthers, and seeds in controlled studies. Seed transmission has also been demonstrated in hemp experiments. These findings establish several biologically plausible pathways, but their relative importance under a specific production system should be measured rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "A healthy-looking Cannabis plant cannot have HLVd: Viroid infection may be asymptomatic and requires evidence beyond visual appearance.",
+        "Dudding symptoms alone are enough to diagnose HLVd: Reduced vigor is nonspecific and cannot independently identify a viroid infection."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid, a Widespread and Destructive Pathogen Affecting Cannabis (Cannabis sativa L.) Plants in North America. Plants. 2025;14(5):830. PMID:40094815. PMCID:PMC11902214. doi:10.3390/plants14050830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. PMCID:PMC10819085. doi:10.3390/v16010030. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/",
+        "Ong M, et al. Acquisition of hop latent viroid from viroid-infected cannabis plants by rice root aphids and cannabis aphids. Arch Virol. 2025. PMID:41065859. doi:10.1007/s00705-025-06422-2. https://pubmed.ncbi.nlm.nih.gov/41065859/",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). 2023. PMCID:PMC10385567. Compares tissue and developmental-stage HLVd detection with RT-qPCR. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0034",
+          "ENC-EVID-0035"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "visualTaskId": "THC-ENC-310:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Hop Latent Viroid",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Hop Latent Viroid. Objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-310_05_comparison-or-contrast.png",
+      "candidateSha256": "e2d10c1c09546c11f2083e9c0830b30f03bae7a41d4cbe64f1194510c9e51980",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-310_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Hop Latent Viroid: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Hop Latent Viroid — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hop latent viroid",
+        "viroid",
+        "dudding",
+        "RT-qPCR",
+        "latent/asymptomatic infection"
+      ],
+      "accuracyRequirements": [
+        "HLVd is a 256-nucleotide infectious RNA and is a well-documented cause of Cannabis stunt or dudding disease. Infected plants may be symptomless for a period or may develop stunting, malformed or yellowing foliage, reduced vigor, altered rooting, and reduced floral/metabolite performance. These symptoms overlap with many other disorders, so molecular testing is central to diagnosis.",
+        "A 2025 Cannabis transmission study detected HLVd in asymptomatic stock plants and rooted cuttings, in recirculated nutrient solution from propagation systems, and demonstrated plant-to-plant spread through root infection in hydroponic cultivation. After experimental stem inoculation, roots became detectably infected before foliage in the tested system, showing that tissue choice and timing affect test sensitivity.",
+        "HLVd RNA was detectable in multiple plant tissues, including roots, leaves, inflorescences, trichome glands, pollen/anthers, and seeds in controlled studies. Seed transmission has also been demonstrated in hemp experiments. These findings establish several biologically plausible pathways, but their relative importance under a specific production system should be measured rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "A healthy-looking Cannabis plant cannot have HLVd: Viroid infection may be asymptomatic and requires evidence beyond visual appearance.",
+        "Dudding symptoms alone are enough to diagnose HLVd: Reduced vigor is nonspecific and cannot independently identify a viroid infection."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid, a Widespread and Destructive Pathogen Affecting Cannabis (Cannabis sativa L.) Plants in North America. Plants. 2025;14(5):830. PMID:40094815. PMCID:PMC11902214. doi:10.3390/plants14050830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. PMCID:PMC10819085. doi:10.3390/v16010030. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/",
+        "Ong M, et al. Acquisition of hop latent viroid from viroid-infected cannabis plants by rice root aphids and cannabis aphids. Arch Virol. 2025. PMID:41065859. doi:10.1007/s00705-025-06422-2. https://pubmed.ncbi.nlm.nih.gov/41065859/",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). 2023. PMCID:PMC10385567. Compares tissue and developmental-stage HLVd detection with RT-qPCR. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0034",
+          "ENC-EVID-0035"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "visualTaskId": "THC-ENC-310:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Hop Latent Viroid",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Hop Latent Viroid. Objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-310_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "e7dae219d88d65b82b6cd5c66dc4571b007d3838c69a171b7cbae4d622fe9a4c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-310_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Hop Latent Viroid: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Hop Latent Viroid — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hop latent viroid",
+        "viroid",
+        "dudding",
+        "RT-qPCR",
+        "latent/asymptomatic infection"
+      ],
+      "accuracyRequirements": [
+        "HLVd is a 256-nucleotide infectious RNA and is a well-documented cause of Cannabis stunt or dudding disease. Infected plants may be symptomless for a period or may develop stunting, malformed or yellowing foliage, reduced vigor, altered rooting, and reduced floral/metabolite performance. These symptoms overlap with many other disorders, so molecular testing is central to diagnosis.",
+        "A 2025 Cannabis transmission study detected HLVd in asymptomatic stock plants and rooted cuttings, in recirculated nutrient solution from propagation systems, and demonstrated plant-to-plant spread through root infection in hydroponic cultivation. After experimental stem inoculation, roots became detectably infected before foliage in the tested system, showing that tissue choice and timing affect test sensitivity.",
+        "HLVd RNA was detectable in multiple plant tissues, including roots, leaves, inflorescences, trichome glands, pollen/anthers, and seeds in controlled studies. Seed transmission has also been demonstrated in hemp experiments. These findings establish several biologically plausible pathways, but their relative importance under a specific production system should be measured rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "A healthy-looking Cannabis plant cannot have HLVd: Viroid infection may be asymptomatic and requires evidence beyond visual appearance.",
+        "Dudding symptoms alone are enough to diagnose HLVd: Reduced vigor is nonspecific and cannot independently identify a viroid infection."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid, a Widespread and Destructive Pathogen Affecting Cannabis (Cannabis sativa L.) Plants in North America. Plants. 2025;14(5):830. PMID:40094815. PMCID:PMC11902214. doi:10.3390/plants14050830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. PMCID:PMC10819085. doi:10.3390/v16010030. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/",
+        "Ong M, et al. Acquisition of hop latent viroid from viroid-infected cannabis plants by rice root aphids and cannabis aphids. Arch Virol. 2025. PMID:41065859. doi:10.1007/s00705-025-06422-2. https://pubmed.ncbi.nlm.nih.gov/41065859/",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). 2023. PMCID:PMC10385567. Compares tissue and developmental-stage HLVd detection with RT-qPCR. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0034",
+          "ENC-EVID-0035"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

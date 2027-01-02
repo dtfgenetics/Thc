@@ -1,0 +1,1917 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-073",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-173",
+      "visualTaskId": "THC-ENC-173:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Clone Intake, Quarantine, and Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Clone Intake, Quarantine, and Testing. Objective: Control incoming clone risk through identity checks, quarantine, representative testing, and documented release. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-173_09_misconception-correction.png",
+      "candidateSha256": "052881569eb6a34d049a00ddcef76f3dfd8fa739869f9161e79e09e97262a2c3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-173_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Clone Intake, Quarantine, and Testing: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Clone Intake, Quarantine, and Testing — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "intake",
+        "quarantine",
+        "chain of custody",
+        "representative sample",
+        "diagnostic panel",
+        "release",
+        "false negative"
+      ],
+      "accuracyRequirements": [
+        "Incoming clones can introduce pests, pathogens, viroids, mislabeled genetics, resistant organisms, and unknown chemical residues. Quarantine separates this uncertainty from established mother and production stock.",
+        "Testing answers a defined question about the submitted tissue and method. A negative result does not prove permanent freedom from every organism. Uneven pathogen distribution, tissue choice, timing, and sampling design can contribute to false-negative results, so organism-specific laboratory instructions must control sampling.",
+        "Identity and health are separate release gates. A clone may match the expected cultivar yet fail health criteria, or test negative for a limited pathogen panel while its identity remains uncertain."
+      ],
+      "misconceptionGuards": [
+        "A supplier certificate replaces quarantine: A certificate describes its stated scope and sampling history; it cannot establish the absence of every transmissible organism in later material.",
+        "Testing one leaf certifies an entire shipment: A single sample cannot represent a whole shipment without assumptions about sampling coverage, pathogen distribution and test sensitivity."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 and V09-SRC-002 project control sources.",
+        "Punja ZK et al. (2025). Plants 14:830. DOI 10.3390/plants14050830.",
+        "V09-SRC-013 — American Phytopathological Society / PhytoFrontiers diagnostic-assay validation guidance, reverified 2026-08-24. Assay fitness-for-purpose and sample timing/location affect confidence; unequal pathogen distribution can produce false-negative reporting."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-124",
+          "ENC-AUTH-128"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0293"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-173",
+      "visualTaskId": "THC-ENC-173:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Clone Intake, Quarantine, and Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Clone Intake, Quarantine, and Testing. Objective: Control incoming clone risk through identity checks, quarantine, representative testing, and documented release. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-173_10_summary-reference-graphic.png",
+      "candidateSha256": "4f8cb6829fc85fc7322e64d82d0c5857e17d34d8354ad324a2f34f0451462221",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-173_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Clone Intake, Quarantine, and Testing: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Clone Intake, Quarantine, and Testing — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "intake",
+        "quarantine",
+        "chain of custody",
+        "representative sample",
+        "diagnostic panel",
+        "release",
+        "false negative"
+      ],
+      "accuracyRequirements": [
+        "Incoming clones can introduce pests, pathogens, viroids, mislabeled genetics, resistant organisms, and unknown chemical residues. Quarantine separates this uncertainty from established mother and production stock.",
+        "Testing answers a defined question about the submitted tissue and method. A negative result does not prove permanent freedom from every organism. Uneven pathogen distribution, tissue choice, timing, and sampling design can contribute to false-negative results, so organism-specific laboratory instructions must control sampling.",
+        "Identity and health are separate release gates. A clone may match the expected cultivar yet fail health criteria, or test negative for a limited pathogen panel while its identity remains uncertain."
+      ],
+      "misconceptionGuards": [
+        "A supplier certificate replaces quarantine: A certificate describes its stated scope and sampling history; it cannot establish the absence of every transmissible organism in later material.",
+        "Testing one leaf certifies an entire shipment: A single sample cannot represent a whole shipment without assumptions about sampling coverage, pathogen distribution and test sensitivity."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 and V09-SRC-002 project control sources.",
+        "Punja ZK et al. (2025). Plants 14:830. DOI 10.3390/plants14050830.",
+        "V09-SRC-013 — American Phytopathological Society / PhytoFrontiers diagnostic-assay validation guidance, reverified 2026-08-24. Assay fitness-for-purpose and sample timing/location affect confidence; unequal pathogen distribution can produce false-negative reporting."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-124",
+          "ENC-AUTH-128"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0293"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_01_core-concept-overview.png",
+      "candidateSha256": "99f9b60d50b8bfda2f4f9e89b351e80316ba0bdbe76bd6267012707859e1db23",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "37a650bd5225dc5be1a1b9d4b5cb6f85d31fc1eacf7b92f5a1a97b2f1281b7bd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "7b36443d5bc932ac90f34627ab49892b970e87aae58816f69e9f8c59c98cb9e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_04_measurement-or-data-reference.png",
+      "candidateSha256": "033f6ceff85318db3114f9c07ee2704509a539dfbfa46928cb18965596c520e2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_05_comparison-or-contrast.png",
+      "candidateSha256": "dc5c9986415fa73ea017abdc038365f9c5d2d30d225c2dbc74760cc5db873567",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "0498f03f56aa6de9a2c321811c46c64b0a31081e0aa9559f4455fdd210d5cdd2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_07_environment-or-cultivation-context.png",
+      "candidateSha256": "8588ecded059f0a37016e1a3057660e32e44aa59e4179f10864ecd731281fbe5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_08_microscopy-or-detail-view.png",
+      "candidateSha256": "4e894d1b13486026aa09a7a4689d62c2cab2f0f2f1342eb4a59fa2b6516e815f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_09_misconception-correction.png",
+      "candidateSha256": "f46cb88359021f3ccb1a70aece79fb8ac9f654c4491dceb5c4ec497f3cdcab23",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "visualTaskId": "THC-ENC-174:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Mother-Stock Rotation and Senescence",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Mother-Stock Rotation and Senescence. Objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-174_10_summary-reference-graphic.png",
+      "candidateSha256": "4475b995c4783b538cafb669a66032849b39d6da2cbd46570fc753b79558d026",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-174_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Mother-Stock Rotation and Senescence: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Mother-Stock Rotation and Senescence — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother rotation",
+        "senescence",
+        "physiological drift",
+        "epigenetic change",
+        "somatic mutation",
+        "replacement stock"
+      ],
+      "accuracyRequirements": [
+        "Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+        "Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+        "Micropropagation studies show that stability findings depend on genotype, method, passage number, and test resolution. Recent genome and methylation work supports monitoring rather than assuming indefinite stability."
+      ],
+      "misconceptionGuards": [
+        "Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+        "Old mothers always have mutated genetics: Chronological age alone does not establish a DNA sequence change, and physiological senescence is not synonymous with mutation."
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0294"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_01_core-concept-overview.png",
+      "candidateSha256": "2a37db72a00fe5fab8523b52b27db2d6ee75648ffe8958b29f5202eaa4c9fef2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "1f26f46c5bc17db49cd1b33b3e9810b0105f7a81247a30a8d320fe0864373a50",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "9aea544c58ab1c5f99eff13bdf5505406647e18df912d0dfcd900d751e34e528",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_04_measurement-or-data-reference.png",
+      "candidateSha256": "81e016ac2b0e72abe30a9571e5e7562ed9736e49944c60aeaa97e8d25e24ec67",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_05_comparison-or-contrast.png",
+      "candidateSha256": "724c5249222d226232abfc47f115136604d02d4dfbe92fc7550d13b52e9c37d6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "81600474b3cea37945869778004227ad8869a3d2a2e9f55130087af0642accef",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_07_environment-or-cultivation-context.png",
+      "candidateSha256": "cb433226f2112bcdd8bf01b76375cb640f3cff9654f908b1e9f2c0875e6a7f80",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_08_microscopy-or-detail-view.png",
+      "candidateSha256": "fe2dd62b7791a591cfe9ab1cd9981a17babe8c0318a8bb277391138aa391a328",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_09_misconception-correction.png",
+      "candidateSha256": "efa7af66c0b48c5e43b67b074017ca42b4ac2da5639e9df0f1c6cbb9300b438c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "visualTaskId": "THC-ENC-175:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Tissue Culture Terminology and Workflow",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Tissue Culture Terminology and Workflow. Objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-175_10_summary-reference-graphic.png",
+      "candidateSha256": "77ed39d3d7634b5c899d6f14045ccc6ffc1b6ecf7519aad2cdb9e6b4f230bc7b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-175_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Tissue Culture Terminology and Workflow: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Tissue Culture Terminology and Workflow — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "in vitro",
+        "aseptic",
+        "explant",
+        "meristem",
+        "nodal culture",
+        "micropropagation",
+        "callus",
+        "organogenesis"
+      ],
+      "accuracyRequirements": [
+        "In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+        "Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+        "Meristem-tip culture can support pathogen-reduction programs, but success is organism-, cultivar-, and protocol-dependent. A 2025 cannabis study combining meristem-tip culture with thermotherapy reported HLVd eradication in five of thirteen tested cultivars, so meristem-derived material is not automatically HLVd-free or pathogen-free without organism-specific confirmation testing. Clean-stock claims also require identity control."
+      ],
+      "misconceptionGuards": [
+        "Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+        "All tissue culture is callus culture: In vitro culture encompasses several tissue and organ systems, including organized shoots and embryos, not solely undifferentiated callus."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-134",
+          "ENC-AUTH-135"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0295"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-176",
+      "visualTaskId": "THC-ENC-176:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Explant Selection and Surface Disinfection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Explant Selection and Surface Disinfection. Objective: Select explants and design surface-disinfection trials that reduce external contamination without destroying viable tissue. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-176_01_core-concept-overview.png",
+      "candidateSha256": "e60e5989667e9384898508f46338bf506246bfb7136c7bc7ee21c2c08a7d3477",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-176_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Explant Selection and Surface Disinfection: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Explant Selection and Surface Disinfection — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "surface disinfection",
+        "endophyte",
+        "aseptic transfer",
+        "explant injury",
+        "contamination frequency",
+        "donor preparation"
+      ],
+      "accuracyRequirements": [
+        "Surface disinfection targets organisms on exposed tissue surfaces. It does not reliably eliminate internal endophytes or systemic pathogens. Cannabis nodal explants can carry internal contaminants that emerge after apparently successful surface treatment.",
+        "Explant type, age, source position, donor-room sanitation, preconditioning, chemical identity, concentration, exposure, agitation, rinse quality, and operator technique all influence establishment.",
+        "More aggressive treatment can reduce contamination while also damaging meristems, leaves, and axillary buds. The useful protocol balances viable clean establishment against tissue injury."
+      ],
+      "misconceptionGuards": [
+        "Bleach sterilizes the inside of the plant: Surface disinfectants act on accessible material and do not reliably establish the absence of infectious agents within living tissue.",
+        "Stronger surface treatment is always better: Antimicrobial activity and injury to host tissue are separate effects; greater chemical exposure does not guarantee a better biological outcome."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "V09-SRC-002 project sanitation/safety control source.",
+        "V09-SRC-012 — U.S. EPA cleaning/disinfection and label/contact-time guidance, reverified 2026-08-24; used only for release-control principles, not as a plant-tissue disinfection recipe."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-123",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0296"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-176",
+      "visualTaskId": "THC-ENC-176:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Explant Selection and Surface Disinfection",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Explant Selection and Surface Disinfection. Objective: Select explants and design surface-disinfection trials that reduce external contamination without destroying viable tissue. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-176_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "2743cb3dc371619b741e8a3ce7a08e8687dac03af6272ba615b7f3f134e92039",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-176_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Explant Selection and Surface Disinfection: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Explant Selection and Surface Disinfection — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "surface disinfection",
+        "endophyte",
+        "aseptic transfer",
+        "explant injury",
+        "contamination frequency",
+        "donor preparation"
+      ],
+      "accuracyRequirements": [
+        "Surface disinfection targets organisms on exposed tissue surfaces. It does not reliably eliminate internal endophytes or systemic pathogens. Cannabis nodal explants can carry internal contaminants that emerge after apparently successful surface treatment.",
+        "Explant type, age, source position, donor-room sanitation, preconditioning, chemical identity, concentration, exposure, agitation, rinse quality, and operator technique all influence establishment.",
+        "More aggressive treatment can reduce contamination while also damaging meristems, leaves, and axillary buds. The useful protocol balances viable clean establishment against tissue injury."
+      ],
+      "misconceptionGuards": [
+        "Bleach sterilizes the inside of the plant: Surface disinfectants act on accessible material and do not reliably establish the absence of infectious agents within living tissue.",
+        "Stronger surface treatment is always better: Antimicrobial activity and injury to host tissue are separate effects; greater chemical exposure does not guarantee a better biological outcome."
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "V09-SRC-002 project sanitation/safety control source.",
+        "V09-SRC-012 — U.S. EPA cleaning/disinfection and label/contact-time guidance, reverified 2026-08-24; used only for release-control principles, not as a plant-tissue disinfection recipe."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-123",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0296"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

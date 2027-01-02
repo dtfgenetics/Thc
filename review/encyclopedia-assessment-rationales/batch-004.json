@@ -1,0 +1,2001 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-004",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-061",
+      "title": "Plant Cells, Tissues, and Organ Systems",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-061.json",
+      "prompts": [
+        "For \"Plant Cells, Tissues, and Organ Systems\", explain the mechanism behind this objective: Connect cell structure to dermal, ground, vascular, and meristematic tissues and explain why a whole-plant symptom must be localized before it is diagnosed. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every brown cell is diseased\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Project diagnostic standard: begin by locating the affected organ, tissue region, age class, and spatial distribution before assigning a cause. Damage restricted to growing points suggests a different process from damage beginning on older leaves or along vascular paths. Build a verification plan using the lesson's record set (Plant and organ, Spatial pattern, Cell-level proxy). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-061-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Connect cell structure to dermal, ground, vascular, and meristematic tissues and explain why a whole-plant symptom must be localized before it is diagnosed.",
+            "Use the lesson mechanism or workflow: A cannabis plant is a hierarchy: organelles operate inside cells; cells specialize into tissues; tissues form roots, stems, leaves, and reproductive organs; and those organs exchange water, minerals, carbon, energy, and signals. Plant cells share nuclei, mitochondria, ribosomes, and membranes with other eukaryotes, but their cellulose-rich walls, plastids, and large vacuoles are central to plant function. Turgor presses the living cell contents against the wall, supporting soft tissues without making the wall itself metabolically active.",
+            "Select a discriminating observation or measurement: Plant and organ: Plant ID, genotype, stage, organ, node or root position, and tissue age.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-061-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every brown cell is diseased: Development, senescence, physical injury, heat, salts, and pathogens can all produce dead tissue.",
+            "Correct it using controlled lesson science: Dermal tissues regulate the plant-environment boundary. Ground tissues perform photosynthesis, storage, secretion, and support. Xylem and phloem move water, minerals, sugars, and signals over distance. Meristems preserve populations of dividing cells that produce new organs and vascular connections. The same organ contains several tissue systems, so a leaf spot, wilt, or malformed shoot can arise from surface injury, vascular failure, mesophyll stress, meristem damage, or multiple processes at once.",
+            "Apply the stated transfer limit: Most macroscopic cultivation observations cannot resolve individual cell processes or identify a causal organism. Microscopy, histology, culturing, serological or molecular tests, and controlled comparisons may be required to distinguish mechanisms.",
+            "Name a measurement that could distinguish the explanations: Spatial pattern: Upper/lower canopy, old/new tissue, margin/interveinal/vascular pattern, and symmetry."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-061-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Project diagnostic standard: begin by locating the affected organ, tissue region, age class, and spatial distribution before assigning a cause. Damage restricted to growing points suggests a different process from damage beginning on older leaves or along vascular paths.",
+            "Record a baseline and the intervention with the same method: Plant and organ: Plant ID, genotype, stage, organ, node or root position, and tissue age. | Spatial pattern: Upper/lower canopy, old/new tissue, margin/interveinal/vascular pattern, and symmetry. | Cell-level proxy: Turgor, membrane leakage, chlorophyll index, microscopy, or histology.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Most macroscopic cultivation observations cannot resolve individual cell processes or identify a causal organism. Microscopy, histology, culturing, serological or molecular tests, and controlled comparisons may be required to distinguish mechanisms."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "Canadian Food Inspection Agency. The Biology of Cannabis sativa L. (Cannabis, Hemp, Marijuana). 2021.  Open source",
+        "Trippa D et al. Next-generation methods for early disease detection in crops. Pest Management Science. 2024;80(2):245–261. Open source"
+      ],
+      "evidenceLimits": [
+        "Most macroscopic cultivation observations cannot resolve individual cell processes or identify a causal organism. Microscopy, histology, culturing, serological or molecular tests, and controlled comparisons may be required to distinguish mechanisms.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-061-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-061-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-061-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-062",
+      "title": "Chloroplasts, Chlorophyll, and Light Capture",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-062.json",
+      "prompts": [
+        "For \"Chloroplasts, Chlorophyll, and Light Capture\", explain the mechanism behind this objective: Explain how chloroplast structure and pigment organization capture light while separating leaf greenness from measured photosynthetic performance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Darker green always means faster photosynthesis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use consistent leaf age and canopy position when trending pigment proxies. Comparing a young upper leaf with an old shaded leaf confounds development with treatment. Build a verification plan using the lesson's record set (Leaf identity, Light history, Pigment proxy). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-062-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how chloroplast structure and pigment organization capture light while separating leaf greenness from measured photosynthetic performance.",
+            "Use the lesson mechanism or workflow: Chloroplasts are not bags of chlorophyll. Their thylakoid membranes organize chlorophylls, carotenoids, proteins, electron carriers, and ATP synthase into functional photosystems. The surrounding stroma contains enzymes of carbon fixation and metabolism. Light absorbed by antenna pigments is transferred toward reaction centers, where charge separation begins conversion of photon energy into chemical energy.",
+            "Select a discriminating observation or measurement: Leaf identity: Plant, node, leaflet, age, canopy position, orientation, and sampled area.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-062-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Darker green always means faster photosynthesis: Pigment concentration does not prove stomatal or biochemical carbon-assimilation capacity.",
+            "Correct it using controlled lesson science: Chlorophyll a is central to reaction centers; chlorophyll b broadens light absorption in antenna complexes. Carotenoids add absorption capacity and help dissipate excess excitation. Pigment concentration and antenna organization acclimate to leaf age, nitrogen and magnesium status, spectrum, intensity, and shading. A darker leaf may contain more pigment per area yet still have lower carbon assimilation because stomata, enzymes, temperature, water status, or sink demand are limiting.",
+            "Apply the stated transfer limit: Pigment ratios and optical indices vary with genotype, leaf structure, age, instrument, and sampling protocol. Treat cross-cultivar transfer of any optical index as unvalidated unless the instrument, tissue, sampling method, and cultivar set have been tested directly.",
+            "Name a measurement that could distinguish the explanations: Light history: PPFD, spectrum/fixture, photoperiod, DLI, shade history, and measurement time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-062-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use consistent leaf age and canopy position when trending pigment proxies. Comparing a young upper leaf with an old shaded leaf confounds development with treatment.",
+            "Record a baseline and the intervention with the same method: Leaf identity: Plant, node, leaflet, age, canopy position, orientation, and sampled area. | Light history: PPFD, spectrum/fixture, photoperiod, DLI, shade history, and measurement time. | Pigment proxy: Instrument, calibration, index, replicate points, and any extracted-pigment method.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Pigment ratios and optical indices vary with genotype, leaf structure, age, instrument, and sampling protocol. Treat cross-cultivar transfer of any optical index as unvalidated unless the instrument, tissue, sampling method, and cultivar set have been tested directly."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Blankenship RE. Molecular Mechanisms of Photosynthesis. 3rd ed. Wiley, 2021.  Open source",
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet."
+      ],
+      "evidenceLimits": [
+        "Pigment ratios and optical indices vary with genotype, leaf structure, age, instrument, and sampling protocol. Treat cross-cultivar transfer of any optical index as unvalidated unless the instrument, tissue, sampling method, and cultivar set have been tested directly.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-062-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-062-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-062-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-063",
+      "title": "The Light Reactions of Photosynthesis",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-063.json",
+      "prompts": [
+        "For \"The Light Reactions of Photosynthesis\", explain the mechanism behind this objective: Trace excitation, water oxidation, electron transport, ATP formation, and NADPH production and relate excess excitation to photoprotection and injury risk. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Oxygen in photosynthesis comes from carbon dioxide\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Increase light in steps after transplant, defoliation, environmental change, or low-light propagation. Acclimation changes pigment, leaf thickness, enzymes, and photoprotective capacity. Build a verification plan using the lesson's record set (Photon exposure, Leaf state, Fluorescence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-063-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace excitation, water oxidation, electron transport, ATP formation, and NADPH production and relate excess excitation to photoprotection and injury risk.",
+            "Use the lesson mechanism or workflow: The light reactions occur in thylakoid membranes. Photosystem II absorbs photons and drives oxidation of water, releasing electrons, protons, and molecular oxygen. Electrons pass through carriers that help build a proton gradient. Photosystem I re-excites the electrons, supporting formation of NADPH, while ATP synthase uses the proton gradient to produce ATP. ATP and NADPH then power carbon fixation and other metabolism.",
+            "Select a discriminating observation or measurement: Photon exposure: PPFD map, DLI, spectrum, fixture distance, photoperiod, and change history.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-063-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Oxygen in photosynthesis comes from carbon dioxide: The oxygen released by the light reactions is derived from water.",
+            "Correct it using controlled lesson science: Photon absorption can exceed the capacity to use excitation energy. Plants respond by adjusting antenna organization, redirecting electron flow, dissipating energy through non-photochemical quenching, and repairing damaged photosystem components. If input repeatedly exceeds protective and repair capacity, photoinhibition and oxidative damage can reduce performance.",
+            "Apply the stated transfer limit: Apparent electron-transport rates are model-based estimates and depend on assumptions about absorption and energy partitioning. Whole-canopy carbon gain cannot be inferred from one top-leaf reading.",
+            "Name a measurement that could distinguish the explanations: Leaf state: Age, position, angle, temperature, hydration, and time since lights-on."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-063-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Increase light in steps after transplant, defoliation, environmental change, or low-light propagation. Acclimation changes pigment, leaf thickness, enzymes, and photoprotective capacity.",
+            "Record a baseline and the intervention with the same method: Photon exposure: PPFD map, DLI, spectrum, fixture distance, photoperiod, and change history. | Leaf state: Age, position, angle, temperature, hydration, and time since lights-on. | Fluorescence: Instrument, dark/light adaptation, protocol, parameter, replicates, and baseline.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Apparent electron-transport rates are model-based estimates and depend on assumptions about absorption and energy partitioning. Whole-canopy carbon gain cannot be inferred from one top-leaf reading."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Blankenship RE. Molecular Mechanisms of Photosynthesis. 3rd ed. Wiley, 2021.  Open source",
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
+        "Holweg MMSF et al. The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science. 2024;15:1393803.  Open source"
+      ],
+      "evidenceLimits": [
+        "Apparent electron-transport rates are model-based estimates and depend on assumptions about absorption and energy partitioning. Whole-canopy carbon gain cannot be inferred from one top-leaf reading.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-063-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-063-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-063-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-064",
+      "title": "Carbon Fixation and the Calvin Cycle",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-064.json",
+      "prompts": [
+        "For \"Carbon Fixation and the Calvin Cycle\", explain the mechanism behind this objective: Explain how Rubisco fixes carbon dioxide in a C3 plant and why ATP, NADPH, stomatal supply, enzyme capacity, and product use jointly limit assimilation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The Calvin cycle occurs only in darkness\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Do not treat a leaf-level CO2 response as a whole-crop yield prediction. In cannabis, measured leaf gas-exchange response to elevated CO2 varies with genotype and chamber conditions; whole-crop benefit still requires direct testing under the actual light, temperature, water, nutrition, root-zone, and sink context. Build a verification plan using the lesson's record set (Gas exchange, Leaf selection, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-064-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how Rubisco fixes carbon dioxide in a C3 plant and why ATP, NADPH, stomatal supply, enzyme capacity, and product use jointly limit assimilation.",
+            "Use the lesson mechanism or workflow: In the chloroplast stroma, Rubisco adds carbon dioxide to RuBP. The unstable product yields two three-carbon molecules that are reduced using ATP and NADPH from the light reactions. Some triose phosphate leaves the cycle to support sucrose, starch, amino acids, lipids, cell walls, and specialized metabolism; the remainder regenerates RuBP.",
+            "Select a discriminating observation or measurement: Gas exchange: Net assimilation, stomatal conductance, intercellular CO2, transpiration, and chamber settings.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-064-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The Calvin cycle occurs only in darkness: It does not directly require photons, but in normal leaves it depends strongly on products and regulation generated in light.",
+            "Correct it using controlled lesson science: Carbon fixation is coupled to supply and demand. CO2 must diffuse through the boundary layer, stomata, intercellular air spaces, and mesophyll to chloroplasts. Rubisco activation, electron transport, phosphate availability, temperature, water status, nitrogen allocation, and the capacity of sinks to use or store products all affect the measured rate.",
+            "Apply the stated transfer limit: Leaf-chamber results represent a small area over a short interval. Scaling them to daily whole-canopy biomass requires canopy, respiration, time, and allocation information.",
+            "Name a measurement that could distinguish the explanations: Leaf selection: Plant, node, age, canopy position, area, health, and acclimation time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-064-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Do not treat a leaf-level CO2 response as a whole-crop yield prediction. In cannabis, measured leaf gas-exchange response to elevated CO2 varies with genotype and chamber conditions; whole-crop benefit still requires direct testing under the actual light, temperature, water, nutrition, root-zone, and sink context.",
+            "Record a baseline and the intervention with the same method: Gas exchange: Net assimilation, stomatal conductance, intercellular CO2, transpiration, and chamber settings. | Leaf selection: Plant, node, age, canopy position, area, health, and acclimation time. | Environment: PPFD, CO2, leaf temperature, VPD, airflow, and time in photoperiod.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Leaf-chamber results represent a small area over a short interval. Scaling them to daily whole-canopy biomass requires canopy, respiration, time, and allocation information."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Blankenship RE. Molecular Mechanisms of Photosynthesis. 3rd ed. Wiley, 2021.  Open source",
+        "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
+        "Shiponi S and Bernstein N. The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morphophysiology. Frontiers in Plant Science. 2021;12:657323.  Open source"
+      ],
+      "evidenceLimits": [
+        "Leaf-chamber results represent a small area over a short interval. Scaling them to daily whole-canopy biomass requires canopy, respiration, time, and allocation information.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-064-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-064-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-064-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-065",
+      "title": "Net Photosynthesis Versus Gross Photosynthesis",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-065.json",
+      "prompts": [
+        "For \"Net Photosynthesis Versus Gross Photosynthesis\", explain the mechanism behind this objective: Distinguish gross carbon fixation, leaf respiration, net CO2 exchange, and whole-crop carbon balance so that measurements are not mislabeled as yield. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Net photosynthesis is gross photosynthesis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Label measurements precisely: leaf net assimilation at stated chamber settings, whole-plant dry-mass gain over stated dates, or harvested inflorescence dry mass under a defined trim standard. Build a verification plan using the lesson's record set (Measurement scale, Exchange method, Biomass). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-065-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish gross carbon fixation, leaf respiration, net CO2 exchange, and whole-crop carbon balance so that measurements are not mislabeled as yield.",
+            "Use the lesson mechanism or workflow: Gross photosynthesis is not normally observed directly by a standard leaf gas-exchange reading. A chamber reports net exchange: CO2 entering through photosynthetic fixation minus CO2 released by mitochondrial respiration and other processes occurring during the measurement. Different methods estimate gross photosynthesis by combining net exchange with modeled or measured respiration.",
+            "Select a discriminating observation or measurement: Measurement scale: Leaf, branch, plant, canopy, room, area basis, and time interval.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-065-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Net photosynthesis is gross photosynthesis: Net exchange already includes simultaneous carbon losses.",
+            "Correct it using controlled lesson science: Scale changes meaning. A sunlit upper leaf can have positive net assimilation while shaded leaves, stems, roots, and developing tissues consume carbohydrates. Over a dark period the crop is a net respiratory carbon source. Over days, carbon is also lost through leaf drop, root turnover, exudates, volatile compounds, pruning, and harvested or discarded tissue.",
+            "Apply the stated transfer limit: Methods for estimating daytime respiration and gross photosynthesis use assumptions that can change results. Avoid comparing values produced by different protocols as if they were identical.",
+            "Name a measurement that could distinguish the explanations: Exchange method: Instrument, chamber, light, CO2, temperature, VPD, flow, and corrections."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-065-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Label measurements precisely: leaf net assimilation at stated chamber settings, whole-plant dry-mass gain over stated dates, or harvested inflorescence dry mass under a defined trim standard.",
+            "Record a baseline and the intervention with the same method: Measurement scale: Leaf, branch, plant, canopy, room, area basis, and time interval. | Exchange method: Instrument, chamber, light, CO2, temperature, VPD, flow, and corrections. | Biomass: Fresh/dry basis, organ fractions, sampling dates, drying endpoint, and destructive replicate.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Methods for estimating daytime respiration and gross photosynthesis use assumptions that can change results. Avoid comparing values produced by different protocols as if they were identical."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
+        "Collado CE et al. Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Crop Growth, and Cutting Production in Cannabis sativa. Frontiers in Plant Science. 2024;15:1371702.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet."
+      ],
+      "evidenceLimits": [
+        "Methods for estimating daytime respiration and gross photosynthesis use assumptions that can change results. Avoid comparing values produced by different protocols as if they were identical.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-065-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-065-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-065-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-066",
+      "title": "Photorespiration and Temperature Stress",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-066.json",
+      "prompts": [
+        "For \"Photorespiration and Temperature Stress\", explain the mechanism behind this objective: Explain Rubisco oxygenation, the photorespiratory recovery pathway, and why temperature stress cannot be reduced to a single universal leaf limit. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Photorespiration happens only during extreme heat\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record leaf and root-zone temperature in addition to air temperature. Diagnose the combined water, light, CO2, and duration context before attributing reduced growth to photorespiration. Build a verification plan using the lesson's record set (Thermal exposure, Gas context, Light context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-066-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain Rubisco oxygenation, the photorespiratory recovery pathway, and why temperature stress cannot be reduced to a single universal leaf limit.",
+            "Use the lesson mechanism or workflow: Cannabis uses C3 photosynthesis. Rubisco can add oxygen instead of CO2 to RuBP, producing one normal three-carbon product and one two-carbon product. The photorespiratory pathway spans chloroplasts, peroxisomes, and mitochondria to recover much of that carbon, while consuming ATP and reducing net carbon gain.",
+            "Select a discriminating observation or measurement: Thermal exposure: Air, leaf, and root-zone temperature; maximum, duration, timing, and recovery period.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-066-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Photorespiration happens only during extreme heat: It is a normal feature of C3 photosynthesis whose relative rate changes with conditions.",
+            "Correct it using controlled lesson science: Oxygenation becomes relatively more important as leaf temperature rises, CO2 availability at Rubisco falls, or stomata restrict diffusion. However, photorespiration is not simply useless waste. It interacts with nitrogen metabolism, redox balance, and dissipation of excess energy; suppressing it without redesigning the system can create other problems.",
+            "Apply the stated transfer limit: Cannabis-specific temperature-response datasets remain narrower than the genetic diversity and production environments in use. Do not turn one cultivar study into a universal threshold.",
+            "Name a measurement that could distinguish the explanations: Gas context: CO2, RH/VPD, airflow, stomatal conductance, and intercellular CO2 if measured."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-066-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record leaf and root-zone temperature in addition to air temperature. Diagnose the combined water, light, CO2, and duration context before attributing reduced growth to photorespiration.",
+            "Record a baseline and the intervention with the same method: Thermal exposure: Air, leaf, and root-zone temperature; maximum, duration, timing, and recovery period. | Gas context: CO2, RH/VPD, airflow, stomatal conductance, and intercellular CO2 if measured. | Light context: PPFD, DLI, spectrum, canopy position, and simultaneous heat load.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific temperature-response datasets remain narrower than the genetic diversity and production environments in use. Do not turn one cultivar study into a universal threshold."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Blankenship RE. Molecular Mechanisms of Photosynthesis. 3rd ed. Wiley, 2021.  Open source",
+        "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
+        "Pena MM et al. Genotypic Variation in Photosynthesis and Biomass Partitioning Underlies Agronomic Performance and Cannabinoid Profile in Cannabis sativa Under Drought. Plants. 2025.  Open source"
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific temperature-response datasets remain narrower than the genetic diversity and production environments in use. Do not turn one cultivar study into a universal threshold.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-066-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-066-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-066-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-067",
+      "title": "Cellular Respiration and Night Metabolism",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-067.json",
+      "prompts": [
+        "For \"Cellular Respiration and Night Metabolism\", explain the mechanism behind this objective: Trace carbohydrate oxidation through glycolysis, the tricarboxylic-acid cycle, and mitochondrial electron transport and relate night conditions to carbon cost and crop function. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Plants respire only at night\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Evaluate night temperature by crop response and carbon balance, not by a simplistic claim that colder always saves energy. Root temperature and dew-point risk can move independently from air temperature. Build a verification plan using the lesson's record set (Day/night regime, Carbon context, Oxygen risk). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-067-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace carbohydrate oxidation through glycolysis, the tricarboxylic-acid cycle, and mitochondrial electron transport and relate night conditions to carbon cost and crop function.",
+            "Use the lesson mechanism or workflow: Plant mitochondria respire day and night. Glycolysis converts sugars to pyruvate; mitochondrial metabolism oxidizes carbon and transfers electrons to the respiratory chain; oxygen acts as the terminal electron acceptor; and ATP synthase produces ATP. Respiration also supplies intermediates for amino acids, lipids, cell walls, pigments, and defense compounds.",
+            "Select a discriminating observation or measurement: Day/night regime: Air, leaf, and root-zone temperature; timing, transitions, and dark-period duration.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-067-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Plants respire only at night: Mitochondrial respiration continues in illuminated tissues.",
+            "Correct it using controlled lesson science: Respiratory cost has growth and maintenance components. Constructing new tissue requires energy and carbon skeletons; maintaining more living biomass raises continuing costs. Temperature strongly influences reaction rates, but acclimation, substrate availability, tissue age, and oxygen change the response. Roots, meristems, developing flowers, and wounded tissues can have high demand even when they are not photosynthetic.",
+            "Apply the stated transfer limit: Room CO2 concentration is not a direct crop-respiration measurement. Quantifying crop respiration requires a room-specific CO2 mass balance or controlled flux method that accounts for ventilation or leakage, enrichment, substrate and microbial exchange, occupants, and sensor placement.",
+            "Name a measurement that could distinguish the explanations: Carbon context: DLI, leaf area, pruning, starch or soluble sugars if measured, and recent stress."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-067-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Evaluate night temperature by crop response and carbon balance, not by a simplistic claim that colder always saves energy. Root temperature and dew-point risk can move independently from air temperature.",
+            "Record a baseline and the intervention with the same method: Day/night regime: Air, leaf, and root-zone temperature; timing, transitions, and dark-period duration. | Carbon context: DLI, leaf area, pruning, starch or soluble sugars if measured, and recent stress. | Oxygen risk: Root-zone moisture, porosity, solution temperature, dissolved oxygen, and pump events.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Room CO2 concentration is not a direct crop-respiration measurement. Quantifying crop respiration requires a room-specific CO2 mass balance or controlled flux method that accounts for ventilation or leakage, enrichment, substrate and microbial exchange, occupants, and sensor placement."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "Collado CE et al. Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Crop Growth, and Cutting Production in Cannabis sativa. Frontiers in Plant Science. 2024;15:1371702.  Open source",
+        "Tusi A and Shimazu T. The Essential Factor of Ventilation Rate in Prediction of Photosynthetic Rate Using the CO2 Balance Method. Reviews in Agricultural Science. 2020;8:279–299. Open source"
+      ],
+      "evidenceLimits": [
+        "Room CO2 concentration is not a direct crop-respiration measurement. Quantifying crop respiration requires a room-specific CO2 mass balance or controlled flux method that accounts for ventilation or leakage, enrichment, substrate and microbial exchange, occupants, and sensor placement.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-067-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-067-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-067-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-068",
+      "title": "Stomata, Guard Cells, and Gas Exchange",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-068.json",
+      "prompts": [
+        "For \"Stomata, Guard Cells, and Gas Exchange\", explain the mechanism behind this objective: Explain how guard-cell regulation couples carbon dioxide entry to water loss and interpret assimilation, conductance, transpiration, and internal CO2 together. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Open stomata are always healthy\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When plants wilt with wet media, consider hydraulic failure, root hypoxia, salinity, and high demand—not just irrigation volume. Stomatal closure may be protective rather than the primary defect. Build a verification plan using the lesson's record set (Gas exchange, Chamber, Plant). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-068-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how guard-cell regulation couples carbon dioxide entry to water loss and interpret assimilation, conductance, transpiration, and internal CO2 together.",
+            "Use the lesson mechanism or workflow: Guard cells regulate pore aperture by changing ion content, osmotic potential, and turgor. Light, internal CO2, vapor-pressure demand, abscisic acid, leaf water status, temperature, circadian signals, and hydraulic status interact. Opening supports CO2 diffusion into the leaf but also increases water-vapor diffusion outward.",
+            "Select a discriminating observation or measurement: Gas exchange: Assimilation, stomatal conductance, transpiration, intercellular CO2, and calculated efficiency metric.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-068-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Open stomata are always healthy: Excess opening under high demand can accelerate dehydration; closure can be adaptive.",
+            "Correct it using controlled lesson science: Gas-exchange variables must be interpreted as a set. Net assimilation can fall because stomata close, mesophyll diffusion declines, photosynthetic biochemistry is impaired, or several limits combine. Transpiration depends on conductance and the vapor gradient. Intercellular CO2 can help separate limitation classes, but errors in leaf area, leaks, boundary-layer conductance, or nonuniform stomatal behavior can mislead.",
+            "Apply the stated transfer limit: Stomatal responses can vary across a leaf and canopy. Gas-exchange calculations assume a defined leaf area and mixing behavior that must be verified for unusual leaf shapes and chamber fit.",
+            "Name a measurement that could distinguish the explanations: Chamber: Flow, CO2, PPFD, leaf temperature, VPD, fan setting, area, and leak correction."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-068-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When plants wilt with wet media, consider hydraulic failure, root hypoxia, salinity, and high demand—not just irrigation volume. Stomatal closure may be protective rather than the primary defect.",
+            "Record a baseline and the intervention with the same method: Gas exchange: Assimilation, stomatal conductance, transpiration, intercellular CO2, and calculated efficiency metric. | Chamber: Flow, CO2, PPFD, leaf temperature, VPD, fan setting, area, and leak correction. | Plant: Genotype, stage, leaf age/position, health, irrigation timing, and replicate.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Stomatal responses can vary across a leaf and canopy. Gas-exchange calculations assume a defined leaf area and mixing behavior that must be verified for unusual leaf shapes and chamber fit."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
+        "Collado CE et al. Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Crop Growth, and Cutting Production in Cannabis sativa. Frontiers in Plant Science. 2024;15:1371702.  Open source",
+        "Shiponi S and Bernstein N. The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morphophysiology. Frontiers in Plant Science. 2021;12:657323.  Open source"
+      ],
+      "evidenceLimits": [
+        "Stomatal responses can vary across a leaf and canopy. Gas-exchange calculations assume a defined leaf area and mixing behavior that must be verified for unusual leaf shapes and chamber fit.",
+        "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-068-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-068-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-068-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-069",
+      "title": "Xylem Transport and the Cohesion-Tension Mechanism",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-069.json",
+      "prompts": [
+        "For \"Xylem Transport and the Cohesion-Tension Mechanism\", explain the mechanism behind this objective: Trace water and mineral movement through xylem and explain how transpiration, hydraulic resistance, cavitation, roots, and environment shape supply to the canopy. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Roots pump all water upward\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Support heavy branches without crushing stems, and distinguish superficial bending injury from vascular collapse. Track wilt above and below an injury point. Build a verification plan using the lesson's record set (Hydraulic path, Demand, Supply). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-069-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace water and mineral movement through xylem and explain how transpiration, hydraulic resistance, cavitation, roots, and environment shape supply to the canopy.",
+            "Use the lesson mechanism or workflow: Mature xylem vessels and tracheids are largely dead conduits connected from roots through stems and leaf veins. Evaporation from moist cell walls in leaves creates tension that is transmitted down cohesive water columns. Adhesion to conduit walls and xylem anatomy help maintain the pathway. This transpiration-driven pull explains most daytime upward flow in actively growing plants.",
+            "Select a discriminating observation or measurement: Hydraulic path: Root system, stem diameter, branch order, injury points, support ties, and vascular discoloration.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-069-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Roots pump all water upward: Transpiration-driven tension supplies most daytime xylem flow; root pressure is context-dependent.",
+            "Correct it using controlled lesson science: The pathway has resistance at soil-to-root contact, root tissues, stem conduits, branch junctions, petioles, and leaves. Water supply can fail even when the reservoir is full if roots are hypoxic, saline, cold, diseased, physically disconnected, or too small for atmospheric demand. Narrower or embolized conduits increase resistance.",
+            "Apply the stated transfer limit: Direct hydraulic measurements are uncommon in cannabis cultivation. Stem diameter changes, pot mass, and wilt are useful proxies but cannot by themselves identify cavitation.",
+            "Name a measurement that could distinguish the explanations: Demand: Leaf area, PPFD, leaf temperature, VPD, airflow, CO2, and time of day."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-069-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Support heavy branches without crushing stems, and distinguish superficial bending injury from vascular collapse. Track wilt above and below an injury point.",
+            "Record a baseline and the intervention with the same method: Hydraulic path: Root system, stem diameter, branch order, injury points, support ties, and vascular discoloration. | Demand: Leaf area, PPFD, leaf temperature, VPD, airflow, CO2, and time of day. | Supply: Root-zone water distribution, EC, temperature, oxygen risk, and irrigation uniformity.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct hydraulic measurements are uncommon in cannabis cultivation. Stem diameter changes, pot mass, and wilt are useful proxies but cannot by themselves identify cavitation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "Pena MM et al. Genotypic Variation in Photosynthesis and Biomass Partitioning Underlies Agronomic Performance and Cannabinoid Profile in Cannabis sativa Under Drought. Plants. 2025.  Open source",
+        "Khait I et al. Sounds emitted by plants under stress are airborne and informative. Cell (2023). https://doi.org/10.1016/j.cell.2023.03.009"
+      ],
+      "evidenceLimits": [
+        "Direct hydraulic measurements are uncommon in cannabis cultivation. Stem diameter changes, pot mass, and wilt are useful proxies but cannot by themselves identify cavitation.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-069-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-069-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-069-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-070",
+      "title": "Phloem Transport and Sugar Allocation",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-070.json",
+      "prompts": [
+        "For \"Phloem Transport and Sugar Allocation\", explain the mechanism behind this objective: Explain pressure-driven translocation from source to sink and use phloem logic to interpret growth, pruning, girdling, and organ competition. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Phloem moves only downward\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Pruning removes both sinks and future source leaves. The result depends on timing, remaining leaf area, vascular connections, plant reserves, and the ability of other sinks to use redirected carbon. Build a verification plan using the lesson's record set (Source tissue, Sink tissue, Vascular event). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-070-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain pressure-driven translocation from source to sink and use phloem logic to interpret growth, pruning, girdling, and organ competition.",
+            "Use the lesson mechanism or workflow: Photosynthetic leaves export much of their fixed carbon as sucrose. Loading raises solute concentration in sieve elements, water enters osmotically from nearby xylem, and pressure increases. At sinks, unloading and metabolism reduce solute concentration and pressure. The resulting pressure gradient drives bulk flow through sieve tubes.",
+            "Select a discriminating observation or measurement: Source tissue: Leaf age, area, light exposure, health, carbohydrate status if measured, and export stage.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-070-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Phloem moves only downward: Movement follows pressure gradients between sources and sinks in multiple directions.",
+            "Correct it using controlled lesson science: Phloem transport is not simply downward. A mature leaf can export to a growing apex, root, branch, or inflorescence according to vascular connections and sink demand. Different source-sink pathways can operate simultaneously, and a developing leaf can shift from importer to exporter as it matures.",
+            "Apply the stated transfer limit: Allocation cannot be proven from appearance alone. Isotopic tracing, repeated organ biomass, metabolite analysis, or transcript data provide stronger evidence than one harvest weight.",
+            "Name a measurement that could distinguish the explanations: Sink tissue: Root, apex, branch, flower, seed, wound, or storage tissue; stage and growth rate."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-070-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Pruning removes both sinks and future source leaves. The result depends on timing, remaining leaf area, vascular connections, plant reserves, and the ability of other sinks to use redirected carbon.",
+            "Record a baseline and the intervention with the same method: Source tissue: Leaf age, area, light exposure, health, carbohydrate status if measured, and export stage. | Sink tissue: Root, apex, branch, flower, seed, wound, or storage tissue; stage and growth rate. | Vascular event: Pruning, topping, bending, girdling, lesion, tie pressure, or pathogen observation.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Allocation cannot be proven from appearance alone. Isotopic tracing, repeated organ biomass, metabolite analysis, or transcript data provide stronger evidence than one harvest weight."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Jost R et al. Sink Strength, Nutrient Allocation, Cannabinoid Yield, and Associated Transcript Profiles Vary in Two Drug-Type Cannabis Chemovars. Journal of Experimental Botany. 2025;76:152-174.  Open source",
+        "Alden MJ and Faust JE. Cultivation Strategies to Modify Biomass Partitioning and Improve Yield in Controlled-Environment Production of High-Cannabidiol Cannabis. HortScience. 2024;59:1511-1519.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet."
+      ],
+      "evidenceLimits": [
+        "Allocation cannot be proven from appearance alone. Isotopic tracing, repeated organ biomass, metabolite analysis, or transcript data provide stronger evidence than one harvest weight.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-070-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-070-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-070-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-071",
+      "title": "Source Leaves and Sink Tissues",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-071.json",
+      "prompts": [
+        "For \"Source Leaves and Sink Tissues\", explain the mechanism behind this objective: Classify changing source and sink roles and explain how sink strength, vascular connection, organ stage, and genotype influence allocation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every fan leaf is always a source\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Protect productive source leaves unless a defined canopy, disease, or airflow objective justifies removal. Judge defoliation by remaining functional leaf area and subsequent organ growth, not by light penetration alone. Build a verification plan using the lesson's record set (Organ classification, Source capacity, Sink activity). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-071-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Classify changing source and sink roles and explain how sink strength, vascular connection, organ stage, and genotype influence allocation.",
+            "Use the lesson mechanism or workflow: Source and sink are functional states, not permanent organ names. Mature illuminated leaves commonly export sucrose. Young leaves, roots, meristems, wounded tissues, developing flowers, and seeds commonly import. As a leaf expands and its photosynthesis exceeds its own demand, it transitions toward source behavior. During senescence, nutrients can be remobilized even while photosynthetic capacity declines.",
+            "Select a discriminating observation or measurement: Organ classification: Source, transitional, sink, senescing, or uncertain; basis and date.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-071-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every fan leaf is always a source: Young, shaded, damaged, or senescing leaves may import or contribute little net carbon.",
+            "Correct it using controlled lesson science: Sink strength depends on organ size, metabolic activity, developmental program, vascular connection, hormones, temperature, nutrient status, and genotype. A large sink that cannot unload or metabolize imported carbon may accumulate sugars and feed back on source photosynthesis. Additional source leaf area does not guarantee greater flower or total biomass when transport, sink demand, or feedback limits carbon use.",
+            "Apply the stated transfer limit: Source-sink status changes over hours and development. Organ dry mass and sugar pools are indirect; flux measurements or isotopic tracing are needed for direct allocation evidence.",
+            "Name a measurement that could distinguish the explanations: Source capacity: Leaf area, light exposure, assimilation or chlorophyll proxy, age, and health."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-071-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Protect productive source leaves unless a defined canopy, disease, or airflow objective justifies removal. Judge defoliation by remaining functional leaf area and subsequent organ growth, not by light penetration alone.",
+            "Record a baseline and the intervention with the same method: Organ classification: Source, transitional, sink, senescing, or uncertain; basis and date. | Source capacity: Leaf area, light exposure, assimilation or chlorophyll proxy, age, and health. | Sink activity: Organ number, size, growth interval, developmental stage, and dry mass.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Source-sink status changes over hours and development. Organ dry mass and sugar pools are indirect; flux measurements or isotopic tracing are needed for direct allocation evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Jost R et al. Sink Strength, Nutrient Allocation, Cannabinoid Yield, and Associated Transcript Profiles Vary in Two Drug-Type Cannabis Chemovars. Journal of Experimental Botany. 2025;76:152-174.  Open source",
+        "Danziger N and Bernstein N. Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield per Area in Drug-Type Medical Cannabis. Frontiers in Plant Science. 2022;13:713481.  Open source",
+        "Alden MJ and Faust JE. Cultivation Strategies to Modify Biomass Partitioning and Improve Yield in Controlled-Environment Production of High-Cannabidiol Cannabis. HortScience. 2024;59:1511-1519.  Open source"
+      ],
+      "evidenceLimits": [
+        "Source-sink status changes over hours and development. Organ dry mass and sugar pools are indirect; flux measurements or isotopic tracing are needed for direct allocation evidence.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-071-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-071-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-071-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-072",
+      "title": "Leaf Area, Canopy Photosynthesis, and Self-Shading",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-072.json",
+      "prompts": [
+        "For \"Leaf Area, Canopy Photosynthesis, and Self-Shading\", explain the mechanism behind this objective: Scale from a single leaf to a layered canopy and use leaf area, light distribution, leaf age, and spatial uniformity to evaluate productive canopy structure. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every shaded leaf is useless\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map light on a grid at the actual canopy plane and repeat after major training or stretch. Include lower-canopy measurements when vertical uniformity matters. Build a verification plan using the lesson's record set (Canopy geometry, Light map, Microclimate). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-072-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Scale from a single leaf to a layered canopy and use leaf area, light distribution, leaf age, and spatial uniformity to evaluate productive canopy structure.",
+            "Use the lesson mechanism or workflow: Canopy carbon gain depends on intercepted photons and how efficiently leaves at different depths use them. Upper leaves receive more direct light and can saturate or overheat while lower leaves remain below useful rates. Leaf angle, size, spacing, internode length, branch distribution, plant density, spectrum, and fixture geometry shape the light profile.",
+            "Select a discriminating observation or measurement: Canopy geometry: Area, height, depth, plant density, branch distribution, and leaf-area method.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-072-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every shaded leaf is useless: Lower leaves may contribute positive carbon and stored nutrients depending on their light and age.",
+            "Correct it using controlled lesson science: Adding leaf area initially increases interception, but gains diminish as overlap increases. Very dense canopies create persistent shade, high humidity, weak airflow, and low-productivity leaves. Excessive removal has the opposite cost: less photon interception, fewer reserves, and reduced capacity to support roots and flowers.",
+            "Apply the stated transfer limit: Leaf-area index and canopy photosynthesis are method-dependent. Destructive leaf-area measurements, image segmentation, and light-extinction models each carry sampling and geometry errors.",
+            "Name a measurement that could distinguish the explanations: Light map: Grid coordinates, PPFD, DLI, sensor, height, fixture settings, and uniformity metric."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-072-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map light on a grid at the actual canopy plane and repeat after major training or stretch. Include lower-canopy measurements when vertical uniformity matters.",
+            "Record a baseline and the intervention with the same method: Canopy geometry: Area, height, depth, plant density, branch distribution, and leaf-area method. | Light map: Grid coordinates, PPFD, DLI, sensor, height, fixture settings, and uniformity metric. | Microclimate: Temperature, RH/VPD, airflow, CO2, and leaf temperature by depth.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Leaf-area index and canopy photosynthesis are method-dependent. Destructive leaf-area measurements, image segmentation, and light-extinction models each carry sampling and geometry errors."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Danziger N and Bernstein N. Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield per Area in Drug-Type Medical Cannabis. Frontiers in Plant Science. 2022;13:713481.  Open source",
+        "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
+        "Collado CE et al. Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Crop Growth, and Cutting Production in Cannabis sativa. Frontiers in Plant Science. 2024;15:1371702.  Open source"
+      ],
+      "evidenceLimits": [
+        "Leaf-area index and canopy photosynthesis are method-dependent. Destructive leaf-area measurements, image segmentation, and light-extinction models each carry sampling and geometry errors.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-072-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-072-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-072-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-073",
+      "title": "Plant Hormones: Auxin",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-073.json",
+      "prompts": [
+        "For \"Plant Hormones: Auxin\", explain the mechanism behind this objective: Explain auxin synthesis, polar transport, concentration- and tissue-dependent responses, and its roles in apical dominance, tropisms, vascular development, and adventitious rooting. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Auxin is only a rooting hormone\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record active ingredient, concentration, formulation, lot, exposure method, and untreated control when evaluating rooting hormones. Brand name alone is not reproducible. Build a verification plan using the lesson's record set (Plant material, Auxin treatment, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-073-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain auxin synthesis, polar transport, concentration- and tissue-dependent responses, and its roles in apical dominance, tropisms, vascular development, and adventitious rooting.",
+            "Use the lesson mechanism or workflow: Auxin is produced strongly in young shoot tissues and developing organs and is transported through regulated cellular and vascular routes. It influences cell expansion, vascular differentiation, tropic curvature, lateral-root development, apical dominance, fruit development, and wound responses. Response depends on concentration, tissue, developmental state, other hormones, and transport direction.",
+            "Select a discriminating observation or measurement: Plant material: Genotype, mother ID, node, tissue age, cutting size, and mother condition.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-073-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Auxin is only a rooting hormone: It participates in many developmental and transport processes.",
+            "Correct it using controlled lesson science: Apical dominance is a network, not an auxin faucet. Auxin moving from the shoot apex affects branching indirectly through interactions with cytokinins, strigolactones, sugar availability, and bud-local signals. Removing the apex changes those relationships and can release several buds, but branch number and vigor still depend on genotype, node maturity, roots, light, and resources.",
+            "Apply the stated transfer limit: Commercial formulations and legal uses vary. Cannabis rooting results from one cultivar, substrate, or concentration should be validated with controls before becoming an SOP.",
+            "Name a measurement that could distinguish the explanations: Auxin treatment: Active ingredient, concentration, formulation, lot, exposure, date, and control."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-073-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record active ingredient, concentration, formulation, lot, exposure method, and untreated control when evaluating rooting hormones. Brand name alone is not reproducible.",
+            "Record a baseline and the intervention with the same method: Plant material: Genotype, mother ID, node, tissue age, cutting size, and mother condition. | Auxin treatment: Active ingredient, concentration, formulation, lot, exposure, date, and control. | Environment: Rooting medium, temperature, humidity/VPD, PPFD, oxygen risk, and sanitation.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Commercial formulations and legal uses vary. Cannabis rooting results from one cultivar, substrate, or concentration should be validated with controls before becoming an SOP."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Campbell BJ et al. Evaluation of Substrate Composition and Exogenous Hormone Application on Rooting Success of Cannabis sativa Cuttings. PLOS ONE. 2021;16:e0249160.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "THC - Teaching Healthy Cultivation. Cultivation SOP Source Materials Packet v1. May 2026.  Project source packet."
+      ],
+      "evidenceLimits": [
+        "Commercial formulations and legal uses vary. Cannabis rooting results from one cultivar, substrate, or concentration should be validated with controls before becoming an SOP.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-073-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-073-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-073-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-074",
+      "title": "Plant Hormones: Cytokinins",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-074.json",
+      "prompts": [
+        "For \"Plant Hormones: Cytokinins\", explain the mechanism behind this objective: Explain cytokinin synthesis, transport, cell-division and shoot-development roles, and why cytokinin effects depend on auxin balance, genotype, tissue, and nutrient status. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cytokinin simply makes plants bushy\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat tissue-culture cytokinin protocols as genotype-specific experiments with hormone-free and known-protocol controls. Record carryover across subcultures. Build a verification plan using the lesson's record set (Material, Regulator, Culture/system). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-074-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain cytokinin synthesis, transport, cell-division and shoot-development roles, and why cytokinin effects depend on auxin balance, genotype, tissue, and nutrient status.",
+            "Use the lesson mechanism or workflow: Cytokinins are produced in several tissues, including active roots and developing organs, and move through xylem, phloem, and local cell networks. They influence cell division, meristem activity, chloroplast development, axillary-bud growth, nutrient allocation, and senescence. Their effects are conditional rather than universally stimulatory.",
+            "Select a discriminating observation or measurement: Material: Genotype, explant type, node, physiological age, source plant, and health status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-074-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cytokinin simply makes plants bushy: Branching also depends on auxin, sugars, strigolactones, buds, roots, and environment.",
+            "Correct it using controlled lesson science: Auxin and cytokinin interactions are especially important in tissue culture and branching. In vitro, their relative activities can bias shoot formation, root formation, callus, or abnormal growth, but the effective range depends on genotype, explant, basal medium, light, and prior physiological state. A ratio is not a transferable recipe.",
+            "Apply the stated transfer limit: Cannabis cytokinin research is concentrated in micropropagation and varies greatly by genotype. Visual shoot multiplication alone does not establish genetic identity, epigenetic stability, pathogen freedom, or long-term phenotypic fidelity.",
+            "Name a measurement that could distinguish the explanations: Regulator: Cytokinin identity, concentration, auxin combination, exposure duration, and subculture count."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-074-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat tissue-culture cytokinin protocols as genotype-specific experiments with hormone-free and known-protocol controls. Record carryover across subcultures.",
+            "Record a baseline and the intervention with the same method: Material: Genotype, explant type, node, physiological age, source plant, and health status. | Regulator: Cytokinin identity, concentration, auxin combination, exposure duration, and subculture count. | Culture/system: Basal medium, vessels, light, temperature, gas exchange, and contamination status.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis cytokinin research is concentrated in micropropagation and varies greatly by genotype. Visual shoot multiplication alone does not establish genetic identity, epigenetic stability, pathogen freedom, or long-term phenotypic fidelity."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "THC - Teaching Healthy Cultivation. Cultivation SOP Source Materials Packet v1. May 2026.  Project source packet.",
+        "Holmes JE et al. Variables Affecting Shoot Growth and Plantlet Recovery in Tissue Cultures of Drug-Type Cannabis sativa L. Frontiers in Plant Science. 2021;12:732344.  Open source"
+      ],
+      "evidenceLimits": [
+        "Cannabis cytokinin research is concentrated in micropropagation and varies greatly by genotype. Visual shoot multiplication alone does not establish genetic identity, epigenetic stability, pathogen freedom, or long-term phenotypic fidelity.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-074-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-074-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-074-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-075",
+      "title": "Plant Hormones: Gibberellins",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-075.json",
+      "prompts": [
+        "For \"Plant Hormones: Gibberellins\", explain the mechanism behind this objective: Explain gibberellin control of elongation, germination, developmental transitions, and reproductive traits while separating endogenous signaling from chemical treatment claims. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Stretch proves excess gibberellin\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Track node number and internode length separately. Height gain can come from added nodes, longer internodes, or both. Build a verification plan using the lesson's record set (Architecture, Development, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-075-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain gibberellin control of elongation, germination, developmental transitions, and reproductive traits while separating endogenous signaling from chemical treatment claims.",
+            "Use the lesson mechanism or workflow: Gibberellins regulate seed reserve mobilization, stem and internode elongation, leaf expansion, flowering-related processes, and reproductive development. Active gibberellin signaling promotes degradation of DELLA repressors, releasing growth programs. The outcome depends on which gibberellin is active, where it is produced, tissue sensitivity, and interactions with light and other hormones.",
+            "Select a discriminating observation or measurement: Architecture: Height, node count, individual internode lengths, branch angles, and growth interval.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-075-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Stretch proves excess gibberellin: Many environmental and genetic factors alter internode length.",
+            "Correct it using controlled lesson science: Internode length is not a gibberellin measurement. Spectrum, daily light, temperature, plant density, root restriction, nitrogen, water, genetics, and developmental stage also affect elongation. Compact plants can differ in gibberellin synthesis, deactivation, transport, perception, or completely separate pathways.",
+            "Apply the stated transfer limit: Cannabis hormone-treatment literature spans differing plant types and older methods. Do not translate historical experimental doses into present cultivation instructions.",
+            "Name a measurement that could distinguish the explanations: Development: Age, photoperiod, preflower/flower stage, sex-expression observations, and transition date."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-075-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Track node number and internode length separately. Height gain can come from added nodes, longer internodes, or both.",
+            "Record a baseline and the intervention with the same method: Architecture: Height, node count, individual internode lengths, branch angles, and growth interval. | Development: Age, photoperiod, preflower/flower stage, sex-expression observations, and transition date. | Environment: Day/night and leaf temperature, DLI, spectrum, density, root volume, water, and N status.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis hormone-treatment literature spans differing plant types and older methods. Do not translate historical experimental doses into present cultivation instructions."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "Canadian Food Inspection Agency. The Biology of Cannabis sativa L. (Cannabis, Hemp, Marijuana). 2021.  Open source",
+        "Mohan Ram HY and Jaiswal VS. Induction of Male Flowers on Female Plants of Cannabis sativa by Gibberellins and Its Inhibition by Abscisic Acid. Planta. 1972;105:263-266.  Publisher record"
+      ],
+      "evidenceLimits": [
+        "Cannabis hormone-treatment literature spans differing plant types and older methods. Do not translate historical experimental doses into present cultivation instructions.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-075-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-075-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-075-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-076",
+      "title": "Plant Hormones: Ethylene",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-076.json",
+      "prompts": [
+        "For \"Plant Hormones: Ethylene\", explain the mechanism behind this objective: Explain ethylene synthesis, perception, transport, and interactions with growth, senescence, abscission, stress, and cannabis reproductive expression. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Ethylene only ripens fruit\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Remove diseased and decomposing plant waste promptly and investigate the cause of premature abscission. Ventilation is useful, but it is not a substitute for root and disease control. Build a verification plan using the lesson's record set (Tissue/event, Environment, Ethylene measure). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-076-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain ethylene synthesis, perception, transport, and interactions with growth, senescence, abscission, stress, and cannabis reproductive expression.",
+            "Use the lesson mechanism or workflow: Ethylene is synthesized by living tissues and diffuses through air spaces. It participates in seedling responses, cell expansion, root architecture, wound signaling, flooding responses, senescence, abscission, and interactions with pathogens. Production and sensitivity vary by organ, stage, oxygen, injury, and other hormones.",
+            "Select a discriminating observation or measurement: Tissue/event: Organ, stage, wound, wilt, root hypoxia, disease, senescence, or abscission event.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-076-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Ethylene only ripens fruit: It regulates many vegetative, stress, and reproductive processes.",
+            "Correct it using controlled lesson science: Because ethylene is a gas, measured room concentration reflects tissue production, air mixing, ventilation, leakage, and other removal processes. However, internal synthesis and perception continue even in a ventilated room. Mechanical damage, pathogens, root hypoxia, and senescing tissues can raise local signaling before a room sensor detects anything.",
+            "Apply the stated transfer limit: Room ethylene measurements can miss local tissue concentrations. Cannabis chemical-manipulation results are treatment- and genotype-specific and may not be lawful for consumable crops.",
+            "Name a measurement that could distinguish the explanations: Environment: Temperature, airflow, ventilation, plant density, root-zone oxygen risk, and waste load."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-076-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Remove diseased and decomposing plant waste promptly and investigate the cause of premature abscission. Ventilation is useful, but it is not a substitute for root and disease control.",
+            "Record a baseline and the intervention with the same method: Tissue/event: Organ, stage, wound, wilt, root hypoxia, disease, senescence, or abscission event. | Environment: Temperature, airflow, ventilation, plant density, root-zone oxygen risk, and waste load. | Ethylene measure: Sensor or assay method, location, calibration, sampling time, and detection limit.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Room ethylene measurements can miss local tissue concentrations. Cannabis chemical-manipulation results are treatment- and genotype-specific and may not be lawful for consumable crops."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Garcia-de Heer L, Kretzschmar T, and Mieog J. Harnessing Sex Reversion via Chemical Intervention in Cannabis sativa L. Plants. 2026;15:1291.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "Canadian Food Inspection Agency. The Biology of Cannabis sativa L. (Cannabis, Hemp, Marijuana). 2021.  Open source"
+      ],
+      "evidenceLimits": [
+        "Room ethylene measurements can miss local tissue concentrations. Cannabis chemical-manipulation results are treatment- and genotype-specific and may not be lawful for consumable crops.",
+        "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-076-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-076-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-076-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-077",
+      "title": "Abscisic Acid and Water-Stress Signaling",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-077.json",
+      "prompts": [
+        "For \"Abscisic Acid and Water-Stress Signaling\", explain the mechanism behind this objective: Explain abscisic-acid synthesis, transport, guard-cell action, growth regulation, and stress memory without treating ABA as a direct measurement of drought severity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"ABA means the plant is dying\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use substrate water content or mass, leaf temperature, turgor, gas exchange, and recovery time together. A calendar dryback does not define the plant's water status. Build a verification plan using the lesson's record set (Root-zone water, Atmospheric demand, Plant status). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-077-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain abscisic-acid synthesis, transport, guard-cell action, growth regulation, and stress memory without treating ABA as a direct measurement of drought severity.",
+            "Use the lesson mechanism or workflow: Abscisic acid (ABA) increases in many tissues during declining water status and can move through xylem, phloem, and local pathways. In guard cells, ABA signaling activates ion loss, reduces turgor, and promotes stomatal closure. It also changes gene expression, root and shoot growth, seed maturation, dormancy, and protective metabolism.",
+            "Select a discriminating observation or measurement: Root-zone water: Method, sensor/location, container mass or water content, irrigation, EC, and dry interval.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-077-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: ABA means the plant is dying: ABA is a normal regulator whose amount and effects vary with tissue and context.",
+            "Correct it using controlled lesson science: ABA is one component of drought response. Hydraulic changes can alter stomata rapidly; soil drying, roots, leaves, vapor-pressure demand, salinity, temperature, circadian timing, and prior exposure interact. Stomata can close before visible wilt, and reopening can lag after irrigation because hydraulic and biochemical recovery are incomplete.",
+            "Apply the stated transfer limit: ABA concentration is rarely measured in cultivation and varies by tissue, time, extraction, and conjugation state. Physiological proxies do not uniquely identify ABA signaling.",
+            "Name a measurement that could distinguish the explanations: Atmospheric demand: Air/leaf temperature, RH/VPD, PPFD, airflow, CO2, and time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-077-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use substrate water content or mass, leaf temperature, turgor, gas exchange, and recovery time together. A calendar dryback does not define the plant's water status.",
+            "Record a baseline and the intervention with the same method: Root-zone water: Method, sensor/location, container mass or water content, irrigation, EC, and dry interval. | Atmospheric demand: Air/leaf temperature, RH/VPD, PPFD, airflow, CO2, and time. | Plant status: Leaf posture, turgor, stomatal conductance, leaf water potential if measured, and temperature.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: ABA concentration is rarely measured in cultivation and varies by tissue, time, extraction, and conjugation state. Physiological proxies do not uniquely identify ABA signaling."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Pena MM et al. Genotypic Variation in Photosynthesis and Biomass Partitioning Underlies Agronomic Performance and Cannabinoid Profile in Cannabis sativa Under Drought. Plants. 2025.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet."
+      ],
+      "evidenceLimits": [
+        "ABA concentration is rarely measured in cultivation and varies by tissue, time, extraction, and conjugation state. Physiological proxies do not uniquely identify ABA signaling.",
+        "Signaling markers, growth ratios, and genotype-by-environment effects depend on sampling time, tissue, population, and experimental design. A significant association or short-term response does not by itself prove a universal mechanism, long-term yield advantage, or stability across environments."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-077-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-077-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-077-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-078",
+      "title": "Jasmonates, Salicylates, and Defense Signaling",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-078.json",
+      "prompts": [
+        "For \"Jasmonates, Salicylates, and Defense Signaling\", explain the mechanism behind this objective: Explain jasmonate and salicylate signaling, defense crosstalk, growth costs, and why elicitor claims require organism-, tissue-, dose-, and outcome-specific evidence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Defense activation is free\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use sanitation, exclusion, scouting, identification, environment control, and lawful IPM as the foundation. Elicitors do not replace diagnosis or registered controls. Build a verification plan using the lesson's record set (Trigger, Biological identity, Defense response). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-078-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain jasmonate and salicylate signaling, defense crosstalk, growth costs, and why elicitor claims require organism-, tissue-, dose-, and outcome-specific evidence.",
+            "Use the lesson mechanism or workflow: Jasmonates rise after wounding and many herbivore or pathogen interactions and regulate defense genes, specialized metabolism, growth, and reproduction. Salicylic acid participates in local resistance, systemic signaling, stomatal and redox responses, and defense against many biotrophic pathogens. The common JA-versus-necrotroph and SA-versus-biotroph rule is a useful starting model, not a complete classifier.",
+            "Select a discriminating observation or measurement: Trigger: Wound, pest, pathogen, mechanical treatment, compound, dose, formulation, and timing.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-078-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Defense activation is free: Resources diverted to defense can reduce growth or reproduction.",
+            "Correct it using controlled lesson science: Defense pathways interact with ethylene, ABA, auxin, light, sugars, circadian timing, and pathogen effectors. JA and SA can antagonize or cooperate depending on dose, order, tissue, and attacker. Defense activation consumes carbon, nitrogen, reducing power, and time; increased expression of one pathway is not proof of improved whole-crop resistance or yield.",
+            "Apply the stated transfer limit: Cannabis signaling studies remain limited in genotypes and production contexts. Exogenous elicitor research cannot substitute for pesticide registration, residue limits, or controlled disease-efficacy trials.",
+            "Name a measurement that could distinguish the explanations: Biological identity: Pest/pathogen species or strain, confirmation method, disease stage, and inoculum pressure."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-078-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use sanitation, exclusion, scouting, identification, environment control, and lawful IPM as the foundation. Elicitors do not replace diagnosis or registered controls.",
+            "Record a baseline and the intervention with the same method: Trigger: Wound, pest, pathogen, mechanical treatment, compound, dose, formulation, and timing. | Biological identity: Pest/pathogen species or strain, confirmation method, disease stage, and inoculum pressure. | Defense response: Gene/metabolite method, tissue, sampling time, symptom score, and phytotoxicity.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis signaling studies remain limited in genotypes and production contexts. Exogenous elicitor research cannot substitute for pesticide registration, residue limits, or controlled disease-efficacy trials."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Sands LB et al. Hormonal Control of Promoter Activities of Cannabis sativa Prenyltransferase 1 and 4 and Salicylic Acid-Mediated Regulation of Cannabinoid Biosynthesis. Scientific Reports. 2023;13:8620.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet.",
+        "THC - Teaching Healthy Cultivation. Cultivation SOP Source Materials Packet v1. May 2026.  Project source packet."
+      ],
+      "evidenceLimits": [
+        "Cannabis signaling studies remain limited in genotypes and production contexts. Exogenous elicitor research cannot substitute for pesticide registration, residue limits, or controlled disease-efficacy trials.",
+        "Signaling markers, growth ratios, and genotype-by-environment effects depend on sampling time, tissue, population, and experimental design. A significant association or short-term response does not by itself prove a universal mechanism, long-term yield advantage, or stability across environments."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-078-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-078-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-078-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-079",
+      "title": "Growth Rate, Development, and Biomass Partitioning",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-079.json",
+      "prompts": [
+        "For \"Growth Rate, Development, and Biomass Partitioning\", explain the mechanism behind this objective: Separate size, growth rate, developmental stage, and allocation and calculate interpretable plant and crop performance metrics. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Tallest means fastest-growing\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Build a measurement schedule before treatments begin. Baseline imbalance cannot be corrected statistically after the fact without assumptions. Build a verification plan using the lesson's record set (Development, Non-destructive growth, Dry biomass). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-079-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate size, growth rate, developmental stage, and allocation and calculate interpretable plant and crop performance metrics.",
+            "Use the lesson mechanism or workflow: Growth is an increase in size or mass; development is progression through organized stages and organ identities. A tall plant may have elongated without accumulating proportionally more dry matter. A flowering plant may continue vegetative growth while reallocating increasing resources to inflorescences. Height, node number, leaf area, dry mass, and stage therefore answer different questions.",
+            "Select a discriminating observation or measurement: Development: Emergence/clone date, node stages, photoperiod switch, flower stages, and harvest date.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-079-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Tallest means fastest-growing: Height can increase through internode elongation without proportional biomass gain.",
+            "Correct it using controlled lesson science: Biomass partitioning divides accumulated material among roots, stems, leaves, flowers, and storage pools. Partitioning changes with genotype, stage, light distribution, plant density, nutrition, water, temperature, pruning, and sink demand. A practice that reduces total biomass can still increase the fraction in a target organ, while a higher fraction does not guarantee greater target-organ mass.",
+            "Apply the stated transfer limit: Destructive sampling uses different plants across dates and assumes replicates are comparable. Fresh mass is strongly affected by water status; dry mass requires a documented stable endpoint.",
+            "Name a measurement that could distinguish the explanations: Non-destructive growth: Height, node count, branch count, canopy area, stem diameter, and leaf-area proxy."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-079-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Build a measurement schedule before treatments begin. Baseline imbalance cannot be corrected statistically after the fact without assumptions.",
+            "Record a baseline and the intervention with the same method: Development: Emergence/clone date, node stages, photoperiod switch, flower stages, and harvest date. | Non-destructive growth: Height, node count, branch count, canopy area, stem diameter, and leaf-area proxy. | Dry biomass: Root, stem, leaf, flower, removed, and dead tissue; drying method and endpoint.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Destructive sampling uses different plants across dates and assumes replicates are comparable. Fresh mass is strongly affected by water status; dry mass requires a documented stable endpoint."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
+        "Alden MJ and Faust JE. Cultivation Strategies to Modify Biomass Partitioning and Improve Yield in Controlled-Environment Production of High-Cannabidiol Cannabis. HortScience. 2024;59:1511-1519.  Open source",
+        "Danziger N and Bernstein N. Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield per Area in Drug-Type Medical Cannabis. Frontiers in Plant Science. 2022;13:713481.  Open source",
+        "Jost R et al. Sink Strength, Nutrient Allocation, Cannabinoid Yield, and Associated Transcript Profiles Vary in Two Drug-Type Cannabis Chemovars. Journal of Experimental Botany. 2025;76:152-174.  Open source"
+      ],
+      "evidenceLimits": [
+        "Destructive sampling uses different plants across dates and assumes replicates are comparable. Fresh mass is strongly affected by water status; dry mass requires a documented stable endpoint.",
+        "Signaling markers, growth ratios, and genotype-by-environment effects depend on sampling time, tissue, population, and experimental design. A significant association or short-term response does not by itself prove a universal mechanism, long-term yield advantage, or stability across environments."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-079-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-079-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-079-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-080",
+      "title": "Genotype-by-Environment Effects on Physiology",
+      "canonicalFile": "content/encyclopedia/volume-04/lessons/thc-enc-080.json",
+      "prompts": [
+        "For \"Genotype-by-Environment Effects on Physiology\", explain the mechanism behind this objective: Design comparisons that separate genetic, environmental, and genotype-by-environment effects and avoid turning one cultivar response into a universal cannabis rule. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A clone performs the same everywhere\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Qualify each important genotype across the actual range of light, root zone, temperature, irrigation, density, and crop stages expected in production. Keep a common reference clone when comparing cycles. Build a verification plan using the lesson's record set (Identity, Design, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-080-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design comparisons that separate genetic, environmental, and genotype-by-environment effects and avoid turning one cultivar response into a universal cannabis rule.",
+            "Use the lesson mechanism or workflow: Phenotype reflects genotype, environment, their interaction, development, and history. A genotype-by-environment interaction occurs when genotypes do not respond in parallel: one may gain more from higher light, tolerate drought better, allocate more to flowers, or change chemical profile differently. Ranking can even reverse between environments.",
+            "Select a discriminating observation or measurement: Identity: Genotype/clone/seed family, source, lot, generation, verification, mother, and pathogen status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-080-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A clone performs the same everywhere: Clones can express different phenotypes and retain different health or physiological histories.",
+            "Correct it using controlled lesson science: Clonal propagation reduces segregation but does not standardize source-plant condition, pathogen status, physiological history, explant or cutting position, rooting quality, or culture history; genetic identity still requires verification when consequential. Seed-derived siblings add segregation. Reliable GxE work therefore needs verified identity, balanced replication, randomization or blocking, consistent sampling, and more than one meaningful environment.",
+            "Apply the stated transfer limit: A single genotype in one environment cannot estimate GxE. Small cannabis studies often have limited cultivar and facility coverage, so effect sizes and rank stability require independent replication.",
+            "Name a measurement that could distinguish the explanations: Design: Factors, treatment levels, blocks, randomization, replicate unit, sample size, and exclusions."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-080-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Qualify each important genotype across the actual range of light, root zone, temperature, irrigation, density, and crop stages expected in production. Keep a common reference clone when comparing cycles.",
+            "Record a baseline and the intervention with the same method: Identity: Genotype/clone/seed family, source, lot, generation, verification, mother, and pathogen status. | Design: Factors, treatment levels, blocks, randomization, replicate unit, sample size, and exclusions. | Environment: Measured light, temperature, RH/VPD, CO2, root zone, water, nutrition, density, and timing.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: A single genotype in one environment cannot estimate GxE. Small cannabis studies often have limited cultivar and facility coverage, so effect sizes and rank stability require independent replication."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Pena MM et al. Genotypic Variation in Photosynthesis and Biomass Partitioning Underlies Agronomic Performance and Cannabinoid Profile in Cannabis sativa Under Drought. Plants. 2025.  Open source",
+        "Jost R et al. Sink Strength, Nutrient Allocation, Cannabinoid Yield, and Associated Transcript Profiles Vary in Two Drug-Type Cannabis Chemovars. Journal of Experimental Botany. 2025;76:152-174.  Open source",
+        "Collado CE et al. Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Crop Growth, and Cutting Production in Cannabis sativa. Frontiers in Plant Science. 2024;15:1371702.  Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet v1. May 2026.  Project source packet."
+      ],
+      "evidenceLimits": [
+        "A single genotype in one environment cannot estimate GxE. Small cannabis studies often have limited cultivar and facility coverage, so effect sizes and rank stability require independent replication.",
+        "Signaling markers, growth ratios, and genotype-by-environment effects depend on sampling time, tissue, population, and experimental design. A significant association or short-term response does not by itself prove a universal mechanism, long-term yield advantage, or stability across environments."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-080-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-080-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-080-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

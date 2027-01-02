@@ -1,0 +1,1785 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-009",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "dbb5dc638ddc60d98afd339cd16aa6285c4061431957aad4f8f48073502bb3fc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_04_measurement-or-data-reference.png",
+      "candidateSha256": "0ee05bef4769818f8dcb5673bba47dc8bba3e900ef9bc58231414545b86f01b2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_05_comparison-or-contrast.png",
+      "candidateSha256": "7e5b27c43b49db87bda706223043238f36e0da18da74520ad399a13cb001c0dd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "1a88f00543c6b3b2ad6dac2f6d5a57e0f6a717c92430c1475a4484aa332f93c9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_07_environment-or-cultivation-context.png",
+      "candidateSha256": "69f639a82ccb82db088562c28105d61744f0f6990fdfc1df5be7132df796fe5e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_08_microscopy-or-detail-view.png",
+      "candidateSha256": "45babba31e8c48627a050810de238c309ce8398ef6ff383327e26fb759a25f60",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_09_misconception-correction.png",
+      "candidateSha256": "1956565cbaa1cefd8cacbbd5917e31cd7a6ee4ba59af32b464ccc25823d10730",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "visualTaskId": "THC-ENC-020:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Morphological Measurement and Botanical Recordkeeping. Objective: Turn plant appearance into consistent, comparable, and searchable data. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-020_10_summary-reference-graphic.png",
+      "candidateSha256": "34960eb50192c10d0c6bd4ba426cc3a216abc2a439793be4a16f55cdff62a1e1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-020_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Morphological Measurement and Botanical Recordkeeping: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Morphological Measurement and Botanical Recordkeeping — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Operational definition",
+        "Phenotyping",
+        "Sampling unit",
+        "Metadata"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+        "Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+        "Measurements are not automatically causes. If topped plants are shorter, the action affected architecture; it does not prove improved yield or chemistry. If one genotype has more visible trichomes, sampling, gland size, chemistry, and flower maturity still need evaluation. Good records preserve raw observations before conclusions are added."
+      ],
+      "misconceptionGuards": [
+        "More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+        "A photograph is objective by itself: Angle, lens, distance, light, white balance, and selection can bias interpretation."
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0355"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_01_core-concept-overview.png",
+      "candidateSha256": "8212f45f3349bac6d5bd217e4ea0f4dff739448f59fbdca865b3eb43eebd4449",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "b754ce2b61e9b4d60931d86466285715542690ec1741ae0e97805fd6cfed0c24",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "6a837f6ad8ff3dcb1bfe8acebfa56b1a93efd1c2b231b235eabb66d37bed1cd5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_04_measurement-or-data-reference.png",
+      "candidateSha256": "03f201d05d102ae9ef0fec782b0206ca6d124407483d8837189c859d1d65f191",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_05_comparison-or-contrast.png",
+      "candidateSha256": "6636c8cec753ca9ad7c0d31419ced4da0eb0d4c8a3d3bdc77fc0c118bc9bb7eb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "850a122d37162286bb3b598400e48aedec90784e376dee2ac95ac2e40175fac3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_07_environment-or-cultivation-context.png",
+      "candidateSha256": "1df917218d50911c1f5f98ceb679dcac7f40a4f3a403ce1c9a11c6ecdc9421a6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_08_microscopy-or-detail-view.png",
+      "candidateSha256": "774edea5103e21e5674991437b82f9eee273bec0ded5032b9f0d8d10c05ca0d8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_09_misconception-correction.png",
+      "candidateSha256": "91eed06f400ec17ccfef97332bc45570664a844a2afde7ea47a7608bd9498c26",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "visualTaskId": "THC-ENC-021:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Seed Development and Maturation on the Mother Plant. Objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-021_10_summary-reference-graphic.png",
+      "candidateSha256": "a95fbbc3997f769f286902cc354a98a18549c95f0715dfffa79f2dd976fe5598",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-021_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Seed Development and Maturation on the Mother Plant: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Seed Development and Maturation on the Mother Plant — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Embryogenesis",
+        "Seed filling",
+        "Desiccation tolerance",
+        "Physiological maturity"
+      ],
+      "accuracyRequirements": [
+        "After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+        "Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+        "Seed quality begins before harvest. Record parent identity, pollination date, seed position or harvest class, plant-health observations, maturity at harvest, and postharvest drying as potential explanatory variables. Their effects are genotype-, stage-, and system-dependent, so the record must not be treated as proof of causation. Handling after detachment cannot repair an embryo that was already immature or physically damaged."
+      ],
+      "misconceptionGuards": [
+        "Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+        "Every seed on one plant is equivalent: Position, pollination timing, injury, and maturation environment can produce within-plant variation."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0356"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "visualTaskId": "THC-ENC-022:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Seed Lot Identity, Provenance, and Chain of Custody",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Seed Lot Identity, Provenance, and Chain of Custody. Objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-022_01_core-concept-overview.png",
+      "candidateSha256": "2e9233b16e476b036b69d03bfff7844b9ad760f876c06936a45836fbe6351d97",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-022_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Seed Lot Identity, Provenance, and Chain of Custody: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Seed Lot Identity, Provenance, and Chain of Custody — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Seed lot",
+        "Provenance",
+        "Chain of custody",
+        "Aliquot"
+      ],
+      "accuracyRequirements": [
+        "A cultivar or strain name is not a complete identity. A controlled seed record combines the supplied name with source, breeder or institution, parentage claim, generation, production date if known, receipt date, quantity, package identifiers, and an internally assigned lot ID. Genetic or chemical verification, when available, is stored as evidence rather than substituted for the original supplied information.",
+        "Chain of custody matters because lots are opened, sampled, divided, transferred, tested, planted, returned, or discarded. Each event can introduce labeling error, moisture exposure, contamination, or selection bias. A child container must retain the parent lot ID and receive its own unique container or aliquot ID.",
+        "A useful identity system records uncertainty. Terms such as 'unverified supplied pedigree,' 'open-pollinated,' 'mixed lot,' or 'source not documented' are more accurate than inventing certainty. When two lots carry the same commercial name, keep them separate until evidence supports combining their records."
+      ],
+      "misconceptionGuards": [
+        "The package name is enough: Names can be reused, misspelled, or applied to different material.",
+        "Small home collections do not need lot IDs: A simple ID prevents the same errors at any scale."
+      ],
+      "sourceAnchors": [
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf",
+        "International Seed Testing Association. International Rules for Seed Testing 2026, Chapter 2: Sampling. Seed-lot sampling and reporting framework. https://www.seedtest.org/en/publications/international-rules-seed-testing.html",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed-lot identity, parent-child sample linkage, provenance, and record-control framework.",
+        "FAO Commission on Genetic Resources for Food and Agriculture. Practical guide for the application of the Genebank Standards for Plant Genetic Resources for Food and Agriculture. 2022. Seed accession, documentation and identity best practices; not cannabis-specific law.",
+        "ISO 20387:2018. Biotechnology — Biobanking — General requirements for biobanking. General biological sample-and-data quality standard; not an accreditation claim for this project."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0357"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "visualTaskId": "THC-ENC-022:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Seed Lot Identity, Provenance, and Chain of Custody",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Seed Lot Identity, Provenance, and Chain of Custody. Objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-022_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "0774917a76bdcc55bdb9266f0422ef7ad7e97d227f3142f63d175ac5cea450df",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-022_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Seed Lot Identity, Provenance, and Chain of Custody: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Seed Lot Identity, Provenance, and Chain of Custody — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Seed lot",
+        "Provenance",
+        "Chain of custody",
+        "Aliquot"
+      ],
+      "accuracyRequirements": [
+        "A cultivar or strain name is not a complete identity. A controlled seed record combines the supplied name with source, breeder or institution, parentage claim, generation, production date if known, receipt date, quantity, package identifiers, and an internally assigned lot ID. Genetic or chemical verification, when available, is stored as evidence rather than substituted for the original supplied information.",
+        "Chain of custody matters because lots are opened, sampled, divided, transferred, tested, planted, returned, or discarded. Each event can introduce labeling error, moisture exposure, contamination, or selection bias. A child container must retain the parent lot ID and receive its own unique container or aliquot ID.",
+        "A useful identity system records uncertainty. Terms such as 'unverified supplied pedigree,' 'open-pollinated,' 'mixed lot,' or 'source not documented' are more accurate than inventing certainty. When two lots carry the same commercial name, keep them separate until evidence supports combining their records."
+      ],
+      "misconceptionGuards": [
+        "The package name is enough: Names can be reused, misspelled, or applied to different material.",
+        "Small home collections do not need lot IDs: A simple ID prevents the same errors at any scale."
+      ],
+      "sourceAnchors": [
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf",
+        "International Seed Testing Association. International Rules for Seed Testing 2026, Chapter 2: Sampling. Seed-lot sampling and reporting framework. https://www.seedtest.org/en/publications/international-rules-seed-testing.html",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed-lot identity, parent-child sample linkage, provenance, and record-control framework.",
+        "FAO Commission on Genetic Resources for Food and Agriculture. Practical guide for the application of the Genebank Standards for Plant Genetic Resources for Food and Agriculture. 2022. Seed accession, documentation and identity best practices; not cannabis-specific law.",
+        "ISO 20387:2018. Biotechnology — Biobanking — General requirements for biobanking. General biological sample-and-data quality standard; not an accreditation claim for this project."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0357"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "visualTaskId": "THC-ENC-022:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Seed Lot Identity, Provenance, and Chain of Custody",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Seed Lot Identity, Provenance, and Chain of Custody. Objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-022_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "121c1856c1841e822471256a269c2356428736228e68a330d0888c7f723c9d11",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-022_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Seed Lot Identity, Provenance, and Chain of Custody: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Seed Lot Identity, Provenance, and Chain of Custody — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Seed lot",
+        "Provenance",
+        "Chain of custody",
+        "Aliquot"
+      ],
+      "accuracyRequirements": [
+        "A cultivar or strain name is not a complete identity. A controlled seed record combines the supplied name with source, breeder or institution, parentage claim, generation, production date if known, receipt date, quantity, package identifiers, and an internally assigned lot ID. Genetic or chemical verification, when available, is stored as evidence rather than substituted for the original supplied information.",
+        "Chain of custody matters because lots are opened, sampled, divided, transferred, tested, planted, returned, or discarded. Each event can introduce labeling error, moisture exposure, contamination, or selection bias. A child container must retain the parent lot ID and receive its own unique container or aliquot ID.",
+        "A useful identity system records uncertainty. Terms such as 'unverified supplied pedigree,' 'open-pollinated,' 'mixed lot,' or 'source not documented' are more accurate than inventing certainty. When two lots carry the same commercial name, keep them separate until evidence supports combining their records."
+      ],
+      "misconceptionGuards": [
+        "The package name is enough: Names can be reused, misspelled, or applied to different material.",
+        "Small home collections do not need lot IDs: A simple ID prevents the same errors at any scale."
+      ],
+      "sourceAnchors": [
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf",
+        "International Seed Testing Association. International Rules for Seed Testing 2026, Chapter 2: Sampling. Seed-lot sampling and reporting framework. https://www.seedtest.org/en/publications/international-rules-seed-testing.html",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed-lot identity, parent-child sample linkage, provenance, and record-control framework.",
+        "FAO Commission on Genetic Resources for Food and Agriculture. Practical guide for the application of the Genebank Standards for Plant Genetic Resources for Food and Agriculture. 2022. Seed accession, documentation and identity best practices; not cannabis-specific law.",
+        "ISO 20387:2018. Biotechnology — Biobanking — General requirements for biobanking. General biological sample-and-data quality standard; not an accreditation claim for this project."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0357"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "visualTaskId": "THC-ENC-022:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Seed Lot Identity, Provenance, and Chain of Custody",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Seed Lot Identity, Provenance, and Chain of Custody. Objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-022_04_measurement-or-data-reference.png",
+      "candidateSha256": "38490baa8862fc216b3442b34a29f3f777d1cedafdd6dee0dfd8e2a55c6fba75",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-022_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Seed Lot Identity, Provenance, and Chain of Custody: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Seed Lot Identity, Provenance, and Chain of Custody — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Seed lot",
+        "Provenance",
+        "Chain of custody",
+        "Aliquot"
+      ],
+      "accuracyRequirements": [
+        "A cultivar or strain name is not a complete identity. A controlled seed record combines the supplied name with source, breeder or institution, parentage claim, generation, production date if known, receipt date, quantity, package identifiers, and an internally assigned lot ID. Genetic or chemical verification, when available, is stored as evidence rather than substituted for the original supplied information.",
+        "Chain of custody matters because lots are opened, sampled, divided, transferred, tested, planted, returned, or discarded. Each event can introduce labeling error, moisture exposure, contamination, or selection bias. A child container must retain the parent lot ID and receive its own unique container or aliquot ID.",
+        "A useful identity system records uncertainty. Terms such as 'unverified supplied pedigree,' 'open-pollinated,' 'mixed lot,' or 'source not documented' are more accurate than inventing certainty. When two lots carry the same commercial name, keep them separate until evidence supports combining their records."
+      ],
+      "misconceptionGuards": [
+        "The package name is enough: Names can be reused, misspelled, or applied to different material.",
+        "Small home collections do not need lot IDs: A simple ID prevents the same errors at any scale."
+      ],
+      "sourceAnchors": [
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf",
+        "International Seed Testing Association. International Rules for Seed Testing 2026, Chapter 2: Sampling. Seed-lot sampling and reporting framework. https://www.seedtest.org/en/publications/international-rules-seed-testing.html",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed-lot identity, parent-child sample linkage, provenance, and record-control framework.",
+        "FAO Commission on Genetic Resources for Food and Agriculture. Practical guide for the application of the Genebank Standards for Plant Genetic Resources for Food and Agriculture. 2022. Seed accession, documentation and identity best practices; not cannabis-specific law.",
+        "ISO 20387:2018. Biotechnology — Biobanking — General requirements for biobanking. General biological sample-and-data quality standard; not an accreditation claim for this project."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0357"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "visualTaskId": "THC-ENC-022:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Seed Lot Identity, Provenance, and Chain of Custody",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Seed Lot Identity, Provenance, and Chain of Custody. Objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-022_05_comparison-or-contrast.png",
+      "candidateSha256": "f334b8a1779a7ae252e55422a5fa8d3d058d4a3133602e921da8e6d0ff857ebb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-022_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Seed Lot Identity, Provenance, and Chain of Custody: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Seed Lot Identity, Provenance, and Chain of Custody — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Seed lot",
+        "Provenance",
+        "Chain of custody",
+        "Aliquot"
+      ],
+      "accuracyRequirements": [
+        "A cultivar or strain name is not a complete identity. A controlled seed record combines the supplied name with source, breeder or institution, parentage claim, generation, production date if known, receipt date, quantity, package identifiers, and an internally assigned lot ID. Genetic or chemical verification, when available, is stored as evidence rather than substituted for the original supplied information.",
+        "Chain of custody matters because lots are opened, sampled, divided, transferred, tested, planted, returned, or discarded. Each event can introduce labeling error, moisture exposure, contamination, or selection bias. A child container must retain the parent lot ID and receive its own unique container or aliquot ID.",
+        "A useful identity system records uncertainty. Terms such as 'unverified supplied pedigree,' 'open-pollinated,' 'mixed lot,' or 'source not documented' are more accurate than inventing certainty. When two lots carry the same commercial name, keep them separate until evidence supports combining their records."
+      ],
+      "misconceptionGuards": [
+        "The package name is enough: Names can be reused, misspelled, or applied to different material.",
+        "Small home collections do not need lot IDs: A simple ID prevents the same errors at any scale."
+      ],
+      "sourceAnchors": [
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf",
+        "International Seed Testing Association. International Rules for Seed Testing 2026, Chapter 2: Sampling. Seed-lot sampling and reporting framework. https://www.seedtest.org/en/publications/international-rules-seed-testing.html",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed-lot identity, parent-child sample linkage, provenance, and record-control framework.",
+        "FAO Commission on Genetic Resources for Food and Agriculture. Practical guide for the application of the Genebank Standards for Plant Genetic Resources for Food and Agriculture. 2022. Seed accession, documentation and identity best practices; not cannabis-specific law.",
+        "ISO 20387:2018. Biotechnology — Biobanking — General requirements for biobanking. General biological sample-and-data quality standard; not an accreditation claim for this project."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0357"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "visualTaskId": "THC-ENC-022:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Seed Lot Identity, Provenance, and Chain of Custody",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Seed Lot Identity, Provenance, and Chain of Custody. Objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-022_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "f08e8e9641b1bba100eb6d5c9db945adb548fb0b0881f33a363445ffdfdcea0f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-022_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Seed Lot Identity, Provenance, and Chain of Custody: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Seed Lot Identity, Provenance, and Chain of Custody — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Seed lot",
+        "Provenance",
+        "Chain of custody",
+        "Aliquot"
+      ],
+      "accuracyRequirements": [
+        "A cultivar or strain name is not a complete identity. A controlled seed record combines the supplied name with source, breeder or institution, parentage claim, generation, production date if known, receipt date, quantity, package identifiers, and an internally assigned lot ID. Genetic or chemical verification, when available, is stored as evidence rather than substituted for the original supplied information.",
+        "Chain of custody matters because lots are opened, sampled, divided, transferred, tested, planted, returned, or discarded. Each event can introduce labeling error, moisture exposure, contamination, or selection bias. A child container must retain the parent lot ID and receive its own unique container or aliquot ID.",
+        "A useful identity system records uncertainty. Terms such as 'unverified supplied pedigree,' 'open-pollinated,' 'mixed lot,' or 'source not documented' are more accurate than inventing certainty. When two lots carry the same commercial name, keep them separate until evidence supports combining their records."
+      ],
+      "misconceptionGuards": [
+        "The package name is enough: Names can be reused, misspelled, or applied to different material.",
+        "Small home collections do not need lot IDs: A simple ID prevents the same errors at any scale."
+      ],
+      "sourceAnchors": [
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf",
+        "International Seed Testing Association. International Rules for Seed Testing 2026, Chapter 2: Sampling. Seed-lot sampling and reporting framework. https://www.seedtest.org/en/publications/international-rules-seed-testing.html",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed-lot identity, parent-child sample linkage, provenance, and record-control framework.",
+        "FAO Commission on Genetic Resources for Food and Agriculture. Practical guide for the application of the Genebank Standards for Plant Genetic Resources for Food and Agriculture. 2022. Seed accession, documentation and identity best practices; not cannabis-specific law.",
+        "ISO 20387:2018. Biotechnology — Biobanking — General requirements for biobanking. General biological sample-and-data quality standard; not an accreditation claim for this project."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0357"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

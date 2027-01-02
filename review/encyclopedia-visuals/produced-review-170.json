@@ -1,0 +1,2017 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-170",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_07_environment-or-cultivation-context.png",
+      "candidateSha256": "0c09fde6379c55bdbebdd73e7d59f069d7687e689ce589628bf9399299af3300",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Environmental Data Logging: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Environmental Data Logging — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_08_microscopy-or-detail-view.png",
+      "candidateSha256": "95c7207b9f2a642fda6b311e41701af5994c703ee0d75d546d55855657a9b489",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Environmental Data Logging: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Environmental Data Logging — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_09_misconception-correction.png",
+      "candidateSha256": "7af41d3356ae7685fb947060be47d9bef8f91b2402bc367ce8735d5c945d6edf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Environmental Data Logging: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Environmental Data Logging — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_10_summary-reference-graphic.png",
+      "candidateSha256": "5ca71c43eecca2e9fe46121a3c12649dff13576f68493d2e28d27a0bd61e98b6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Environmental Data Logging: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Environmental Data Logging — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_01_core-concept-overview.png",
+      "candidateSha256": "af36448fe9d9f9bcf8563c88a7dd7c77ef0066f64691b8c030458bb75e7b2c31",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Irrigation and Fertigation Records: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Irrigation and Fertigation Records — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "2ce9f10bd2455a8e88fefcc4eb3e8428bf8bf53c393b6c8eb9d86977376b013c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Irrigation and Fertigation Records: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Irrigation and Fertigation Records — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "0f1e12288931a0a8a2fdc42d40d7bb1574f457ae8e58315690156d93adcee91c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Irrigation and Fertigation Records: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Irrigation and Fertigation Records — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_04_measurement-or-data-reference.png",
+      "candidateSha256": "0b4e9efd7bb647b04f03b58c8a4deef1c8b162ae15382fe21d7340e4ee4e5e7a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Irrigation and Fertigation Records: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Irrigation and Fertigation Records — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_05_comparison-or-contrast.png",
+      "candidateSha256": "108be1abeb3bea1614bb34786d009b6c9894021db6a2cc24de78e405cfe575f2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Irrigation and Fertigation Records: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Irrigation and Fertigation Records — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "ba0acc337c10a4c4ff6c3cc3672871a121d3208849f612f2b44f512b447f3fd7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Irrigation and Fertigation Records: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Irrigation and Fertigation Records — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f3a72e4a68d6ffbf5edb3480b891541b4a899496a2595e46092a5ce7c77b89a3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Irrigation and Fertigation Records: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Irrigation and Fertigation Records — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_08_microscopy-or-detail-view.png",
+      "candidateSha256": "010db2d4d23a757f989d0698c16e2ddbf398cc108a7e9bd06ac2e69063b490e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Irrigation and Fertigation Records: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Irrigation and Fertigation Records — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_09_misconception-correction.png",
+      "candidateSha256": "2deabd3896fdf9007ecbf7a6ae09fbbf4097df1d003a29598555499bbba8cf86",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Irrigation and Fertigation Records: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Irrigation and Fertigation Records — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "visualTaskId": "THC-ENC-407:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Irrigation and Fertigation Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Irrigation and Fertigation Records. Objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-407_10_summary-reference-graphic.png",
+      "candidateSha256": "4e100e80c8e101b60fbb3a98ecd5b26c47462f080b4c69f7eb91066f53562982",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-407_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Irrigation and Fertigation Records: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Irrigation and Fertigation Records — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "irrigation event",
+        "fertigation batch",
+        "source water",
+        "stock solution",
+        "dilution",
+        "applied volume",
+        "distribution uniformity",
+        "runoff"
+      ],
+      "accuracyRequirements": [
+        "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+        "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+        "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+      ],
+      "misconceptionGuards": [
+        "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+        "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-024",
+          "V21-SRC-025",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0267"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_01_core-concept-overview.png",
+      "candidateSha256": "cfa3f8dbaebf5b27b43a575a8ee3ab8c7eada4a576c5186e968c79a809902016",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "pH, EC, and Water-Quality Records — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "2fcacbf93f850177fc0771d907503961acfe925de3c999e391b658f978917de5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "pH, EC, and Water-Quality Records — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "658d60890dc4cfe99d0aad4154b1ad79b9c2f954b97bbca18f5bfa38917d7bff",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "pH, EC, and Water-Quality Records — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_04_measurement-or-data-reference.png",
+      "candidateSha256": "c6871eaefc53d9742e1c7c230f8e2079a7ca9eddd07030b1337bc73d03f3ff0f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "pH, EC, and Water-Quality Records — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_05_comparison-or-contrast.png",
+      "candidateSha256": "3e26b846a5e1aa77fc06556648a5576fa38123ae795b01dc06e0f38d51661c80",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "pH, EC, and Water-Quality Records — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "7b68d88abb66f72df000371261050f99df5eae55ddc1146bd6d2f226dd504732",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "pH, EC, and Water-Quality Records — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_07_environment-or-cultivation-context.png",
+      "candidateSha256": "b73cf243ab3078e376bd05257f081e15a874e2aa37978d005ea839fa24f98be4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "pH, EC, and Water-Quality Records — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_08_microscopy-or-detail-view.png",
+      "candidateSha256": "9f34e740d97f103d55c30d1917699576c17a635d82af98d3b488d2a1576f5cfa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "pH, EC, and Water-Quality Records — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_09_misconception-correction.png",
+      "candidateSha256": "a4a42d1371e1507b16b11acc58dd2317def20f46970215f5cd4b9724b9df70c7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "pH, EC, and Water-Quality Records — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "visualTaskId": "THC-ENC-408:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "pH, EC, and Water-Quality Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: pH, EC, and Water-Quality Records. Objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-408_10_summary-reference-graphic.png",
+      "candidateSha256": "ae08c137259109fd085ff0e8424d47a51ea90009051c2c708d2495a501023676",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-408_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "pH, EC, and Water-Quality Records: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "pH, EC, and Water-Quality Records — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "electrical conductivity",
+        "alkalinity",
+        "hardness",
+        "ion",
+        "total dissolved solids",
+        "temperature compensation",
+        "sample preservation"
+      ],
+      "accuracyRequirements": [
+        "pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+        "Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+        "Water-quality interpretation often requires alkalinity, hardness, major ions, nutrients, metals, microbiology, treatment history, and seasonal variability. Laboratory reports need method, units, detection limits, sample receipt condition, and accreditation scope. Changes in pH after acid addition depend strongly on alkalinity; pH alone does not predict acid demand."
+      ],
+      "misconceptionGuards": [
+        "Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+        "Low pH water always requires more base than high-alkalinity water: Alkalinity measures acid-neutralizing capacity and often predicts amendment demand better than pH alone."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-008",
+          "V21-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0268"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

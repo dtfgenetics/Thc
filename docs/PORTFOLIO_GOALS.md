@@ -1,6 +1,6 @@
 # Repository goals and completion paths
 
-This is the starting map for the DTF portfolio, based on the current project/repository registries and the December 1, 2026 open-backlog inventory. Goals and recorded statuses are context, not evidence that a product is finished. Refresh issues, source, tests and the exact public route before scheduling a repair.
+This is the starting map for the DTF portfolio, based on the current project/repository registries and the December 1, 2026 open-backlog inventory, reconciled with the January 1, 2027 ownership/discovery refresh. Historical backlog counts below are not current counts. Goals and recorded statuses are context, not evidence that a product is finished. Refresh issues, source, tests and the exact public route before scheduling a repair.
 
 Use `node scripts/project-context.mjs --list` for current registered projects and aliases. A repository may contain several independently releasable projects. Use [START_HERE](../START_HERE.md) to connect each one to code, jobs, tests and release evidence.
 
@@ -27,7 +27,9 @@ Use `node scripts/project-context.mjs --list` for current registered projects an
 | [all-in-one-thc-grow-](https://github.com/dtfgenetics/all-in-one-thc-grow-) | Preserve the legacy placeholder and migrated evidence provenance | Current registry says functionality moved to product owners; verify unique history rather than rebuild a duplicate app |
 | [Dtf420](https://github.com/dtfgenetics/Dtf420) | Migration/cutover material for the wider site platform | Resolve unique useful behavior and current cutover intent; avoid accidentally creating another competing production source |
 | [dtf-thc-hub](https://github.com/dtfgenetics/dtf-thc-hub) | Recover useful legacy combined-site code and provenance | Compare unique behavior with current owners and reconcile old deployment/education requests before retirement |
-| [code](https://github.com/dtfgenetics/code) | Unclassified empty repository at inventory time | Establish an explicit product goal before authoring an engine or application here; no goal is inferred from its name |
+| [code](https://github.com/dtfgenetics/code) | Empty archive-ready placeholder; no canonical product assigned | Verify no unique refs or inbound integrations before any separately authorized archival |
+| [Thc-tcg](https://github.com/dtfgenetics/Thc-tcg) | Independent canonical Genetic Wars TCG source | Reconcile existing beta [PR #38](https://github.com/dtfgenetics/Thc-tcg/pull/38) and Genesis recovery [PR #10](https://github.com/dtfgenetics/Thc-tcg/pull/10); no public deployment before private two-client acceptance and release approval |
+| [GeoMeshy](https://github.com/dtfgenetics/GeoMeshy) | Upstream procedural 3D modeling fork, ownership review required | Verify upstream license, fork divergence, and actual DTF consumers; do not assign original-product or production ownership by inference |
 
 ## Projects inside the integration repository
 

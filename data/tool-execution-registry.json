@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-01",
+  "updated": "2027-01-01",
   "authority": "dtfgenetics/Thc",
   "purpose": "Machine-readable execution and ownership map for every public cultivation tool. Resolve this registry before editing, moving, building, mirroring or deploying a tool.",
   "rules": [
@@ -540,6 +540,27 @@
       "integration": {
         "repo": "dtfgenetics/Thc",
         "path": "site/public-route-patch/unit-converter",
+        "mode": "generated-or-synchronized-mirror"
+      },
+      "edit_rule": "Author implementation, UI, math and tool-specific data in dtfgenetics/Tools. The Thc copy is a deployable mirror and must not become an alternate authoring source."
+    },
+    {
+      "id": "science-labs",
+      "name": "THC Science Labs",
+      "category": "focused-tool",
+      "route": "/science-labs/",
+      "canonical": {
+        "repo": "dtfgenetics/Tools",
+        "path": "site/public-route-patch/science-labs"
+      },
+      "execution": {
+        "working_directory": ".",
+        "build": null,
+        "verify": "npm test"
+      },
+      "integration": {
+        "repo": "dtfgenetics/Thc",
+        "path": "site/public-route-patch/science-labs",
         "mode": "generated-or-synchronized-mirror"
       },
       "edit_rule": "Author implementation, UI, math and tool-specific data in dtfgenetics/Tools. The Thc copy is a deployable mirror and must not become an alternate authoring source."

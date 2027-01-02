@@ -169,7 +169,7 @@ for(let start=0;start<producedRows.length;start+=reviewBatchSize){
     '- Claim evidence records: '+row.evidence.claimEvidenceCount,
     '', 'Decision: approved / changes_requested / rejected','Reviewer ID:','Reviewer name:','Reviewed at (ISO 8601):','Review notes:',''
   ])].join('\n');
-  stage(filename+'.md',md+'\n');
+  stage(filename+'.md',md.trimEnd()+'\n');
   index.push({batchId:packet.batchId,json:'review/encyclopedia-visuals/'+filename+'.json',markdown:'review/encyclopedia-visuals/'+filename+'.md',itemCount:items.length});
 }
 const total=index.reduce((n,x)=>n+x.itemCount,0);

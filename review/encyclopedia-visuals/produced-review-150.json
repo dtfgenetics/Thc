@@ -1,0 +1,1943 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-150",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-358",
+      "visualTaskId": "THC-ENC-358:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Water-Activity Measurement and Instrument Control",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Water-Activity Measurement and Instrument Control. Objective: Collect defensible aW data through representative samples, temperature equilibration, calibration/verification, cleanliness, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-358_07_environment-or-cultivation-context.png",
+      "candidateSha256": "c97c84e1ab9c2876e90afa83ac477ebb550ae55091c80f52d728ca94b1c87213",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-358_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Water-Activity Measurement and Instrument Control: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Water-Activity Measurement and Instrument Control — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "water-activity meter",
+        "chilled mirror",
+        "capacitance sensor",
+        "equilibrium",
+        "check standard",
+        "calibration",
+        "verification",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Water-activity instruments estimate equilibrium vapor pressure above a sample using a defined sensor and chamber. Sample temperature, equilibration, chamber cleanliness, volatile interference, sample depth, and instrument range affect results.",
+        "Verification with appropriate standards checks performance at relevant points. Calibration changes the instrument relationship when permitted. Traceability does not guarantee fitness for purpose unless uncertainty is small enough for the decision.",
+        "Grinding can improve sample averaging but alters structure and exposed area; intact-flower tests preserve geometry but can miss internal variability. The method must match the specification."
+      ],
+      "misconceptionGuards": [
+        "A new water-activity meter is automatically accurate: A new instrument can have bias or other performance limitations. Suitability requires evidence from relevant verification and measurement records.",
+        "One decimal place proves the result is precise enough for release: Display resolution is not measurement uncertainty. A result near a decision limit cannot be interpreted reliably from its displayed digits alone."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-012",
+        "V18-SRC-031",
+        "V18-SRC-032"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V18-SRC-012",
+          "V18-SRC-031",
+          "V18-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0008",
+          "ENC-EVID-0218"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-358",
+      "visualTaskId": "THC-ENC-358:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Water-Activity Measurement and Instrument Control",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Water-Activity Measurement and Instrument Control. Objective: Collect defensible aW data through representative samples, temperature equilibration, calibration/verification, cleanliness, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-358_08_microscopy-or-detail-view.png",
+      "candidateSha256": "daf2e2189b9d573a20eff9cbc025495d5b6a7d944f70f9c1f0e0c813b571a4be",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-358_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Water-Activity Measurement and Instrument Control: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Water-Activity Measurement and Instrument Control — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "water-activity meter",
+        "chilled mirror",
+        "capacitance sensor",
+        "equilibrium",
+        "check standard",
+        "calibration",
+        "verification",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Water-activity instruments estimate equilibrium vapor pressure above a sample using a defined sensor and chamber. Sample temperature, equilibration, chamber cleanliness, volatile interference, sample depth, and instrument range affect results.",
+        "Verification with appropriate standards checks performance at relevant points. Calibration changes the instrument relationship when permitted. Traceability does not guarantee fitness for purpose unless uncertainty is small enough for the decision.",
+        "Grinding can improve sample averaging but alters structure and exposed area; intact-flower tests preserve geometry but can miss internal variability. The method must match the specification."
+      ],
+      "misconceptionGuards": [
+        "A new water-activity meter is automatically accurate: A new instrument can have bias or other performance limitations. Suitability requires evidence from relevant verification and measurement records.",
+        "One decimal place proves the result is precise enough for release: Display resolution is not measurement uncertainty. A result near a decision limit cannot be interpreted reliably from its displayed digits alone."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-012",
+        "V18-SRC-031",
+        "V18-SRC-032"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V18-SRC-012",
+          "V18-SRC-031",
+          "V18-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0008",
+          "ENC-EVID-0218"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-358",
+      "visualTaskId": "THC-ENC-358:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Water-Activity Measurement and Instrument Control",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Water-Activity Measurement and Instrument Control. Objective: Collect defensible aW data through representative samples, temperature equilibration, calibration/verification, cleanliness, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-358_09_misconception-correction.png",
+      "candidateSha256": "5252a44e3800d1f859e0a09f2c90a993e713cadde36f1e7f8be31cefec7943b6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-358_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Water-Activity Measurement and Instrument Control: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Water-Activity Measurement and Instrument Control — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "water-activity meter",
+        "chilled mirror",
+        "capacitance sensor",
+        "equilibrium",
+        "check standard",
+        "calibration",
+        "verification",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Water-activity instruments estimate equilibrium vapor pressure above a sample using a defined sensor and chamber. Sample temperature, equilibration, chamber cleanliness, volatile interference, sample depth, and instrument range affect results.",
+        "Verification with appropriate standards checks performance at relevant points. Calibration changes the instrument relationship when permitted. Traceability does not guarantee fitness for purpose unless uncertainty is small enough for the decision.",
+        "Grinding can improve sample averaging but alters structure and exposed area; intact-flower tests preserve geometry but can miss internal variability. The method must match the specification."
+      ],
+      "misconceptionGuards": [
+        "A new water-activity meter is automatically accurate: A new instrument can have bias or other performance limitations. Suitability requires evidence from relevant verification and measurement records.",
+        "One decimal place proves the result is precise enough for release: Display resolution is not measurement uncertainty. A result near a decision limit cannot be interpreted reliably from its displayed digits alone."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-012",
+        "V18-SRC-031",
+        "V18-SRC-032"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V18-SRC-012",
+          "V18-SRC-031",
+          "V18-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0008",
+          "ENC-EVID-0218"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-358",
+      "visualTaskId": "THC-ENC-358:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Water-Activity Measurement and Instrument Control",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Water-Activity Measurement and Instrument Control. Objective: Collect defensible aW data through representative samples, temperature equilibration, calibration/verification, cleanliness, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-358_10_summary-reference-graphic.png",
+      "candidateSha256": "90b63c102cb98c805dfc65a517ea77b8a559c5b2f322ead5f63c1c65340eb9b0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-358_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Water-Activity Measurement and Instrument Control: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Water-Activity Measurement and Instrument Control — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "water-activity meter",
+        "chilled mirror",
+        "capacitance sensor",
+        "equilibrium",
+        "check standard",
+        "calibration",
+        "verification",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Water-activity instruments estimate equilibrium vapor pressure above a sample using a defined sensor and chamber. Sample temperature, equilibration, chamber cleanliness, volatile interference, sample depth, and instrument range affect results.",
+        "Verification with appropriate standards checks performance at relevant points. Calibration changes the instrument relationship when permitted. Traceability does not guarantee fitness for purpose unless uncertainty is small enough for the decision.",
+        "Grinding can improve sample averaging but alters structure and exposed area; intact-flower tests preserve geometry but can miss internal variability. The method must match the specification."
+      ],
+      "misconceptionGuards": [
+        "A new water-activity meter is automatically accurate: A new instrument can have bias or other performance limitations. Suitability requires evidence from relevant verification and measurement records.",
+        "One decimal place proves the result is precise enough for release: Display resolution is not measurement uncertainty. A result near a decision limit cannot be interpreted reliably from its displayed digits alone."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-012",
+        "V18-SRC-031",
+        "V18-SRC-032"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V18-SRC-012",
+          "V18-SRC-031",
+          "V18-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0008",
+          "ENC-EVID-0218"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_01_core-concept-overview.png",
+      "candidateSha256": "5d9cadd494128185fa023c0bb6a14250711afa9ac9844081c46f5491db41a52c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "16c5160030653e3c4db3d3f3c2c4d38e5a6ab83ecb031eee959611caaeac19a9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "a6006f5be2e09417f54afcb05d150ba8351ae6fc87c667ce385d3d51bda2721b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_04_measurement-or-data-reference.png",
+      "candidateSha256": "9c95c9d670861f8ab766ba4789a6b661272c6342bed153eb078704b2d85fe431",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_05_comparison-or-contrast.png",
+      "candidateSha256": "b83a7c2b0a7337547ec87f35a30b43a764a8b7333ef7eea99e69c2ae2eee78ce",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "78779ecd1336b782d05ffc72b312975554c7583d4e9ec5289091f03f6c877b46",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_07_environment-or-cultivation-context.png",
+      "candidateSha256": "c819663ef4df6d12fd5fdc1ddc92fc3b083c0ed3b7ab51eb25e14521462052c3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_08_microscopy-or-detail-view.png",
+      "candidateSha256": "218bdefb868bc1f9b450741716cec4ecb1836b3fc39a1affcbd602f5203ffbc6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_09_misconception-correction.png",
+      "candidateSha256": "c24c9c6b49bef6070297a479b255bbefd9b1c4f96bdf26113d6b91d47ac0c5a5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "visualTaskId": "THC-ENC-359:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Product Sampling, Batch Uniformity, and COA Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Product Sampling, Batch Uniformity, and COA Limits. Objective: Build representative postharvest samples and interpret certificates of analysis within sampling and analytical uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-359_10_summary-reference-graphic.png",
+      "candidateSha256": "acc453e6520c9aa909bb4fa1d69dec2b4923599474ffb675bb8ea4f6c5d57abc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-359_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Product Sampling, Batch Uniformity, and COA Limits: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Product Sampling, Batch Uniformity, and COA Limits — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "batch",
+        "lot",
+        "increment",
+        "composite",
+        "stratified sample",
+        "homogenization",
+        "COA",
+        "uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A certificate of analysis reports results for the submitted laboratory sample. It does not establish uniformity of the whole batch unless the sampling design, number and distribution of increments, homogenization, and analytical uncertainty support that inference.",
+        "Postharvest batches can vary by plant, flower position, drying zone, trim grade, flower size, container depth, and moisture. Composite samples improve average representation but can hide localized wet or contaminated pockets.",
+        "Different laboratories, methods, moisture corrections, analyte panels, and decision rules can produce different results. The highest or most visually resinous material is not a representative sample."
+      ],
+      "misconceptionGuards": [
+        "One COA proves every package has the reported value: A certificate describes the submitted sample within the stated method. Extending its conclusions to all packages requires supporting sampling and uniformity evidence.",
+        "A larger composite sample always detects every hotspot: Pooling increments can improve estimates of average composition while concealing localized high or low values. Sample size alone does not guarantee detection of every hotspot."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-033",
+        "V18-SRC-034",
+        "V18-SRC-002"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-033",
+          "V18-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0219"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_01_core-concept-overview.png",
+      "candidateSha256": "e87b0bcb03d984d15900478e6836a41aa6404c2f6a0378f71b143fd80acbb76c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Postharvest Deviation and Release Review — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "60c9692345374d7cec4dc69126ec073bc0a682f1cbe56efbe2a60910c98c73a9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Postharvest Deviation and Release Review — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "8d8d54680569840f209c261151bba19d75fda3eb6709bbb51bd848373427efdc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Postharvest Deviation and Release Review — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_04_measurement-or-data-reference.png",
+      "candidateSha256": "1450a54d58954b08a656c545471c75984f4feb36bc9492d463c9ed6ddc7ec5bc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Postharvest Deviation and Release Review — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_05_comparison-or-contrast.png",
+      "candidateSha256": "f6d2a871e88280b8719c8fc10399ce75a9fe72c5c10548c9d82b435bd5276730",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Postharvest Deviation and Release Review — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "3d982dc85bb460d9b71a6f24472b794bd7a1c5dadb5f45360075390aab63e453",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Postharvest Deviation and Release Review — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_07_environment-or-cultivation-context.png",
+      "candidateSha256": "8889e4b2b85566cee8d7a0cb61f17370698b58c1900eaaf5495f5e2992ad7cf2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Postharvest Deviation and Release Review — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_08_microscopy-or-detail-view.png",
+      "candidateSha256": "9cb86c166162bfef32597718109010e77b862173c18a01953044409f026de0cc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Postharvest Deviation and Release Review — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_09_misconception-correction.png",
+      "candidateSha256": "93b57806549e0db59ffa8f55f38e99e6bd7cdcf2fd6c457e91b857b7bec056e7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Postharvest Deviation and Release Review — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "visualTaskId": "THC-ENC-360:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Postharvest Deviation and Release Review",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Postharvest Deviation and Release Review. Objective: Control postharvest deviations through containment, impact assessment, investigation, sampling, CAPA, and authorized release or disposition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-360_10_summary-reference-graphic.png",
+      "candidateSha256": "00f019fa8640dabc5a51032b20b6b960dc27c14482d3e114866c2509aad0c315",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-360_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Postharvest Deviation and Release Review: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Postharvest Deviation and Release Review — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "deviation",
+        "hold",
+        "impact assessment",
+        "out-of-specification",
+        "investigation",
+        "CAPA",
+        "disposition",
+        "release authority"
+      ],
+      "accuracyRequirements": [
+        "A postharvest deviation is departure from an approved process, range, identity, sanitation, environmental, sampling, packaging, or storage requirement. Not every deviation makes product unacceptable, but every significant deviation requires controlled assessment.",
+        "Impact assessment considers duration, magnitude, location, affected lots, product state, microbes, chemistry, moisture/aW, contamination, identity, worker safety, and downstream use. Testing can add evidence but cannot always prove an unsampled batch is unaffected.",
+        "Release is a documented decision by an authorized role against current specifications and rules. Reworking, blending, remediation, relabeling, or disposal each requires separate authorization and traceability."
+      ],
+      "misconceptionGuards": [
+        "Passing a retest automatically invalidates the original failure: A retest provides additional evidence; it does not automatically invalidate a prior result. Disagreement requires a documented investigation and scientifically justified interpretation.",
+        "A small excursion can be ignored if product looks normal: Normal appearance cannot exclude chemical, microbiological or identity-related hazards. The significance of an excursion depends on its nature and the applicable requirements."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-035",
+        "V18-SRC-036"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0220"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

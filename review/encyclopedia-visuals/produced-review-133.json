@@ -1,0 +1,1885 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-133",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-317",
+      "visualTaskId": "THC-ENC-317:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Water, Media, and Facility Reservoirs",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Water, Media, and Facility Reservoirs. Objective: Evaluate irrigation water, recirculated nutrient solution, growing media, benches, gutters, emitters, debris, and other facility niches as possible pathogen reservoirs while separating environmental detection from proven plant infection or outbreak source attribution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-317_09_misconception-correction.png",
+      "candidateSha256": "8fb9467ad039084b8964f6ff935939f88b7fb8ce70fab0305ef8f80dbf94f4f5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-317_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Water, Media, and Facility Reservoirs: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Water, Media, and Facility Reservoirs — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "reservoir",
+        "recirculating irrigation",
+        "environmental sample",
+        "source attribution",
+        "inoculum pressure"
+      ],
+      "accuracyRequirements": [
+        "Cannabis root and systemic pathogens can move through shared production environments. Fusarium and Pythium root pathogens are associated with diseased roots and can be dispersed by water, while HLVd has been detected in recirculated nutrient solution and experimentally shown to spread plant-to-plant through root infection in hydroponic Cannabis.",
+        "A reservoir is not the same as a confirmed outbreak source. Detection of pathogen DNA, RNA, spores, or propagules in water, media, or a facility surface establishes presence in the sampled location; source attribution requires compatible timing, organism identity, exposure pathways, and infected recipients.",
+        "Growing media and plant debris can support survival or movement of root and stem pathogens, while benches, gutters, pots, emitters, floors, and handling areas can accumulate contaminated material. Persistence differs widely among fungi, oomycetes, bacteria, viruses, and viroids."
+      ],
+      "misconceptionGuards": [
+        "A positive water test means every plant sharing the water is infected: An environmental detection does not establish the infection status of every exposed individual.",
+        "A negative reservoir sample proves the system never contained the pathogen: A negative result is limited to the sampled material, collection time and assay sensitivity."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. PMID:40094815. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-052",
+          "ENC-AUTH-053",
+          "ENC-AUTH-114",
+          "ENC-AUTH-116"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0177"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-317",
+      "visualTaskId": "THC-ENC-317:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Water, Media, and Facility Reservoirs",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Water, Media, and Facility Reservoirs. Objective: Evaluate irrigation water, recirculated nutrient solution, growing media, benches, gutters, emitters, debris, and other facility niches as possible pathogen reservoirs while separating environmental detection from proven plant infection or outbreak source attribution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-317_10_summary-reference-graphic.png",
+      "candidateSha256": "e6422317d84722e2da1085e67bae8b73ac233104efb70a36dc883e0d7d0889b7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-317_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Water, Media, and Facility Reservoirs: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Water, Media, and Facility Reservoirs — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "reservoir",
+        "recirculating irrigation",
+        "environmental sample",
+        "source attribution",
+        "inoculum pressure"
+      ],
+      "accuracyRequirements": [
+        "Cannabis root and systemic pathogens can move through shared production environments. Fusarium and Pythium root pathogens are associated with diseased roots and can be dispersed by water, while HLVd has been detected in recirculated nutrient solution and experimentally shown to spread plant-to-plant through root infection in hydroponic Cannabis.",
+        "A reservoir is not the same as a confirmed outbreak source. Detection of pathogen DNA, RNA, spores, or propagules in water, media, or a facility surface establishes presence in the sampled location; source attribution requires compatible timing, organism identity, exposure pathways, and infected recipients.",
+        "Growing media and plant debris can support survival or movement of root and stem pathogens, while benches, gutters, pots, emitters, floors, and handling areas can accumulate contaminated material. Persistence differs widely among fungi, oomycetes, bacteria, viruses, and viroids."
+      ],
+      "misconceptionGuards": [
+        "A positive water test means every plant sharing the water is infected: An environmental detection does not establish the infection status of every exposed individual.",
+        "A negative reservoir sample proves the system never contained the pathogen: A negative result is limited to the sampled material, collection time and assay sensitivity."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. PMID:40094815. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-052",
+          "ENC-AUTH-053",
+          "ENC-AUTH-114",
+          "ENC-AUTH-116"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0177"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_01_core-concept-overview.png",
+      "candidateSha256": "d92dd2a472dcba448d0164d844cdad0a193d11dd67a042dc9f759ff64dee5372",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "9b2356d9f4a1da8d866ea4691207c09d3430cfd01c3067d8c12e171a20d4b572",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "d40507735119aa4ac59f93b5b956e7e800c3fe261e76e1bb632afa34ac24382b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_04_measurement-or-data-reference.png",
+      "candidateSha256": "aa32f68d50c118d181b9c1726901b55f565c403c68a7635786c0d2a4c0be3541",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_05_comparison-or-contrast.png",
+      "candidateSha256": "28e457c04f388dc1b7e9a254fd2a3b42e8ccb3d30894f8fd6f373c9c1bf8efcb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "58b7573f84089351707e091ba2707fde038879917ae58ba8ca926e1b381eea5d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_07_environment-or-cultivation-context.png",
+      "candidateSha256": "dc69cfaeccb9e151a9509ced0081e94c2f83d4cd79a488384a456302423eda6b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_08_microscopy-or-detail-view.png",
+      "candidateSha256": "1bc1d76c83bcf13e023ee03cd66ce7e5487653b2ebe67ca830b469850d172819",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_09_misconception-correction.png",
+      "candidateSha256": "b6065499ae28037d81eef7a76586b80b0dc048e898e8d41f991be426fce9b10a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "visualTaskId": "THC-ENC-318:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Postharvest Microbes and Mycotoxin Context. Objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-318_10_summary-reference-graphic.png",
+      "candidateSha256": "3779c5412e2ac717fa361c9787a3add2087072b489ee5080d1a3d09a8f284276",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-318_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Postharvest Microbes and Mycotoxin Context: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Postharvest Microbes and Mycotoxin Context — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "total yeast and mold",
+        "mycotoxin",
+        "toxigenic fungus",
+        "postharvest colonization",
+        "contaminant test"
+      ],
+      "accuracyRequirements": [
+        "Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+        "Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+        "Contamination can originate before harvest or increase during harvest and postharvest handling. Cannabis greenhouse research indicates that genotype, season, inflorescence microclimate, drying method, handling, and equipment sanitation can influence total yeast and mold levels."
+      ],
+      "misconceptionGuards": [
+        "A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+        "Detecting Aspergillus DNA proves viable Aspergillus or toxin production in the sample: DNA detection does not independently establish organism viability or toxin production."
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-114",
+          "ENC-AUTH-115"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0178"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_01_core-concept-overview.png",
+      "candidateSha256": "4eca9393a2e80ad6870a01014d6dc388d31701e1cd99182df96184a5a4de2838",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Disease Resistance and Susceptibility — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "cd04b50eb9801c8e62f31d9ffa2b3755dda22c7dfae67a5834757dd21ad2212d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Disease Resistance and Susceptibility — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "132180066e5edb9807523f017771c2ba0bf12ad3a3ac728a7ddde52ed8d35557",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Disease Resistance and Susceptibility — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_04_measurement-or-data-reference.png",
+      "candidateSha256": "150d831b762a0a6ed0fcc72d406a753678c9307bd79cdea591fb38d51c7b7aef",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Disease Resistance and Susceptibility — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_05_comparison-or-contrast.png",
+      "candidateSha256": "ae17bc0aa385c77be16f2505cc70e29dfd2d0a1e543eac0fe98974e01fb09413",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Disease Resistance and Susceptibility — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "5a27eadf8abb9140b5f414d0f7b3b33dddaab12e6fcbe42dc68ecde44bd558c3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Disease Resistance and Susceptibility — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_07_environment-or-cultivation-context.png",
+      "candidateSha256": "4506a794d78c7e90c7de29b87c23bdacf4cd5f4b83fbf4d87bedecdf34b22fad",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Disease Resistance and Susceptibility — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_08_microscopy-or-detail-view.png",
+      "candidateSha256": "86b3baae97d0fec08b6bfdbd20dd79addf46823959fddf59da8e918d8d00c6f1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Disease Resistance and Susceptibility — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_09_misconception-correction.png",
+      "candidateSha256": "b4ddb9aeeb2e267ecf4587be5cb4e43c7ba804820758e4afbab07e656dd5b733",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Disease Resistance and Susceptibility — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "visualTaskId": "THC-ENC-319:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Disease Resistance and Susceptibility",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Disease Resistance and Susceptibility. Objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-319_10_summary-reference-graphic.png",
+      "candidateSha256": "3bc442eb24e2f8744b70383d99175e01ec7a0419a9cec4444d886c1dd2866c60",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-319_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Disease Resistance and Susceptibility: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Disease Resistance and Susceptibility — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "quantitative resistance",
+        "genotype-by-environment interaction"
+      ],
+      "accuracyRequirements": [
+        "Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+        "Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+        "Genetic studies have identified Cannabis loci associated with powdery-mildew susceptibility or resistance, including evidence near CsMLO1. A candidate locus can strengthen biological understanding but does not make phenotype independent of genetic background, pathogen population, environment, or experimental design."
+      ],
+      "misconceptionGuards": [
+        "A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+        "No visible disease in one crop cycle proves genetic resistance: Absence of observed disease can reflect lack of exposure or other environmental conditions rather than inherited resistance."
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-042",
+          "ENC-AUTH-119"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0179"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-320",
+      "visualTaskId": "THC-ENC-320:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Disease Incident Records and Eradication Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Disease Incident Records and Eradication Review. Objective: Document a Cannabis disease incident from first signal through diagnosis, containment, source/pathway analysis, corrective action, verification, and closure so conclusions remain traceable and future crop cycles can test whether the problem truly recurred or was resolved. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-320_01_core-concept-overview.png",
+      "candidateSha256": "0d03e4cecaa3c9b8306bd7335eeae9ca56630dbe892f6498527fd1b1f4ae0e85",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-320_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Disease Incident Records and Eradication Review: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Disease Incident Records and Eradication Review — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "incident record",
+        "case definition",
+        "containment",
+        "corrective action",
+        "verification of effectiveness"
+      ],
+      "accuracyRequirements": [
+        "Disease incidents are easier to interpret when the evidence sequence is preserved: first symptom or positive test, case definition, plant and facility map, samples and results, suspected pathways, interventions, new cases over time, and final verification. Retrospective memory is much weaker than contemporaneous records.",
+        "Accurate diagnosis is central to integrated disease management. Cannabis greenhouse guidance recommends identifying disease hot spots, recording affected plant locations, and using diagnostic testing when the causal pathogen is unclear. These records allow later comparison among crop cycles and can reveal recurring sources or seasonal patterns.",
+        "Eradication is a strong claim. Removing symptomatic plants or obtaining one negative environmental sample does not prove an infectious agent has been eliminated from stock plants, propagation cohorts, water systems, media, debris, tools, facility niches, or asymptomatic hosts. Closure criteria should therefore be defined before the incident is closed."
+      ],
+      "misconceptionGuards": [
+        "Removing all visibly sick plants proves the pathogen is eradicated: Absence of visible symptoms does not establish elimination of an infectious agent.",
+        "The first positive plant must be the source of the outbreak: The first detected case may differ from the earliest infected individual or original source."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. Notes recording disease hot spots, diagnostic confirmation, sanitation, monitoring, and recurring crop-cycle risks. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Penn State Extension. Assessing the Risk of Disease in Greenhouses. Updated 2025. Emphasizes scouting responsibility, treatment/environment records, records of recurring root/stem/cutting rots, damping-off, leaf spots, flower blights, and review of likely sources/resolution. https://extension.psu.edu/assessing-the-risk-of-disease-in-greenhouses",
+        "University of Missouri Extension. Plant Biosecurity Preparedness Plan for U.S. Agricultural Producers. Emphasizes operation maps/records, scouting, risk assessment, response procedures, mitigation, drills, and plan revision. https://extension.missouri.edu/publications/mp745"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "ENC-AUTH-042",
+          "ENC-AUTH-103"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0180"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-320",
+      "visualTaskId": "THC-ENC-320:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Disease Incident Records and Eradication Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Disease Incident Records and Eradication Review. Objective: Document a Cannabis disease incident from first signal through diagnosis, containment, source/pathway analysis, corrective action, verification, and closure so conclusions remain traceable and future crop cycles can test whether the problem truly recurred or was resolved. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-320_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "734075634f554a596621e200e9479d279700d64b1f76f941f390a339789b4df9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-320_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Disease Incident Records and Eradication Review: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Disease Incident Records and Eradication Review — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "incident record",
+        "case definition",
+        "containment",
+        "corrective action",
+        "verification of effectiveness"
+      ],
+      "accuracyRequirements": [
+        "Disease incidents are easier to interpret when the evidence sequence is preserved: first symptom or positive test, case definition, plant and facility map, samples and results, suspected pathways, interventions, new cases over time, and final verification. Retrospective memory is much weaker than contemporaneous records.",
+        "Accurate diagnosis is central to integrated disease management. Cannabis greenhouse guidance recommends identifying disease hot spots, recording affected plant locations, and using diagnostic testing when the causal pathogen is unclear. These records allow later comparison among crop cycles and can reveal recurring sources or seasonal patterns.",
+        "Eradication is a strong claim. Removing symptomatic plants or obtaining one negative environmental sample does not prove an infectious agent has been eliminated from stock plants, propagation cohorts, water systems, media, debris, tools, facility niches, or asymptomatic hosts. Closure criteria should therefore be defined before the incident is closed."
+      ],
+      "misconceptionGuards": [
+        "Removing all visibly sick plants proves the pathogen is eradicated: Absence of visible symptoms does not establish elimination of an infectious agent.",
+        "The first positive plant must be the source of the outbreak: The first detected case may differ from the earliest infected individual or original source."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. Notes recording disease hot spots, diagnostic confirmation, sanitation, monitoring, and recurring crop-cycle risks. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Penn State Extension. Assessing the Risk of Disease in Greenhouses. Updated 2025. Emphasizes scouting responsibility, treatment/environment records, records of recurring root/stem/cutting rots, damping-off, leaf spots, flower blights, and review of likely sources/resolution. https://extension.psu.edu/assessing-the-risk-of-disease-in-greenhouses",
+        "University of Missouri Extension. Plant Biosecurity Preparedness Plan for U.S. Agricultural Producers. Emphasizes operation maps/records, scouting, risk assessment, response procedures, mitigation, drills, and plan revision. https://extension.missouri.edu/publications/mp745"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "ENC-AUTH-042",
+          "ENC-AUTH-103"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0180"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

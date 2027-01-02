@@ -1,0 +1,1987 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-009",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-161",
+      "title": "Why Cuttings Preserve Genotype",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-161.json",
+      "prompts": [
+        "For \"Why Cuttings Preserve Genotype\", explain the mechanism behind this objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A clone is automatically identical in every visible trait\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use permanent mother and clone identifiers. Record the exact donor, cutting date, operator, source branch, tray, treatment, rooting outcome, and later crop observations. Do not use a cultivar name alone as proof that two clones are identical. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-161-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance.",
+            "Use the lesson mechanism or workflow: Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+            "Select a discriminating observation or measurement: Controlled record set: Mother ID; clone batch; source node and branch position; date and operator; rooting percentage and time; morphology after establishment; unexpected off-types; pathogen-test records; genetic or chemistry confirmation when used.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-161-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+            "Correct it using controlled lesson science: Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+            "Apply the stated transfer limit: The controlled source packet supports genotype preservation as the purpose of cloning, but public claims about absolute genetic or epigenetic stability require direct testing. Studies showing marker similarity apply only to the genotypes, markers, passages, and methods tested.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For why cuttings preserve genotype, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-161-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use permanent mother and clone identifiers. Record the exact donor, cutting date, operator, source branch, tray, treatment, rooting outcome, and later crop observations. Do not use a cultivar name alone as proof that two clones are identical.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Mother ID; clone batch; source node and branch position; date and operator; rooting percentage and time; morphology after establishment; unexpected off-types; pathogen-test records; genetic or chemistry confirmation when used. | Process checkpoint: For why cuttings preserve genotype, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The controlled source packet supports genotype preservation as the purpose of cloning, but public claims about absolute genetic or epigenetic stability require direct testing. Studies showing marker similarity apply only to the genotypes, markers, passages, and methods tested."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidenceLimits": [
+        "The controlled source packet supports genotype preservation as the purpose of cloning, but public claims about absolute genetic or epigenetic stability require direct testing. Studies showing marker similarity apply only to the genotypes, markers, passages, and methods tested."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-161-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-161-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-161-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "title": "Mother-Plant Identity and Health Status",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-162.json",
+      "prompts": [
+        "For \"Mother-Plant Identity and Health Status\", explain the mechanism behind this objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Mother plants only need to be vigorous\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Separate mother-stock areas from incoming clones and production rooms. Do not harvest cuttings from plants with unresolved identity, pest, disease, chemical-injury, or root-health findings. Retain a documented backup rather than relying on one irreplaceable donor. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-162-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance.",
+            "Use the lesson mechanism or workflow: A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+            "Select a discriminating observation or measurement: Controlled record set: Mother ID and provenance; acquisition and quarantine dates; genotype/chemotype records; pest and disease observations; laboratory sample IDs and results; nutrition and environment; cutting count; rooting and rejection rates; release and retirement decisions.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-162-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+            "Correct it using controlled lesson science: Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+            "Apply the stated transfer limit: Testing sensitivity, tissue distribution, infection timing, and sampling method affect results. This lesson does not define a universal pathogen panel or legal release standard.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For mother-plant identity and health status, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-162-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Separate mother-stock areas from incoming clones and production rooms. Do not harvest cuttings from plants with unresolved identity, pest, disease, chemical-injury, or root-health findings. Retain a documented backup rather than relying on one irreplaceable donor.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Mother ID and provenance; acquisition and quarantine dates; genotype/chemotype records; pest and disease observations; laboratory sample IDs and results; nutrition and environment; cutting count; rooting and rejection rates; release and retirement decisions. | Process checkpoint: For mother-plant identity and health status, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Testing sensitivity, tissue distribution, infection timing, and sampling method affect results. This lesson does not define a universal pathogen panel or legal release standard."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidenceLimits": [
+        "Testing sensitivity, tissue distribution, infection timing, and sampling method affect results. This lesson does not define a universal pathogen panel or legal release standard.",
+        "Interpret diagnostic evidence with its stated detection limits, sampling date, tissue type and test target. Results cannot be extrapolated to organisms outside the assay scope."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-162-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-162-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-162-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-163.json",
+      "prompts": [
+        "For \"Juvenility, Maturity, and Cutting Competence\", explain the mechanism behind this objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Calendar age alone predicts rooting\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Standardize donor age class, branch position, node number, harvest interval, and mother-management history during trials. Rotate or rehabilitate mothers only after comparing propagation and crop performance. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-163-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots.",
+            "Use the lesson mechanism or workflow: Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+            "Select a discriminating observation or measurement: Controlled record set: Mother age and propagation generation; vegetative or reproductive history; branch position; node age; rooting percentage; days to root; root mass or length; transplant survival; morphology after establishment.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-163-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+            "Correct it using controlled lesson science: Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+            "Apply the stated transfer limit: Cannabis-specific evidence on formal rejuvenation and phase change is limited. Do not claim a universal maximum mother age or clone generation without controlled data.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For juvenility, maturity, and cutting competence, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-163-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Standardize donor age class, branch position, node number, harvest interval, and mother-management history during trials. Rotate or rehabilitate mothers only after comparing propagation and crop performance.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Mother age and propagation generation; vegetative or reproductive history; branch position; node age; rooting percentage; days to root; root mass or length; transplant survival; morphology after establishment. | Process checkpoint: For juvenility, maturity, and cutting competence, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific evidence on formal rejuvenation and phase change is limited. Do not claim a universal maximum mother age or clone generation without controlled data."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific evidence on formal rejuvenation and phase change is limited. Do not claim a universal maximum mother age or clone generation without controlled data.",
+        "Evidence from other plant species provides a mechanistic hypothesis, not direct proof of a cannabis-specific developmental response. Claims about rejuvenation require an operational definition and appropriate comparative evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-163-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-163-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-163-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-164",
+      "title": "Cutting Selection and Carbohydrate Status",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-164.json",
+      "prompts": [
+        "For \"Cutting Selection and Carbohydrate Status\", explain the mechanism behind this objective: Select cuttings using measured tissue quality rather than a rigid node-count recipe. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every cutting needs exactly the same number of nodes\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Harvest uniform cuttings from identified donor zones. Protect them from desiccation, heat, crushing, and long delays. Reject tissue with pests, lesions, weak stems, unresolved nutrient stress, or abnormal growth. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-164-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Select cuttings using measured tissue quality rather than a rigid node-count recipe.",
+            "Use the lesson mechanism or workflow: A detached cutting temporarily loses root access to water and minerals. It must survive from stored resources, photosynthesis, and controlled water loss while new roots develop. Carbohydrate status, nitrogen status, leaf area, stem maturity, and intact meristems can therefore affect survival and rooting.",
+            "Select a discriminating observation or measurement: Controlled record set: Source branch and node; length; basal diameter; fresh mass if used; leaf count/area proxy; apex retained or removed; time from cut to insertion; rooting and survival outcomes.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-164-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every cutting needs exactly the same number of nodes: Node count is a morphological descriptor rather than a universal physiological requirement; meristem condition and developmental history also influence the biological response.",
+            "Correct it using controlled lesson science: Cannabis studies show strong cultivar effects and demonstrate that cutting morphology and donor conditions can influence outcomes. An intact apex can contribute endogenous auxin, while greater leaf area can increase potential transpiring surface; the net rooting effect must be validated for the genotype and protocol. Removing too much leaf tissue can also reduce photosynthetic capacity and stored resources.",
+            "Apply the stated transfer limit: Direct carbohydrate measurements are uncommon in production. Morphology can act as a proxy, but its relationship to rooting must be validated for each genotype and protocol.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For cutting selection and carbohydrate status, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-164-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Harvest uniform cuttings from identified donor zones. Protect them from desiccation, heat, crushing, and long delays. Reject tissue with pests, lesions, weak stems, unresolved nutrient stress, or abnormal growth.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Source branch and node; length; basal diameter; fresh mass if used; leaf count/area proxy; apex retained or removed; time from cut to insertion; rooting and survival outcomes. | Process checkpoint: For cutting selection and carbohydrate status, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct carbohydrate measurements are uncommon in production. Morphology can act as a proxy, but its relationship to rooting must be validated for each genotype and protocol."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Campbell SM et al. (2021). Evaluation of substrate composition and exogenous hormone application on vegetative propagule rooting success of essential oil hemp (Cannabis sativa L.). PLOS ONE 16:e0249160. DOI 10.1371/journal.pone.0249160.",
+        "Liang J et al. (2026). Efficient propagation protocol and genetic similarity assessment of medicinal cannabis based on photoautotrophic micropropagation. Frontiers in Plant Science. DOI 10.3389/fpls.2026.1846572.",
+        "Druege U et al. (2019). Molecular and physiological control of adventitious rooting in cuttings: phytohormone action meets resource allocation. Annals of Botany. DOI 10.1093/aob/mcy234."
+      ],
+      "evidenceLimits": [
+        "Direct carbohydrate measurements are uncommon in production. Morphology can act as a proxy, but its relationship to rooting must be validated for each genotype and protocol.",
+        "Fresh mass includes water, and dry mass includes structural material as well as reserves. Neither measurement alone establishes carbohydrate composition or availability."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-164-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-164-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-164-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-165",
+      "title": "Wound Response and Adventitious Root Formation",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-165.json",
+      "prompts": [
+        "For \"Wound Response and Adventitious Root Formation\", explain the mechanism behind this objective: Describe the sequence from cutting injury to adventitious-root emergence and vascular connection. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Callus means roots are guaranteed\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use one controlled cutting and wounding method during a trial. Protect the basal tissue from crushing and contamination. Evaluate organized root development, not merely swelling or callus. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-165-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe the sequence from cutting injury to adventitious-root emergence and vascular connection.",
+            "Use the lesson mechanism or workflow: Stem cutting causes tissue injury and initiates wound responses before adventitious roots emerge. Auxin participates in adventitious rooting, while the exact cellular sequence is tissue- and genotype-dependent and is not specified here beyond the controlled evidence.",
+            "Select a discriminating observation or measurement: Controlled record set: Cut geometry; wounding treatment; basal discoloration; callus score; first root date; root number, length, and distribution; transplant survival.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-165-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Callus means roots are guaranteed: Callus consists of proliferating cells and does not necessarily differentiate into functional root meristems or vascular connections.",
+            "Correct it using controlled lesson science: Callus is not synonymous with rooting. Some roots emerge through callused tissue, while other roots originate directly from competent cells with limited visible callus. Heavy callus without organized roots is not diagnostic of one cause; hormone balance, oxygen status, tissue injury, and genotype response should be treated as hypotheses to test.",
+            "Apply the stated transfer limit: The cellular origin of adventitious roots and response to wounding can vary by genotype and tissue. One production study does not establish a universal cannabis wounding rule.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For wound response and adventitious root formation, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-165-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use one controlled cutting and wounding method during a trial. Protect the basal tissue from crushing and contamination. Evaluate organized root development, not merely swelling or callus.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Cut geometry; wounding treatment; basal discoloration; callus score; first root date; root number, length, and distribution; transplant survival. | Process checkpoint: For wound response and adventitious root formation, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The cellular origin of adventitious roots and response to wounding can vary by genotype and tissue. One production study does not establish a universal cannabis wounding rule."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Campbell SM et al. (2021). Evaluation of substrate composition and exogenous hormone application on vegetative propagule rooting success of essential oil hemp (Cannabis sativa L.). PLOS ONE 16:e0249160. DOI 10.1371/journal.pone.0249160.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Druege U et al. (2019). Molecular and physiological control of adventitious rooting in cuttings: phytohormone action meets resource allocation. Annals of Botany. DOI 10.1093/aob/mcy234."
+      ],
+      "evidenceLimits": [
+        "The cellular origin of adventitious roots and response to wounding can vary by genotype and tissue. One production study does not establish a universal cannabis wounding rule.",
+        "The timing of cell proliferation does not by itself identify the developmental origin of an organ. Microscopic observations and lineage evidence address different questions."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-165-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-165-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-165-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-166",
+      "title": "Auxin Biology and Rooting Hormones",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-166.json",
+      "prompts": [
+        "For \"Auxin Biology and Rooting Hormones\", explain the mechanism behind this objective: Separate endogenous auxin biology from product-specific rooting-hormone use and evaluate dose, formulation, and genotype effects. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Rooting gel creates roots by itself\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat any commercial rooting-hormone use as a controlled product application. Record active ingredient, formulation, lot, concentration, exposure, operator, and current legal/label status. Maintain an untreated or current-standard comparison during protocol development. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-166-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate endogenous auxin biology from product-specific rooting-hormone use and evaluate dose, formulation, and genotype effects.",
+            "Use the lesson mechanism or workflow: Endogenous auxin participates in adventitious-root induction, and polar auxin transport contributes to directional development. Cannabis-specific transport kinetics are not inferred from general plant evidence, and rooting response remains dependent on genotype and the propagation environment.",
+            "Select a discriminating observation or measurement: Controlled record set: Product and active ingredient; concentration and exposure; cutting genotype and morphology; rooting percentage; days to root; root number/length/mass; callus and injury; post-transplant growth.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-166-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Rooting gel creates roots by itself: Auxin is a developmental signal acting on competent living cells; a formulation cannot substitute for cellular competence or organ differentiation.",
+            "Correct it using controlled lesson science: Commercial and research protocols commonly use IBA or NAA. Cannabis experiments show that exogenous auxin can improve root number, length, or mass, yet responses vary with cultivar, medium, concentration, exposure, and application method. A treatment that improves one root metric may not improve survival or later crop performance.",
+            "Apply the stated transfer limit: This lesson does not authorize a product or application. U.S. regulatory treatment depends on product claims, composition, intended use, applicable exemptions, state requirements, and current label status; release-time legal and worker-safety review remains required.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For auxin biology and rooting hormones, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-166-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat any commercial rooting-hormone use as a controlled product application. Record active ingredient, formulation, lot, concentration, exposure, operator, and current legal/label status. Maintain an untreated or current-standard comparison during protocol development.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Product and active ingredient; concentration and exposure; cutting genotype and morphology; rooting percentage; days to root; root number/length/mass; callus and injury; post-transplant growth. | Process checkpoint: For auxin biology and rooting hormones, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: This lesson does not authorize a product or application. U.S. regulatory treatment depends on product claims, composition, intended use, applicable exemptions, state requirements, and current label status; release-time legal and worker-safety review remains required."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell SM et al. (2021). Evaluation of substrate composition and exogenous hormone application on vegetative propagule rooting success of essential oil hemp (Cannabis sativa L.). PLOS ONE 16:e0249160. DOI 10.1371/journal.pone.0249160.",
+        "Holmes JE et al. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "V09-SRC-018 — U.S. EPA plant-regulator / pesticide-registration and labeling guidance, reverified 2026-08-24; product/use-specific registration, exemption, labeling, and worker-safety status must be checked at release."
+      ],
+      "evidenceLimits": [
+        "This lesson does not authorize a product or application. U.S. regulatory treatment depends on product claims, composition, intended use, applicable exemptions, state requirements, and current label status; release-time legal and worker-safety review remains required.",
+        "A response measured for a single compound does not establish the behavior of another molecule, even when both are described as auxins."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-166-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-166-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-166-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-167",
+      "title": "Rooting Media, Moisture, and Oxygen",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-167.json",
+      "prompts": [
+        "For \"Rooting Media, Moisture, and Oxygen\", explain the mechanism behind this objective: Relate rooting-medium physical properties to water supply, gas exchange, temperature, and root development. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The wettest medium roots best\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Standardize media batch, plug preparation, saturation method, drainage, insertion depth, tray position, and irrigation. Avoid comparing hormone treatments across uncontrolled media conditions. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-167-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Relate rooting-medium physical properties to water supply, gas exchange, temperature, and root development.",
+            "Use the lesson mechanism or workflow: An unrooted cutting needs continuous water contact at the base, but living tissue also needs oxygen. A medium that remains saturated can restrict gas exchange, while a medium that dries or shrinks away from the stem can interrupt hydraulic contact.",
+            "Select a discriminating observation or measurement: Controlled record set: Medium composition and lot; plug dimensions; pre-wet method; water content or mass; drainage; temperature; EC/pH context; rooting and transplant outcomes.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-167-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The wettest medium roots best: Water retention and oxygen availability describe distinct physical properties; saturation can displace air from interconnected pores and limit gas exchange.",
+            "Correct it using controlled lesson science: Rooting media differ in pore size, water retention, drainage, sterility status, structural stability, and chemistry. In a study of eight high-CBD hemp cultivars, medium had a large effect on rooting and rockwool performed best among the tested treatments. That result is evidence for those cultivars and methods, not proof that rockwool is universally superior.",
+            "Apply the stated transfer limit: Media results are genotype- and system-specific. Physical measurements are more transferable than brand claims.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For rooting media, moisture, and oxygen, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-167-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Standardize media batch, plug preparation, saturation method, drainage, insertion depth, tray position, and irrigation. Avoid comparing hormone treatments across uncontrolled media conditions.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Medium composition and lot; plug dimensions; pre-wet method; water content or mass; drainage; temperature; EC/pH context; rooting and transplant outcomes. | Process checkpoint: For rooting media, moisture, and oxygen, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Media results are genotype- and system-specific. Physical measurements are more transferable than brand claims."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell SM et al. (2021). Evaluation of substrate composition and exogenous hormone application on vegetative propagule rooting success of essential oil hemp (Cannabis sativa L.). PLOS ONE 16:e0249160. DOI 10.1371/journal.pone.0249160.",
+        "Holmes JE et al. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Controlled Volume 03 root-zone evidence for oxygen, saturation, pore structure, and air-water balance."
+      ],
+      "evidenceLimits": [
+        "Media results are genotype- and system-specific. Physical measurements are more transferable than brand claims.",
+        "The physical principles are transferable, but measured transport properties depend on the specific material and measurement conditions. A comparative study cannot establish a universal ranking."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-167-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-167-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-167-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-168",
+      "title": "Humidity Management and Transpiration Control",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-168.json",
+      "prompts": [
+        "For \"Humidity Management and Transpiration Control\", explain the mechanism behind this objective: Manage humidity as a water-loss control while preventing condensation, stagnation, and delayed acclimation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Unrooted cuttings require 100% RH at all times\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Measure the propagation-zone air near leaves, not only the room wall. Remove standing water, verify dome and tray cleanliness, and reduce humidity in controlled steps tied to rooting and recovery observations. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-168-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Manage humidity as a water-loss control while preventing condensation, stagnation, and delayed acclimation.",
+            "Use the lesson mechanism or workflow: Before roots form, cuttings have limited capacity to replace water lost from leaves. High surrounding humidity reduces the vapor-pressure gradient and can help maintain turgor during the most vulnerable period.",
+            "Select a discriminating observation or measurement: Controlled record set: Air and leaf temperature; RH and VPD method; dome state; condensation and wetness duration; airflow; rooting stage; wilt and recovery after venting.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-168-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Unrooted cuttings require 100% RH at all times: Relative humidity is temperature dependent and does not alone describe leaf water balance, which also involves radiation, air movement and stomatal behavior.",
+            "Correct it using controlled lesson science: Humidity is not the only control. Leaf temperature, airflow, radiation, leaf area, tissue water status, and stomatal behavior influence loss. Condensation and persistent leaf wetness can favor some greenhouse foliar pathogens and can spread inoculum by splashing; disease response is pathogen-specific rather than universal.",
+            "Apply the stated transfer limit: No single RH or VPD target applies to every cutting stage, cultivar, dome, light level, and airflow pattern.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For humidity management and transpiration control, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-168-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Measure the propagation-zone air near leaves, not only the room wall. Remove standing water, verify dome and tray cleanliness, and reduce humidity in controlled steps tied to rooting and recovery observations.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Air and leaf temperature; RH and VPD method; dome state; condensation and wetness duration; airflow; rooting stage; wilt and recovery after venting. | Process checkpoint: For humidity management and transpiration control, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: No single RH or VPD target applies to every cutting stage, cultivar, dome, light level, and airflow pattern."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Controlled Volume 05 water-relations evidence for VPD, leaf temperature, energy balance, stomatal behavior, and water-loss controls.",
+        "V09-SRC-011 — UMass Amherst Extension greenhouse humidity guidance supporting dew-point condensation, leaf wetness, and pathogen-favorable moisture with pathogen-specific limits.",
+        "Holmes JE et al. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344."
+      ],
+      "evidenceLimits": [
+        "No single RH or VPD target applies to every cutting stage, cultivar, dome, light level, and airflow pattern.",
+        "A humidity sensor measures conditions at its own location. It does not measure stomatal conductance or establish the temperature and water potential of every leaf."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-168-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-168-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-168-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-169",
+      "title": "Light During Root Initiation",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-169.json",
+      "prompts": [
+        "For \"Light During Root Initiation\", explain the mechanism behind this objective: Balance photosynthetic support, heat load, and water demand during root initiation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Clones need darkness to root\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map PPFD across the tray and record photoperiod, DLI, spectrum, fixture distance, leaf temperature, and rooting stage. Increase light only after roots and water regulation are demonstrated. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-169-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Balance photosynthetic support, heat load, and water demand during root initiation.",
+            "Use the lesson mechanism or workflow: Light supplies energy for photosynthesis and signals development, but an unrooted cutting has restricted hydraulic capacity. Excess photon load or radiant heat can raise leaf temperature and water demand faster than the cutting can replace water.",
+            "Select a discriminating observation or measurement: Controlled record set: PPFD map; DLI; photoperiod; fixture and spectrum; leaf temperature; tray position; rooting time; wilt, bleaching, elongation, and transplant performance.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-169-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Clones need darkness to root: Light responses depend on photosynthetic activity and developmental signaling; darkness is not an obligatory condition for adventitious root development across plant species.",
+            "Correct it using controlled lesson science: Very low light can preserve water while limiting carbohydrate supply and delaying functional growth. The useful range depends on donor reserves, leaf area, temperature, humidity, spectrum, genotype, and progression of rooting.",
+            "Apply the stated transfer limit: Cannabis-specific optimum-light evidence is limited and protocol-dependent. Do not publish one universal PPFD target.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For light during root initiation, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-169-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map PPFD across the tray and record photoperiod, DLI, spectrum, fixture distance, leaf temperature, and rooting stage. Increase light only after roots and water regulation are demonstrated.",
+            "Record a baseline and the intervention with the same method: Controlled record set: PPFD map; DLI; photoperiod; fixture and spectrum; leaf temperature; tray position; rooting time; wilt, bleaching, elongation, and transplant performance. | Process checkpoint: For light during root initiation, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific optimum-light evidence is limited and protocol-dependent. Do not publish one universal PPFD target."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Holmes JE et al. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344.",
+        "Liang J et al. (2026). Efficient propagation protocol and genetic similarity assessment of medicinal cannabis based on photoautotrophic micropropagation. Frontiers in Plant Science. DOI 10.3389/fpls.2026.1846572.",
+        "Controlled Volume 05–06 evidence for leaf-temperature, VPD, PPFD, DLI, and energy-demand interactions."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific optimum-light evidence is limited and protocol-dependent. Do not publish one universal PPFD target.",
+        "Photon measurements alone do not identify how much radiation is absorbed or how absorbed energy is allocated. Biological responses require separate evidence from the relevant tissue."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-169-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-169-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-169-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-170",
+      "title": "Sanitation and Tool-Mediated Pathogen Spread",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-170.json",
+      "prompts": [
+        "For \"Sanitation and Tool-Mediated Pathogen Spread\", explain the mechanism behind this objective: Prevent propagation tools and workflows from moving pests, pathogens, and viroids between donors and clone batches. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Alcohol instantly sterilizes every tool\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a written clean-to-dirty sequence. Separate incoming, quarantine, mother, propagation, and released stock. Replace or reprocess tools and gloves according to the validated program, and stop work when contamination control is lost. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-170-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Prevent propagation tools and workflows from moving pests, pathogens, and viroids between donors and clone batches.",
+            "Use the lesson mechanism or workflow: Cutting tools contact sap and wounded tissue, creating a direct pathway between plants. Shared hands, gloves, trays, labels, water, benches, and transport containers can also move contamination.",
+            "Select a discriminating observation or measurement: Controlled record set: Tool ID or disposable status; cleaning/disinfection agent and lot; concentration; contact time; operator; donor and batch sequence; deviations; test and incident results.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-170-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Alcohol instantly sterilizes every tool: Disinfection and sterilization are different endpoints; antimicrobial effectiveness depends on the organism, material, organic contamination and validated product conditions.",
+            "Correct it using controlled lesson science: Cleaning removes dirt and organic matter from surfaces. Disinfection uses an antimicrobial product according to its current label, including required use conditions and contact time. These are separate steps, and a quick wipe does not by itself establish disinfection.",
+            "Apply the stated transfer limit: Agent effectiveness depends on organism, surface, soil load, concentration, time, use site, and product label. This lesson does not prescribe a universal disinfectant recipe.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For sanitation and tool-mediated pathogen spread, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-170-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a written clean-to-dirty sequence. Separate incoming, quarantine, mother, propagation, and released stock. Replace or reprocess tools and gloves according to the validated program, and stop work when contamination control is lost.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Tool ID or disposable status; cleaning/disinfection agent and lot; concentration; contact time; operator; donor and batch sequence; deviations; test and incident results. | Process checkpoint: For sanitation and tool-mediated pathogen spread, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Agent effectiveness depends on organism, surface, soil load, concentration, time, use site, and product label. This lesson does not prescribe a universal disinfectant recipe."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830.",
+        "V09-SRC-012 — U.S. EPA cleaning/disinfection and selected registered-disinfectant guidance; reverified 2026-08-24. Current label directions and wet contact time control efficacy claims."
+      ],
+      "evidenceLimits": [
+        "Agent effectiveness depends on organism, surface, soil load, concentration, time, use site, and product label. This lesson does not prescribe a universal disinfectant recipe.",
+        "The absence of an observed symptom does not establish the absence of infection. Negative laboratory findings also depend on sampling coverage and the analytical detection limit."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-170-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-170-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-170-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-171",
+      "title": "Rooting Success Metrics and Failure Diagnosis",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-171.json",
+      "prompts": [
+        "For \"Rooting Success Metrics and Failure Diagnosis\", explain the mechanism behind this objective: Define propagation success with multiple measurable endpoints and use failure patterns to identify the limiting step. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Any visible root is a successful clone\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define acceptance criteria before the batch begins. Photograph representative successes and failures, retain rejects long enough for diagnosis when safe, and compare changes against a current standard. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-171-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Define propagation success with multiple measurable endpoints and use failure patterns to identify the limiting step.",
+            "Use the lesson mechanism or workflow: Rooting percentage alone can hide slow, weak, or highly variable batches. A complete assessment includes time to root, root number, length or mass, distribution, callus, shoot condition, transplant survival, and later uniformity.",
+            "Select a discriminating observation or measurement: Controlled record set: Cuttings started; viable at each observation; first root date; rooting percentage; root score; callus/rot; spatial map; transplant survival; rejection reason; mother and operator effects.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-171-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Any visible root is a successful clone: Visible root emergence establishes an anatomical event, not subsequent transport capacity, survival or independent plant development.",
+            "Correct it using controlled lesson science: Failure can occur before root initiation, during emergence, or after transplant. Basal rot, desiccation, heavy callus, delayed rooting, weak roots, sudden post-dome wilt, and uneven tray patterns point to different hypotheses.",
+            "Apply the stated transfer limit: Metrics and acceptance limits depend on intended use. Research-grade, nursery, clean-stock, and emergency-rescue programs may require different endpoints.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For rooting success metrics and failure diagnosis, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-171-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define acceptance criteria before the batch begins. Photograph representative successes and failures, retain rejects long enough for diagnosis when safe, and compare changes against a current standard.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Cuttings started; viable at each observation; first root date; rooting percentage; root score; callus/rot; spatial map; transplant survival; rejection reason; mother and operator effects. | Process checkpoint: For rooting success metrics and failure diagnosis, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Metrics and acceptance limits depend on intended use. Research-grade, nursery, clean-stock, and emergency-rescue programs may require different endpoints."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). PLOS ONE 14:e0213434.",
+        "Campbell SM et al. (2021). PLOS ONE 16:e0249160.",
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344."
+      ],
+      "evidenceLimits": [
+        "Metrics and acceptance limits depend on intended use. Research-grade, nursery, clean-stock, and emergency-rescue programs may require different endpoints.",
+        "Comparisons with different endpoint definitions or observation durations cannot be interpreted as direct estimates of the same biological quantity."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-171-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-171-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-171-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-172",
+      "title": "Hardening-Off Rooted Cuttings",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-172.json",
+      "prompts": [
+        "For \"Hardening-Off Rooted Cuttings\", explain the mechanism behind this objective: Transition rooted cuttings from protected propagation conditions to production conditions without exceeding hydraulic or light capacity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Roots at the plug edge mean the plant is fully hardened\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use staged venting and environmental transitions. Transplant only when roots hold the plug or otherwise meet a defined functional criterion, and protect the first production interval from extreme demand. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-172-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Transition rooted cuttings from protected propagation conditions to production conditions without exceeding hydraulic or light capacity.",
+            "Use the lesson mechanism or workflow: Root emergence does not mean the cutting can immediately support full production demand. New roots may be small, poorly distributed, or only loosely connected to the medium, while leaves remain adapted to high humidity and low airflow.",
+            "Select a discriminating observation or measurement: Controlled record set: Root stage; venting schedule; RH/VPD and leaf temperature; light change; irrigation; wilt and recovery; transplant survival; new root and shoot growth.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-172-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Roots at the plug edge mean the plant is fully hardened: Visible roots establish root presence but do not directly establish whole plant hydraulic conductance or adaptation to environmental change.",
+            "Correct it using controlled lesson science: Hardening reduces protection in steps. Humidity, airflow, light, irrigation frequency, and root-zone conditions are adjusted while the plant’s turgor, leaf temperature, water use, and new growth are observed.",
+            "Apply the stated transfer limit: The transition rate is system-specific. A fixed number of days cannot replace functional assessment.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For hardening-off rooted cuttings, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-172-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use staged venting and environmental transitions. Transplant only when roots hold the plug or otherwise meet a defined functional criterion, and protect the first production interval from extreme demand.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Root stage; venting schedule; RH/VPD and leaf temperature; light change; irrigation; wilt and recovery; transplant survival; new root and shoot growth. | Process checkpoint: For hardening-off rooted cuttings, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The transition rate is system-specific. A fixed number of days cannot replace functional assessment."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Liang J et al. (2026). Frontiers in Plant Science. DOI 10.3389/fpls.2026.1846572.",
+        "Controlled Volume 05–06 environment and lighting evidence."
+      ],
+      "evidenceLimits": [
+        "The transition rate is system-specific. A fixed number of days cannot replace functional assessment.",
+        "Responses vary with prior developmental history and environmental conditions. Observations at a single time cannot establish the rate or completeness of physiological acclimation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-172-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-172-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-172-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-173",
+      "title": "Clone Intake, Quarantine, and Testing",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-173.json",
+      "prompts": [
+        "For \"Clone Intake, Quarantine, and Testing\", explain the mechanism behind this objective: Control incoming clone risk through identity checks, quarantine, representative testing, and documented release. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A supplier certificate replaces quarantine\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Assign an intake ID before unpacking. Record source and transport conditions, photograph condition, inspect under magnification, isolate material, use dedicated tools, and release only through a documented decision. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-173-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Control incoming clone risk through identity checks, quarantine, representative testing, and documented release.",
+            "Use the lesson mechanism or workflow: Incoming clones can introduce pests, pathogens, viroids, mislabeled genetics, resistant organisms, and unknown chemical residues. Quarantine separates this uncertainty from established mother and production stock.",
+            "Select a discriminating observation or measurement: Controlled record set: Supplier and provenance; clone count and IDs; arrival condition; quarantine location; pest observations; sample chain of custody; laboratory and method; results; retest; release/reject/destruction decision.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-173-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A supplier certificate replaces quarantine: A certificate describes its stated scope and sampling history; it cannot establish the absence of every transmissible organism in later material.",
+            "Correct it using controlled lesson science: Testing answers a defined question about the submitted tissue and method. A negative result does not prove permanent freedom from every organism. Uneven pathogen distribution, tissue choice, timing, and sampling design can contribute to false-negative results, so organism-specific laboratory instructions must control sampling.",
+            "Apply the stated transfer limit: Required panels, quarantine duration, destruction, reporting, and sample instructions are jurisdiction-, laboratory-, organism-, and facility-specific and require release-time review. This lesson does not prescribe a universal pathogen panel or quarantine period.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For clone intake, quarantine, and testing, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-173-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Assign an intake ID before unpacking. Record source and transport conditions, photograph condition, inspect under magnification, isolate material, use dedicated tools, and release only through a documented decision.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Supplier and provenance; clone count and IDs; arrival condition; quarantine location; pest observations; sample chain of custody; laboratory and method; results; retest; release/reject/destruction decision. | Process checkpoint: For clone intake, quarantine, and testing, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Required panels, quarantine duration, destruction, reporting, and sample instructions are jurisdiction-, laboratory-, organism-, and facility-specific and require release-time review. This lesson does not prescribe a universal pathogen panel or quarantine period."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 and V09-SRC-002 project control sources.",
+        "Punja ZK et al. (2025). Plants 14:830. DOI 10.3390/plants14050830.",
+        "V09-SRC-013 — American Phytopathological Society / PhytoFrontiers diagnostic-assay validation guidance, reverified 2026-08-24. Assay fitness-for-purpose and sample timing/location affect confidence; unequal pathogen distribution can produce false-negative reporting."
+      ],
+      "evidenceLimits": [
+        "Required panels, quarantine duration, destruction, reporting, and sample instructions are jurisdiction-, laboratory-, organism-, and facility-specific and require release-time review. This lesson does not prescribe a universal pathogen panel or quarantine period.",
+        "Predictive values vary with prevalence and test performance; a negative result cannot be interpreted independently of the sampling population and analytical method."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-173-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-173-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-173-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "title": "Mother-Stock Rotation and Senescence",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-174.json",
+      "prompts": [
+        "For \"Mother-Stock Rotation and Senescence\", explain the mechanism behind this objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every clone generation loses a fixed percentage of vigor\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Rotate mothers when predefined evidence shows health, identity, propagation, or crop performance is unacceptable. Maintain verified backups and compare replacement candidates before retiring the only source. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-174-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Manage mother-stock rotation using measured propagation performance, health, identity, and crop outcomes rather than folklore about clone generations.",
+            "Use the lesson mechanism or workflow: Repeated vegetative propagation does not create Mendelian genetic drift because there is no breeding population, but clone lines can accumulate somatic variants, infections, labeling errors, and persistent physiological or epigenetic states.",
+            "Select a discriminating observation or measurement: Controlled record set: Mother age and lineage; cutting cycles; rooting and rejection trends; health tests; off-types; crop performance; genetic/chemistry checks; replacement and retirement rationale.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-174-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every clone generation loses a fixed percentage of vigor: There is no universal fixed decline per vegetative generation; observed changes can reflect disease, physiological history, environment or somatic variation.",
+            "Correct it using controlled lesson science: Mother performance changes with root restriction, repeated pruning, nutrition, environment, disease pressure, and age. Declining cutting quality may come from management rather than irreversible genetic deterioration.",
+            "Apply the stated transfer limit: Cannabis does not have a scientifically established universal maximum clone generation or mother age. Monitoring methods detect only what they measure.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For mother-stock rotation and senescence, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-174-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Rotate mothers when predefined evidence shows health, identity, propagation, or crop performance is unacceptable. Maintain verified backups and compare replacement candidates before retiring the only source.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Mother age and lineage; cutting cycles; rooting and rejection trends; health tests; off-types; crop performance; genetic/chemistry checks; replacement and retirement rationale. | Process checkpoint: For mother-stock rotation and senescence, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis does not have a scientifically established universal maximum clone generation or mother age. Monitoring methods detect only what they measure."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Ioannidis K et al. (2022). Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "V09-SRC-001 project control source."
+      ],
+      "evidenceLimits": [
+        "Cannabis does not have a scientifically established universal maximum clone generation or mother age. Monitoring methods detect only what they measure.",
+        "Claims of genetic stability depend on assay resolution, sampled tissue and the kinds of variation examined. A negative result has a defined scope rather than proving complete identity."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-174-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-174-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-174-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "title": "Tissue Culture Terminology and Workflow",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-175.json",
+      "prompts": [
+        "For \"Tissue Culture Terminology and Workflow\", explain the mechanism behind this objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Tissue culture means genetic engineering\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Document every transfer and passage. Keep donor, explant, vessel, medium, operator, date, contamination, growth response, rooting, acclimation, and test records connected through one identifier. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-175-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use precise tissue-culture terminology and understand the stages from donor preparation to acclimatized plant.",
+            "Use the lesson mechanism or workflow: In vitro culture grows plant material in a controlled sterile vessel. The explant may be a node, shoot tip, meristem, leaf, petiole, embryo, or other tissue. The biological response depends on explant type, genotype, medium, plant growth regulators, light, gas exchange, and contamination.",
+            "Select a discriminating observation or measurement: Controlled record set: Donor status; explant type and size; establishment date; medium and PGRs; vessel; passage number; multiplication; contamination; rooting; acclimation; identity and health tests.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-175-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Tissue culture means genetic engineering: Growing tissue in a controlled vessel does not inherently involve deliberate alteration of its DNA sequence.",
+            "Correct it using controlled lesson science: Micropropagation commonly includes donor preparation, culture establishment, multiplication, rooting or elongation, and acclimatization. Some protocols use direct axillary-shoot proliferation; others pass through callus or regeneration pathways that can increase variation risk.",
+            "Apply the stated transfer limit: Terminology is transferable; recipes are not. Cannabis remains genotype-responsive and many published protocols cover only a few cultivars. Pathogen-reduction claims require organism-specific confirmation testing.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For tissue culture terminology and workflow, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-175-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Document every transfer and passage. Keep donor, explant, vessel, medium, operator, date, contamination, growth response, rooting, acclimation, and test records connected through one identifier.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Donor status; explant type and size; establishment date; medium and PGRs; vessel; passage number; multiplication; contamination; rooting; acclimation; identity and health tests. | Process checkpoint: For tissue culture terminology and workflow, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Terminology is transferable; recipes are not. Cannabis remains genotype-responsive and many published protocols cover only a few cultivars. Pathogen-reduction claims require organism-specific confirmation testing."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-014 — Torres A et al. (2025). Plant Cell, Tissue and Organ Culture 161:66. DOI 10.1007/s11240-025-03057-8; meristem-tip culture plus thermotherapy showed cultivar-dependent HLVd eradication and requires confirmatory testing."
+      ],
+      "evidenceLimits": [
+        "Terminology is transferable; recipes are not. Cannabis remains genotype-responsive and many published protocols cover only a few cultivars. Pathogen-reduction claims require organism-specific confirmation testing.",
+        "Reported regeneration and pathogen reduction are distinct endpoints; neither result establishes the other or guarantees applicability outside the studied material."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-175-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-175-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-175-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-176",
+      "title": "Explant Selection and Surface Disinfection",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-176.json",
+      "prompts": [
+        "For \"Explant Selection and Surface Disinfection\", explain the mechanism behind this objective: Select explants and design surface-disinfection trials that reduce external contamination without destroying viable tissue. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Bleach sterilizes the inside of the plant\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Improve donor cleanliness before increasing chemical severity. Run small controlled trials, include untreated or current-standard comparisons when appropriate, and identify contaminants rather than assuming every cloudy culture has the same cause. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-176-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Select explants and design surface-disinfection trials that reduce external contamination without destroying viable tissue.",
+            "Use the lesson mechanism or workflow: Surface disinfection targets organisms on exposed tissue surfaces. It does not reliably eliminate internal endophytes or systemic pathogens. Cannabis nodal explants can carry internal contaminants that emerge after apparently successful surface treatment.",
+            "Select a discriminating observation or measurement: Controlled record set: Donor and explant; prewash; agent and concentration; exposure and rinse; operator; contamination type and day detected; tissue survival; shoot recovery.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-176-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Bleach sterilizes the inside of the plant: Surface disinfectants act on accessible material and do not reliably establish the absence of infectious agents within living tissue.",
+            "Correct it using controlled lesson science: Explant type, age, source position, donor-room sanitation, preconditioning, chemical identity, concentration, exposure, agitation, rinse quality, and operator technique all influence establishment.",
+            "Apply the stated transfer limit: Disinfection recipes are organism-, tissue-, genotype-, product-, and facility-specific. This lesson does not authorize a chemical, concentration, contact time, rinse sequence, PPE set, or product use. Current product labeling, chemical-safety controls, and facility procedures govern actual use.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For explant selection and surface disinfection, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-176-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Improve donor cleanliness before increasing chemical severity. Run small controlled trials, include untreated or current-standard comparisons when appropriate, and identify contaminants rather than assuming every cloudy culture has the same cause.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Donor and explant; prewash; agent and concentration; exposure and rinse; operator; contamination type and day detected; tissue survival; shoot recovery. | Process checkpoint: For explant selection and surface disinfection, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Disinfection recipes are organism-, tissue-, genotype-, product-, and facility-specific. This lesson does not authorize a chemical, concentration, contact time, rinse sequence, PPE set, or product use. Current product labeling, chemical-safety controls, and facility procedures govern actual use."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "V09-SRC-002 project sanitation/safety control source.",
+        "V09-SRC-012 — U.S. EPA cleaning/disinfection and label/contact-time guidance, reverified 2026-08-24; used only for release-control principles, not as a plant-tissue disinfection recipe."
+      ],
+      "evidenceLimits": [
+        "Disinfection recipes are organism-, tissue-, genotype-, product-, and facility-specific. This lesson does not authorize a chemical, concentration, contact time, rinse sequence, PPE set, or product use. Current product labeling, chemical-safety controls, and facility procedures govern actual use.",
+        "Visual inspection has a limited detection threshold and cannot identify every organism. Internal colonization and systemic infection also require different kinds of evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-176-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-176-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-176-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-177",
+      "title": "Culture Media, Plant Growth Regulators, and Genotype Effects",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-177.json",
+      "prompts": [
+        "For \"Culture Media, Plant Growth Regulators, and Genotype Effects\", explain the mechanism behind this objective: Explain how basal salts, carbon source, vessel atmosphere, plant growth regulators, and genotype interact in cannabis tissue culture. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"MS is a universal cannabis medium\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat every medium as a complete controlled formulation. Record ingredient source, lot, final concentration, pH before/after sterilization when relevant, vessel, fill volume, explant density, passage, and genotype. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-177-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how basal salts, carbon source, vessel atmosphere, plant growth regulators, and genotype interact in cannabis tissue culture.",
+            "Use the lesson mechanism or workflow: Culture medium supplies mineral salts, vitamins, carbon when used, water, and a physical support. Murashige and Skoog and Driver-Kuniyuki Walnut salts are common starting systems, but their concentrations and ion balance are not automatically optimal for cannabis.",
+            "Select a discriminating observation or measurement: Controlled record set: Basal salts; vitamins and sugar; gelling agent; PGR identity/dose; pH; vessel and ventilation; light; genotype; shoot number/length; abnormalities; rooting and survival.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-177-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: MS is a universal cannabis medium: A named basal medium defines a chemical formulation, not universal biological suitability across plant genotypes and developmental contexts.",
+            "Correct it using controlled lesson science: Cytokinins and auxins influence axillary growth, callus, rooting, elongation, and abnormal development. Cannabis studies report strong genotype-by-medium and genotype-by-PGR interactions. A formulation that produces multiple shoots in one genotype may produce poor elongation, callus, or weak plantlets in another.",
+            "Apply the stated transfer limit: Published protocols are starting hypotheses. They do not establish a universally optimal commercial formula or authorize a PGR product, dose, or use. Exact product and legal status requires release-time review and actual use remains controlled by current labeling, safety requirements, facility procedure, and jurisdiction.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For culture media, plant growth regulators, and genotype effects, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-177-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat every medium as a complete controlled formulation. Record ingredient source, lot, final concentration, pH before/after sterilization when relevant, vessel, fill volume, explant density, passage, and genotype.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Basal salts; vitamins and sugar; gelling agent; PGR identity/dose; pH; vessel and ventilation; light; genotype; shoot number/length; abnormalities; rooting and survival. | Process checkpoint: For culture media, plant growth regulators, and genotype effects, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published protocols are starting hypotheses. They do not establish a universally optimal commercial formula or authorize a PGR product, dose, or use. Exact product and legal status requires release-time review and actual use remains controlled by current labeling, safety requirements, facility procedure, and jurisdiction."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "Liang J et al. (2026). Frontiers in Plant Science. DOI 10.3389/fpls.2026.1846572.",
+        "V09-SRC-018 — current U.S. EPA plant-regulator / pesticide-label guidance, reverified 2026-08-24; used for release-control principles, not as a tissue-culture formula."
+      ],
+      "evidenceLimits": [
+        "Published protocols are starting hypotheses. They do not establish a universally optimal commercial formula or authorize a PGR product, dose, or use. Exact product and legal status requires release-time review and actual use remains controlled by current labeling, safety requirements, facility procedure, and jurisdiction.",
+        "Results from a limited set of genotypes do not establish a universal response distribution. Chemical composition and biological availability are also distinct quantities."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-177-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-177-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-177-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-178",
+      "title": "Contamination, Hyperhydricity, and Culture Disorders",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-178.json",
+      "prompts": [
+        "For \"Contamination, Hyperhydricity, and Culture Disorders\", explain the mechanism behind this objective: Differentiate contamination, hyperhydricity, browning, callus overgrowth, and other culture disorders using timing and pattern. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All glassy tissue is contamination\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Quarantine affected vessels, protect the clean area, record the first detection, and investigate donor, medium lot, operator, transfer session, vessel, and incubator patterns. Do not subculture questionable material into clean production. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-178-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Differentiate contamination, hyperhydricity, browning, callus overgrowth, and other culture disorders using timing and pattern.",
+            "Use the lesson mechanism or workflow: Contamination may be obvious as bacterial turbidity, fungal mycelium, yeast growth, discoloration, odor, or tissue collapse, but slow internal contaminants can appear after multiple transfers. Timing, location, and repeated association with a donor help identify the pathway.",
+            "Select a discriminating observation or measurement: Controlled record set: Culture ID; donor; passage; medium/vessel; symptom type; day detected; spatial/session pattern; microscopy or identification; disposal; corrective action; recurrence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-178-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All glassy tissue is contamination: Translucent watery tissue can reflect a physiological disorder such as hyperhydricity without demonstrating microbial contamination.",
+            "Correct it using controlled lesson science: Hyperhydricity is abnormal watery, translucent, brittle growth associated with excess tissue hydration and altered anatomy. It is different from cryogenic vitrification, which describes glass formation during cryopreservation.",
+            "Apply the stated transfer limit: Visual classification is preliminary. Microbial identity and physiological cause may require laboratory or controlled comparative work.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For contamination, hyperhydricity, and culture disorders, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-178-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Quarantine affected vessels, protect the clean area, record the first detection, and investigate donor, medium lot, operator, transfer session, vessel, and incubator patterns. Do not subculture questionable material into clean production.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Culture ID; donor; passage; medium/vessel; symptom type; day detected; spatial/session pattern; microscopy or identification; disposal; corrective action; recurrence. | Process checkpoint: For contamination, hyperhydricity, and culture disorders, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Visual classification is preliminary. Microbial identity and physiological cause may require laboratory or controlled comparative work."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "V09-SRC-002 project pathology/sanitation control source."
+      ],
+      "evidenceLimits": [
+        "Visual classification is preliminary. Microbial identity and physiological cause may require laboratory or controlled comparative work.",
+        "A visual phenotype may have several causes and cannot establish microbial identity. Evidence from a particular tissue or observation period may not represent the entire specimen."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-178-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-178-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-178-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-179",
+      "title": "Ex Vitro Acclimation and Survival",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-179.json",
+      "prompts": [
+        "For \"Ex Vitro Acclimation and Survival\", explain the mechanism behind this objective: Explain why in vitro plantlets require a controlled transition to ex vitro humidity, light, airflow, substrate, and microbial conditions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A rooted in vitro shoot is necessarily acclimated\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define transplant readiness, handle roots gently, use a clean but functional substrate, and change humidity and light progressively. Track survival beyond the first upright appearance. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-179-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why in vitro plantlets require a controlled transition to ex vitro humidity, light, airflow, substrate, and microbial conditions.",
+            "Use the lesson mechanism or workflow: In vitro plantlets often develop under high humidity, low air movement, limited mechanical load, artificial carbon supply, and low microbial exposure. Leaves and roots formed under those conditions may not immediately regulate water or function like greenhouse-grown tissues.",
+            "Select a discriminating observation or measurement: Controlled record set: Plantlet size and roots; passage; transfer method; substrate; humidity and venting; light and temperature; irrigation; survival at defined days; new root/shoot growth; losses by cause.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-179-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A rooted in vitro shoot is necessarily acclimated: Root formation and adjustment to a different environment are distinct physiological processes.",
+            "Correct it using controlled lesson science: Acclimatization changes the plant’s atmosphere, substrate, nutrition, irradiance, and microbial environment. Root damage during washing or transfer, poorly aerated media, excessive light, and abrupt humidity reduction can cause losses.",
+            "Apply the stated transfer limit: Acclimation success is genotype-, protocol-, and facility-specific. Survival percentages cannot be transferred without matching the method.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For ex vitro acclimation and survival, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-179-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define transplant readiness, handle roots gently, use a clean but functional substrate, and change humidity and light progressively. Track survival beyond the first upright appearance.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Plantlet size and roots; passage; transfer method; substrate; humidity and venting; light and temperature; irrigation; survival at defined days; new root/shoot growth; losses by cause. | Process checkpoint: For ex vitro acclimation and survival, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Acclimation success is genotype-, protocol-, and facility-specific. Survival percentages cannot be transferred without matching the method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holmes JE et al. (2021). Frontiers in Plant Science 12:732344.",
+        "Liang J et al. (2026). Efficient propagation protocol and genetic similarity assessment of medicinal cannabis based on photoautotrophic micropropagation. Frontiers in Plant Science. DOI 10.3389/fpls.2026.1846572.",
+        "Hazarika BN (2006). Morpho-physiological disorders in in vitro culture of plants. Scientia Horticulturae 108(2):105-120. DOI 10.1016/j.scienta.2006.01.038."
+      ],
+      "evidenceLimits": [
+        "Acclimation success is genotype-, protocol-, and facility-specific. Survival percentages cannot be transferred without matching the method.",
+        "A reported survival proportion applies to the population and observation period studied. It should not be treated as a universal physiological constant."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-179-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-179-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-179-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-180",
+      "title": "Germplasm Preservation, Cryopreservation, and Clean Stock",
+      "canonicalFile": "content/encyclopedia/volume-09/lessons/thc-enc-180.json",
+      "prompts": [
+        "For \"Germplasm Preservation, Cryopreservation, and Clean Stock\", explain the mechanism behind this objective: Design a redundant germplasm system that connects identity, health, preservation method, recovery, and periodic verification. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"One mother plant is a germplasm bank\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Maintain geographically or operationally independent backups. Link every accession to provenance, clone or seed identity, health status, preservation method, storage location, inventory, recovery test, and responsible owner. Build a verification plan using the lesson's record set (Controlled record set, Process checkpoint, Outcome and verification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-180-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design a redundant germplasm system that connects identity, health, preservation method, recovery, and periodic verification.",
+            "Use the lesson mechanism or workflow: Germplasm preservation protects genetic resources against crop loss, contamination, equipment failure, mislabeling, and biological decline. No single method protects against every risk.",
+            "Select a discriminating observation or measurement: Controlled record set: Accession ID; genotype/chemotype; provenance; health tests; storage method and location; passage or regeneration date; controlled protocol identifier where applicable; recovery; identity and phenotype checks; loss events.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-180-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One mother plant is a germplasm bank: A single living plant is vulnerable to loss and does not constitute a redundant, documented preservation collection.",
+            "Correct it using controlled lesson science: Living mothers are accessible but exposed to pests, pathogens, space limits, and continuous management. In vitro slow-growth collections reduce space but require aseptic maintenance and passage. Seeds preserve populations rather than exact heterozygous clones. Cryopreservation can store shoot tips at liquid-nitrogen temperatures and reduce active growth, but recovery is protocol- and genotype-dependent.",
+            "Apply the stated transfer limit: Cryopreservation is specialist work requiring validated facilities, hazardous-material controls, ventilation and oxygen-deficiency safeguards, trained personnel, and genotype-specific recovery. This lesson does not provide a cryogenic procedure. ‘Clean stock’ requires ongoing organism-specific testing and identity control.",
+            "Name a measurement that could distinguish the explanations: Process checkpoint: For germplasm preservation, cryopreservation, and clean stock, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-180-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Maintain geographically or operationally independent backups. Link every accession to provenance, clone or seed identity, health status, preservation method, storage location, inventory, recovery test, and responsible owner.",
+            "Record a baseline and the intervention with the same method: Controlled record set: Accession ID; genotype/chemotype; provenance; health tests; storage method and location; passage or regeneration date; controlled protocol identifier where applicable; recovery; identity and phenotype checks; loss events. | Process checkpoint: For germplasm preservation, cryopreservation, and clean stock, record the relevant developmental stage, environment, operator or treatment condition, and time sequence so the biological response can be separated from handling and facility effects. | Outcome and verification: Record the defined success endpoint, failures and off-types, replicate or batch variation, and any identity, health, rooting, survival, or follow-up test used to verify that the apparent result persisted after establishment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cryopreservation is specialist work requiring validated facilities, hazardous-material controls, ventilation and oxygen-deficiency safeguards, trained personnel, and genotype-specific recovery. This lesson does not provide a cryogenic procedure. ‘Clean stock’ requires ongoing organism-specific testing and identity control."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Uchendu E et al. (2019). Cryopreservation of Shoot Tips of Elite Cultivars of Cannabis sativa L. by Droplet Vitrification. Medical Cannabis and Cannabinoids 2(1):29–34. DOI 10.1159/000496869.",
+        "Ioannidis K et al. (2022). Plants 11:2569.",
+        "Lefebvre V et al. (2026). Journal of Cannabis Research 8:43.",
+        "V09-SRC-019 — U.S. OSHA cryogenic-liquid/nitrogen safety evidence, reverified 2026-08-24; supports oxygen-deficiency, ventilation, hazard-communication, and facility controls only, not a cryopreservation procedure."
+      ],
+      "evidenceLimits": [
+        "Cryopreservation is specialist work requiring validated facilities, hazardous-material controls, ventilation and oxygen-deficiency safeguards, trained personnel, and genotype-specific recovery. This lesson does not provide a cryogenic procedure. ‘Clean stock’ requires ongoing organism-specific testing and identity control."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-180-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-180-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-180-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

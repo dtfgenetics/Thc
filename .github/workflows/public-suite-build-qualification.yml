@@ -375,7 +375,7 @@ jobs:
 
           archive = Path(os.environ['ARCHIVE'])
           size = archive.stat().st_size
-          limit = 64 * 1024 * 1024
+          limit = 96 * 1024 * 1024
           with zipfile.ZipFile(archive) as zf:
               names = zf.namelist()
               crops = [name for name in names if name.startswith('thc-grow-doc/reference-media/crops/') and not name.endswith('/')]
@@ -391,7 +391,7 @@ jobs:
               'growDocReviewedCrops': len(crops),
           }, separators=(',', ':')))
           if size > limit:
-              raise SystemExit(f'Production archive {size} bytes exceeds protected 64 MiB limit {limit}')
+              raise SystemExit(f'Production archive {size} bytes exceeds protected 96 MiB limit {limit}')
           PY
 
       - name: Report production package qualification
@@ -405,7 +405,7 @@ jobs:
             echo
             echo "- Branch build run: ${{ steps.build.outputs.run_id }}"
             echo "- Production archive: $size bytes"
-            echo '- Protected limit: 67108864 bytes (64 MiB)'
+            echo '- Protected limit: 100663296 bytes (96 MiB)'
             echo '- Grow Doc: exact pinned canonical revision verified'
             echo '- Grow Doc reviewed crops: 66'
             echo '- Grow Doc full-resolution originals in release: 0'

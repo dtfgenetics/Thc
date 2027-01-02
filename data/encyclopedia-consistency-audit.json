@@ -1,0 +1,4369 @@
+{
+  "schemaVersion": "1.0.0",
+  "artifactId": "thc-encyclopedia-consistency-audit",
+  "generatedBy": "scripts/audit-encyclopedia-consistency.mjs",
+  "generatedAt": "2027-01-01T18:32:13.395Z",
+  "scope": "Cross-corpus candidate audit for measurement notation and repeated-term definition drift. Findings require human/science review and are not automatically contradictions.",
+  "summary": {
+    "lessonCount": 420,
+    "lessonsWithMeasurementOrLanguageFindings": 3,
+    "findingCount": 3,
+    "findingCounts": {
+      "dli-missing-unit": 2,
+      "absolute-numerical-language": 1
+    },
+    "repeatedTermsReviewed": 208,
+    "definitionDriftCandidates": 100
+  },
+  "definitionDrift": [
+    {
+      "normalizedTerm": "population structure",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.176,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-003",
+          "term": "Population structure",
+          "definition": "Non-random genetic differentiation among groups within a species."
+        },
+        {
+          "lessonId": "THC-ENC-149",
+          "term": "Population structure",
+          "definition": "Nonrandom genetic differences among groups caused by ancestry, selection, drift, and gene flow."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "introgression",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.214,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-004",
+          "term": "Introgression",
+          "definition": "Movement of genetic material between populations through crossing and backcrossing."
+        },
+        {
+          "lessonId": "THC-ENC-149",
+          "term": "Introgression",
+          "definition": "Transfer of genomic regions through hybridization and repeated backcrossing."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "chemotype",
+      "useCount": 5,
+      "minimumDefinitionSimilarity": 0.095,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-237",
+          "term": "chemotype",
+          "definition": "A reproducible chemical phenotype defined using declared analytes, tissue, stage, sampling, and analytical conditions."
+        },
+        {
+          "lessonId": "THC-ENC-259",
+          "term": "chemotype",
+          "definition": "A chemical phenotype or category based on the presence, abundance, or ratios of selected metabolites."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "senescence",
+      "useCount": 7,
+      "minimumDefinitionSimilarity": 0,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-006",
+          "term": "Senescence",
+          "definition": "Regulated aging and remobilization that precedes tissue death."
+        },
+        {
+          "lessonId": "THC-ENC-239",
+          "term": "senescence",
+          "definition": "Developmentally associated decline in cellular or structural function with age."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "embryo",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.083,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-008",
+          "term": "Embryo",
+          "definition": "The young sporophyte contained within the seed."
+        },
+        {
+          "lessonId": "THC-ENC-211",
+          "term": "embryo",
+          "definition": "The developing new plant formed after fertilization."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "root hair",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.111,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-009",
+          "term": "Root hair",
+          "definition": "A short-lived epidermal extension that increases contact with water and ions."
+        },
+        {
+          "lessonId": "THC-ENC-042",
+          "term": "Root hair",
+          "definition": "A tubular extension of one epidermal cell; it is not a miniature lateral root."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "rhizosphere",
+      "useCount": 5,
+      "minimumDefinitionSimilarity": 0.2,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-047",
+          "term": "Rhizosphere",
+          "definition": "Root-influenced zone of soil or substrate."
+        },
+        {
+          "lessonId": "THC-ENC-275",
+          "term": "rhizosphere",
+          "definition": "The root-influenced zone where roots, water, ions, microbes, gases, and surfaces interact."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "phloem",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.2,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-010",
+          "term": "Phloem",
+          "definition": "Vascular tissue that distributes sugars and other transported compounds between sources and sinks."
+        },
+        {
+          "lessonId": "THC-ENC-070",
+          "term": "Phloem",
+          "definition": "Living vascular tissue transporting sugars, amino acids, ions, RNAs, hormones, and signals."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "axillary bud",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.043,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-011",
+          "term": "Axillary bud",
+          "definition": "A bud formed in the angle between a leaf and stem."
+        },
+        {
+          "lessonId": "THC-ENC-185",
+          "term": "axillary bud",
+          "definition": "A bud at a node that can remain inhibited or develop into a lateral shoot after changes in signaling, resources, or competing shoot activity."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "meristem",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.059,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-013",
+          "term": "Meristem",
+          "definition": "A region of actively dividing, relatively undifferentiated plant cells."
+        },
+        {
+          "lessonId": "THC-ENC-125",
+          "term": "Meristem",
+          "definition": "Region of active cell division and expansion with high structural and signaling demand."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "thigmomorphogenesis",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-014",
+          "term": "Thigmomorphogenesis",
+          "definition": "Growth change caused by mechanical stimulation such as movement or touch."
+        },
+        {
+          "lessonId": "THC-ENC-184",
+          "term": "thigmomorphogenesis",
+          "definition": "Longer-term changes in plant growth or form that develop in response to repeated or sustained mechanical stimulation."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "dioecious",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.2,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-015",
+          "term": "Dioecious",
+          "definition": "Male and female flowers are normally borne on separate plants."
+        },
+        {
+          "lessonId": "THC-ENC-154",
+          "term": "Dioecious",
+          "definition": "Staminate and pistillate reproductive functions usually occur on separate plants."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "intersex expression",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.143,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-015",
+          "term": "Intersex expression",
+          "definition": "Development of reproductive organs or flowers inconsistent with the plant’s predominant sexual phenotype."
+        },
+        {
+          "lessonId": "THC-ENC-155",
+          "term": "Intersex expression",
+          "definition": "Unexpected staminate and pistillate reproductive expression on the same plant under the defined production context."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "sexual plasticity",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.158,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-015",
+          "term": "Sexual plasticity",
+          "definition": "Capacity for sex expression to vary with genotype, development, hormones, or environment."
+        },
+        {
+          "lessonId": "THC-ENC-217",
+          "term": "sexual plasticity",
+          "definition": "The capacity of reproductive sex expression to change in response to genetic, hormonal, developmental, or environmental influences."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "anthesis",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.12,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-016",
+          "term": "Anthesis",
+          "definition": "The period when a flower opens and reproductive structures become functional."
+        },
+        {
+          "lessonId": "THC-ENC-201",
+          "term": "anthesis",
+          "definition": "The stage at which a flower is functionally open or mature for reproduction; its visible expression differs between male and female flowers."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "stigma",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.091,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-205",
+          "term": "stigma",
+          "definition": "The pollen-receptive portion of the female reproductive structure that extends from a pistillate flower."
+        },
+        {
+          "lessonId": "THC-ENC-210",
+          "term": "stigma",
+          "definition": "The pollen-receiving surface of the pistil where compatible pollen can adhere and begin germination."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "ovary",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.211,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-017",
+          "term": "Ovary",
+          "definition": "The structure containing the ovule and later contributing to fruit formation."
+        },
+        {
+          "lessonId": "THC-ENC-210",
+          "term": "ovary",
+          "definition": "The basal reproductive structure containing the ovule that can develop into a seed after successful fertilization."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "anemophily",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.214,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-018",
+          "term": "Anemophily",
+          "definition": "Pollination primarily by wind."
+        },
+        {
+          "lessonId": "THC-ENC-209",
+          "term": "anemophily",
+          "definition": "Wind-mediated pollination, in which pollen is transported primarily through air movement rather than by an animal pollinator."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "sampling unit",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.08,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-020",
+          "term": "Sampling unit",
+          "definition": "The plant, branch, leaf, flower, plot, or batch to which a measurement belongs."
+        },
+        {
+          "lessonId": "THC-ENC-297",
+          "term": "sampling unit",
+          "definition": "The defined object or amount examined, such as one leaf, five flowers, one sticky card per week, or one root/media subsample."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "seed lot",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.211,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-022",
+          "term": "Seed lot",
+          "definition": "A defined quantity of seed represented as one traceable production or handling unit."
+        },
+        {
+          "lessonId": "THC-ENC-216",
+          "term": "seed lot",
+          "definition": "A defined batch of seed kept under one identity and handling history for testing, storage, or distribution."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "chain of custody",
+      "useCount": 4,
+      "minimumDefinitionSimilarity": 0.1,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-022",
+          "term": "Chain of custody",
+          "definition": "Chronological record of possession, transfer, sampling, subdivision, and disposition."
+        },
+        {
+          "lessonId": "THC-ENC-173",
+          "term": "chain of custody",
+          "definition": "A traceable record of who collected, transferred, stored, or handled a sample from collection through testing and decision."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "viability",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-023",
+          "term": "Viability",
+          "definition": "Capacity of a seed to remain alive and produce a normal seedling under suitable test conditions."
+        },
+        {
+          "lessonId": "THC-ENC-208",
+          "term": "viability",
+          "definition": "The capacity of pollen to remain alive and function in a way compatible with fertilization; different assays estimate different aspects of that capacity."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "hypoxia",
+      "useCount": 5,
+      "minimumDefinitionSimilarity": 0.125,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-029",
+          "term": "Hypoxia",
+          "definition": "Oxygen concentration low enough to restrict normal aerobic metabolism."
+        },
+        {
+          "lessonId": "THC-ENC-043",
+          "term": "Hypoxia",
+          "definition": "Oxygen availability below the level required for normal tissue function."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "censoring",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.208,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-030",
+          "term": "Censoring",
+          "definition": "Seeds that have not met the endpoint by the end of the observation period."
+        },
+        {
+          "lessonId": "THC-ENC-171",
+          "term": "censoring",
+          "definition": "A data condition in which the exact event time is not observed for every individual, such as cuttings that have not rooted by the final observation."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "etiolation",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.16,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-032",
+          "term": "Etiolation",
+          "definition": "Elongated, pale growth produced under insufficient light before normal photosynthetic development."
+        },
+        {
+          "lessonId": "THC-ENC-271",
+          "term": "etiolation",
+          "definition": "A developmental syndrome produced by darkness or extremely low light, typically involving elongated weak shoots, limited chlorophyll, and altered leaf development."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "photomorphogenesis",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.059,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-034",
+          "term": "Photomorphogenesis",
+          "definition": "Light-regulated development of plant form."
+        },
+        {
+          "lessonId": "THC-ENC-169",
+          "term": "photomorphogenesis",
+          "definition": "Growth and developmental responses controlled by light signals rather than by photosynthetic carbon fixation alone."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "distribution uniformity",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.111,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-035",
+          "term": "Distribution uniformity",
+          "definition": "Evenness with which applied water reaches intended root-zone locations."
+        },
+        {
+          "lessonId": "THC-ENC-091",
+          "term": "Distribution uniformity",
+          "definition": "Index describing how evenly a system delivers water across measured locations."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "electrical conductivity",
+      "useCount": 4,
+      "minimumDefinitionSimilarity": 0.063,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-093",
+          "term": "Electrical conductivity",
+          "definition": "Measure of solution conductance used as an indicator of total dissolved ionic concentration."
+        },
+        {
+          "lessonId": "THC-ENC-134",
+          "term": "Electrical conductivity",
+          "definition": "Ability of a solution to conduct current, commonly reported as mS/cm or dS/m at a reference temperature."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "osmotic potential",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.182,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-081",
+          "term": "Osmotic potential",
+          "definition": "Contribution from dissolved solutes; adding solute makes this component more negative."
+        },
+        {
+          "lessonId": "THC-ENC-274",
+          "term": "osmotic potential",
+          "definition": "The component of water potential created by dissolved solutes; more concentrated solutions generally make water uptake energetically more difficult."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "damping off",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.083,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-037",
+          "term": "Damping-off",
+          "definition": "Disease syndrome in which seed or young seedlings rot before emergence or collapse soon after emergence."
+        },
+        {
+          "lessonId": "THC-ENC-305",
+          "term": "damping-off",
+          "definition": "Rapid collapse or death of seedlings or cuttings associated with infection of roots, hypocotyl, crown, or stem-base tissues."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "off type",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.19,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-038",
+          "term": "Off-type",
+          "definition": "Plant differing from the expected phenotype; the term requires a defined comparison and does not automatically mean diseased."
+        },
+        {
+          "lessonId": "THC-ENC-159",
+          "term": "Off-type",
+          "definition": "Individual that deviates from the defined identity or phenotype standard."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "hardening off",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.056,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-039",
+          "term": "Hardening-off",
+          "definition": "Gradual acclimation to a more demanding environment before final transplant."
+        },
+        {
+          "lessonId": "THC-ENC-172",
+          "term": "hardening off",
+          "definition": "A staged transition from protected propagation conditions toward the intended production environment."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "transplant shock",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-039",
+          "term": "Transplant shock",
+          "definition": "Temporary or lasting growth reduction after root disturbance and environmental change."
+        },
+        {
+          "lessonId": "THC-ENC-059",
+          "term": "Transplant shock",
+          "definition": "Temporary functional decline after transplant caused by root, water, temperature, or handling stress."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "apoplast",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.15,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-125",
+          "term": "Apoplast",
+          "definition": "Cell-wall and extracellular pathway through which much Ca moves with xylem water."
+        },
+        {
+          "lessonId": "THC-ENC-225",
+          "term": "apoplast",
+          "definition": "The extracellular continuum of plant cell walls and spaces outside the plasma membrane."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "predisposition",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.053,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-049",
+          "term": "Predisposition",
+          "definition": "Condition that increases disease likelihood or severity without being the pathogen itself."
+        },
+        {
+          "lessonId": "THC-ENC-155",
+          "term": "Predisposition",
+          "definition": "Genetic or developmental susceptibility that may require particular conditions to appear."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "root rot",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.208,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-049",
+          "term": "Root rot",
+          "definition": "Descriptive syndrome involving root discoloration and decay; not a single diagnosis."
+        },
+        {
+          "lessonId": "THC-ENC-305",
+          "term": "root rot",
+          "definition": "Loss of healthy root structure and function caused by tissue decay; it is a syndrome requiring a causal diagnosis rather than a pathogen name by appearance alone."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "koch s postulates",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.19,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-049",
+          "term": "Koch's postulates",
+          "definition": "Classical framework linking a suspected organism to disease causation."
+        },
+        {
+          "lessonId": "THC-ENC-304",
+          "term": "Koch's postulates",
+          "definition": "A classical experimental framework used to test whether an isolated organism can reproduce disease and be recovered again from the diseased host."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "representative sample",
+      "useCount": 5,
+      "minimumDefinitionSimilarity": 0.034,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-258",
+          "term": "representative sample",
+          "definition": "A sample collected according to a defined plan intended to reflect the population or lot about which a conclusion will be made."
+        },
+        {
+          "lessonId": "THC-ENC-280",
+          "term": "representative sample",
+          "definition": "A specimen or set of specimens selected to answer the diagnostic question without relying only on the most extreme visible damage."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "pour through",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.143,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-060",
+          "term": "Pour-through",
+          "definition": "Method collecting displaced pore solution from an irrigated container for pH/EC testing."
+        },
+        {
+          "lessonId": "THC-ENC-138",
+          "term": "Pour-through",
+          "definition": "Standardized displacement method that collects substrate pore solution after controlled pre-irrigation and timing."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "chlorophyll",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.15,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-062",
+          "term": "Chlorophyll",
+          "definition": "Light-absorbing pigment that transfers excitation energy within photosynthetic antenna and reaction-center systems."
+        },
+        {
+          "lessonId": "THC-ENC-126",
+          "term": "Chlorophyll",
+          "definition": "Light-absorbing pigment whose porphyrin ring contains a central Mg atom."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "net assimilation",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.111,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-065",
+          "term": "Net assimilation",
+          "definition": "Measured leaf CO2 uptake after concurrent respiratory and photorespiratory effects."
+        },
+        {
+          "lessonId": "THC-ENC-109",
+          "term": "Net assimilation",
+          "definition": "Carbon dioxide fixation minus respiratory carbon loss measured over the interval."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "light compensation point",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.211,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-065",
+          "term": "Light compensation point",
+          "definition": "Light level at which photosynthetic carbon gain balances respiratory carbon loss under defined conditions."
+        },
+        {
+          "lessonId": "THC-ENC-110",
+          "term": "Light compensation point",
+          "definition": "Photon flux at which measured net photosynthesis equals zero under defined conditions."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "stomatal conductance",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.188,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-068",
+          "term": "Stomatal conductance",
+          "definition": "Rate coefficient describing gas movement through stomatal pores under defined conditions."
+        },
+        {
+          "lessonId": "THC-ENC-082",
+          "term": "Stomatal conductance",
+          "definition": "Measure of how readily gases pass through stomatal pores."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "hydraulic conductance",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.105,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-069",
+          "term": "Hydraulic conductance",
+          "definition": "Water flow per unit driving force through a defined segment or whole plant."
+        },
+        {
+          "lessonId": "THC-ENC-266",
+          "term": "hydraulic conductance",
+          "definition": "The capacity of a soil-plant pathway to transport water under a water-potential gradient."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "source",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.048,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-071",
+          "term": "Source",
+          "definition": "Organ or tissue exporting more assimilate than it imports over a defined interval."
+        },
+        {
+          "lessonId": "THC-ENC-189",
+          "term": "source",
+          "definition": "A plant organ, commonly a mature photosynthetic leaf, that exports assimilated carbon to other tissues."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "sink",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.083,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-071",
+          "term": "Sink",
+          "definition": "Organ or tissue importing assimilate for growth, storage, maintenance, or metabolism."
+        },
+        {
+          "lessonId": "THC-ENC-189",
+          "term": "sink",
+          "definition": "A plant organ or tissue that imports and uses or stores assimilates and resources because its current demand exceeds local production."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "remobilization",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.133,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-071",
+          "term": "Remobilization",
+          "definition": "Transfer of stored or structural nutrients from one tissue to another."
+        },
+        {
+          "lessonId": "THC-ENC-126",
+          "term": "Remobilization",
+          "definition": "Movement of an element from older source tissue to newer or stronger sinks."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "self shading",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.045,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-072",
+          "term": "Self-shading",
+          "definition": "Shading of a plant's leaves or reproductive tissues by its own architecture."
+        },
+        {
+          "lessonId": "THC-ENC-194",
+          "term": "self-shading",
+          "definition": "Reduction in light reaching leaves or shoots because other organs of the same or neighboring plants intercept that light first."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "cytokinin",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.037,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-074",
+          "term": "Cytokinin",
+          "definition": "Adenine-derived growth regulator involved in cell division, shoot development, nutrient signaling, and senescence."
+        },
+        {
+          "lessonId": "THC-ENC-181",
+          "term": "cytokinin",
+          "definition": "A class of plant hormones that can promote axillary bud activation and interact with other branching signals."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "organogenesis",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.15,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-074",
+          "term": "Organogenesis",
+          "definition": "Formation of organs such as shoots or roots from meristematic or cultured tissue."
+        },
+        {
+          "lessonId": "THC-ENC-186",
+          "term": "organogenesis",
+          "definition": "The developmental process by which new plant organs such as leaves and shoots are initiated and formed."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "osmotic stress",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.188,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-077",
+          "term": "Osmotic stress",
+          "definition": "Reduction in water availability caused by low water potential, including drought or salinity."
+        },
+        {
+          "lessonId": "THC-ENC-134",
+          "term": "Osmotic stress",
+          "definition": "Reduced plant water acquisition caused by more negative solution osmotic potential."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "genotype",
+      "useCount": 5,
+      "minimumDefinitionSimilarity": 0.059,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-080",
+          "term": "Genotype",
+          "definition": "Genetic constitution of an individual or line at the scale relevant to the trait."
+        },
+        {
+          "lessonId": "THC-ENC-146",
+          "term": "Genotype",
+          "definition": "An individual's inherited DNA sequence state, either genome-wide or at specified loci."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "genotype by environment interaction",
+      "useCount": 4,
+      "minimumDefinitionSimilarity": 0,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-217",
+          "term": "genotype-by-environment interaction",
+          "definition": "A situation in which genetic backgrounds respond differently to the same environmental conditions."
+        },
+        {
+          "lessonId": "THC-ENC-319",
+          "term": "genotype-by-environment interaction",
+          "definition": "A difference in genotype performance that changes across environments, seasons, production systems, or disease pressures."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "dew point",
+      "useCount": 4,
+      "minimumDefinitionSimilarity": 0.182,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-083",
+          "term": "Dew point",
+          "definition": "Temperature at which the existing water-vapor content would reach saturation during cooling."
+        },
+        {
+          "lessonId": "THC-ENC-330",
+          "term": "dew point",
+          "definition": "The temperature at which air becomes saturated and water begins to condense under the current moisture conditions."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "boundary layer",
+      "useCount": 4,
+      "minimumDefinitionSimilarity": 0.158,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-088",
+          "term": "Boundary layer",
+          "definition": "Region of slowed air immediately adjacent to a surface."
+        },
+        {
+          "lessonId": "THC-ENC-197",
+          "term": "boundary layer",
+          "definition": "A thin layer of relatively still air adjacent to a leaf surface that influences heat, water-vapor, and gas exchange."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "anoxia",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.077,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-095",
+          "term": "Anoxia",
+          "definition": "Near absence of oxygen."
+        },
+        {
+          "lessonId": "THC-ENC-273",
+          "term": "anoxia",
+          "definition": "An extreme condition in which oxygen is essentially absent from the affected environment or tissue."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "cold acclimation",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.115,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-097",
+          "term": "Cold acclimation",
+          "definition": "Physiological adjustment that increases tolerance to subsequent low temperature."
+        },
+        {
+          "lessonId": "THC-ENC-269",
+          "term": "cold acclimation",
+          "definition": "Physiological adjustment caused by prior cool exposure that can alter later cold response; the direction and magnitude depend on genotype, stage, and acclimation regime."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "verification",
+      "useCount": 5,
+      "minimumDefinitionSimilarity": 0,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-099",
+          "term": "Verification",
+          "definition": "Check that an instrument performs within a defined tolerance without necessarily adjusting it."
+        },
+        {
+          "lessonId": "THC-ENC-280",
+          "term": "verification",
+          "definition": "Predefined follow-up evidence used to determine whether a corrective action changed the expected mechanism and outcome."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "critical photoperiod",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.208,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-104",
+          "term": "Critical photoperiod",
+          "definition": "Cultivar- and condition-dependent day length near which flowering response changes."
+        },
+        {
+          "lessonId": "THC-ENC-202",
+          "term": "critical photoperiod",
+          "definition": "A genotype- and endpoint-specific daylength near which reproductive response changes strongly; it is not one fixed value for the species."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "dark respiration",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.095,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-110",
+          "term": "Dark respiration",
+          "definition": "Respiratory carbon loss measured in darkness under the stated protocol."
+        },
+        {
+          "lessonId": "THC-ENC-268",
+          "term": "dark respiration",
+          "definition": "Cellular respiration measured without photosynthetic carbon fixation; respiration commonly increases with temperature over a physiological range."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "floral induction",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.111,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-117",
+          "term": "Floral induction",
+          "definition": "Physiological commitment toward reproductive development before flowers are necessarily visible."
+        },
+        {
+          "lessonId": "THC-ENC-201",
+          "term": "floral induction",
+          "definition": "The signaling process that makes a meristem competent or committed to reproductive development."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "interveinal chlorosis",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.111,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-126",
+          "term": "Interveinal chlorosis",
+          "definition": "Yellowing between veins while veins remain relatively greener."
+        },
+        {
+          "lessonId": "THC-ENC-128",
+          "term": "Interveinal chlorosis",
+          "definition": "Loss of green color between veins, often first visible in young tissue when Fe acquisition is limited."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "ph",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.158,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-132",
+          "term": "pH",
+          "definition": "Negative base-10 logarithm of hydrogen-ion activity; a one-unit change represents a tenfold activity change."
+        },
+        {
+          "lessonId": "THC-ENC-275",
+          "term": "pH",
+          "definition": "A logarithmic measure related to hydrogen-ion activity in a solution or extraction under a defined method."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "hardness",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.105,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-133",
+          "term": "Hardness",
+          "definition": "Concentration of multivalent cations, mainly Ca and Mg, commonly reported as mg/L as CaCO3."
+        },
+        {
+          "lessonId": "THC-ENC-276",
+          "term": "hardness",
+          "definition": "A water-quality measure primarily reflecting dissolved calcium and magnesium, often expressed as CaCO3 equivalent."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "synergy",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.125,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-136",
+          "term": "Synergy",
+          "definition": "Positive interaction in which one input improves acquisition or function of another under defined conditions."
+        },
+        {
+          "lessonId": "THC-ENC-260",
+          "term": "synergy",
+          "definition": "An interaction in which a combined effect exceeds a defined expectation for the individual components; the mathematical definition must be specified."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "compatibility",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.037,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-137",
+          "term": "Compatibility",
+          "definition": "Ability of products and water chemistry to remain stable and usable at the intended concentration and temperature."
+        },
+        {
+          "lessonId": "THC-ENC-299",
+          "term": "compatibility",
+          "definition": "The degree to which a management action can be used without unacceptable direct or indirect harm to a biological-control organism or program."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "differential diagnosis",
+      "useCount": 5,
+      "minimumDefinitionSimilarity": 0.107,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-308",
+          "term": "differential diagnosis",
+          "definition": "A structured comparison of multiple plausible causes using pattern, signs, history, and tests to progressively narrow the explanation."
+        },
+        {
+          "lessonId": "THC-ENC-332",
+          "term": "differential diagnosis",
+          "definition": "A list of plausible biological and abiotic causes that can produce similar observations and should be separated with additional evidence."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "corrective action",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.136,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-320",
+          "term": "corrective action",
+          "definition": "An action taken to address a detected problem or contributing cause, with a defined owner, timing, and verification method."
+        },
+        {
+          "lessonId": "THC-ENC-339",
+          "term": "corrective action",
+          "definition": "Action intended to eliminate or reduce the cause of an identified problem so it is less likely to recur."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "effectiveness check",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.15,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-140",
+          "term": "Effectiveness check",
+          "definition": "Planned evidence showing whether corrective action solved the problem without creating another."
+        },
+        {
+          "lessonId": "THC-ENC-339",
+          "term": "effectiveness check",
+          "definition": "Predefined follow-up evidence used to determine whether an action achieved its intended result."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "strain",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-150",
+          "term": "Strain",
+          "definition": "Informal cannabis market term whose genetic, legal, and taxonomic meaning is often unspecified."
+        },
+        {
+          "lessonId": "THC-ENC-184",
+          "term": "strain",
+          "definition": "Deformation of a material or tissue relative to its original dimensions when force is applied."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "accession",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.15,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-150",
+          "term": "Accession",
+          "definition": "Distinct sample maintained in a germplasm collection with a unique identifier and provenance."
+        },
+        {
+          "lessonId": "THC-ENC-220",
+          "term": "accession",
+          "definition": "A uniquely identified genetic resource or plant material maintained with associated origin and history records."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "chemovar",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.08,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-151",
+          "term": "Chemovar",
+          "definition": "Term used for a chemically characterized cultivated type; its criteria must still be stated."
+        },
+        {
+          "lessonId": "THC-ENC-259",
+          "term": "chemovar",
+          "definition": "A chemically characterized plant variety or grouping defined by measured metabolite features rather than by a broad vernacular label alone."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "cbga",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.111,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-152",
+          "term": "CBGA",
+          "definition": "Common cannabinoid-acid substrate converted by several oxidocyclase enzymes."
+        },
+        {
+          "lessonId": "THC-ENC-229",
+          "term": "CBGA",
+          "definition": "Cannabigerolic acid, a central pentyl cannabinoid-acid intermediate formed by prenylation of olivetolic acid with geranyl diphosphate."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "cbdas",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.143,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-152",
+          "term": "CBDAS",
+          "definition": "Enzyme and corresponding gene associated with conversion of CBGA to CBDA."
+        },
+        {
+          "lessonId": "THC-ENC-231",
+          "term": "CBDAS",
+          "definition": "The gene encoding CBDA synthase; interpretation requires attention to functional sequence, locus context, and assay design."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "pedigree",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.071,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-160",
+          "term": "Pedigree",
+          "definition": "Recorded ancestry and cross direction, not a DNA-proven relationship unless tested."
+        },
+        {
+          "lessonId": "THC-ENC-259",
+          "term": "pedigree",
+          "definition": "A documented record of ancestry or parentage."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "quarantine",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-173",
+          "term": "quarantine",
+          "definition": "Physical and workflow separation of material with unresolved health or identity status from released stock."
+        },
+        {
+          "lessonId": "THC-ENC-323",
+          "term": "quarantine",
+          "definition": "Temporary separation and controlled handling of incoming or suspect plant material while its pest and pathogen status is evaluated."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "latent infection",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.125,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-162",
+          "term": "latent infection",
+          "definition": "An infection that is present without obvious visible symptoms at the time of observation."
+        },
+        {
+          "lessonId": "THC-ENC-313",
+          "term": "latent infection",
+          "definition": "Infection in which a pathogen is present but disease expression or detectable spread may be delayed, localized, or below the threshold of visual recognition."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "leaf area",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.118,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-164",
+          "term": "leaf area",
+          "definition": "The surface area of leaves retained on a cutting or measured on a plant."
+        },
+        {
+          "lessonId": "THC-ENC-190",
+          "term": "leaf area",
+          "definition": "The photosynthetically active leaf surface available to intercept light and exchange gases."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "wound response",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.12,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-165",
+          "term": "wound response",
+          "definition": "The coordinated cellular and physiological responses initiated after tissue injury."
+        },
+        {
+          "lessonId": "THC-ENC-185",
+          "term": "wound response",
+          "definition": "Local and systemic biological responses initiated when tissues are cut or damaged, including sealing, defense, hydraulic adjustment, and repair processes."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "callus",
+      "useCount": 4,
+      "minimumDefinitionSimilarity": 0.156,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-175",
+          "term": "callus",
+          "definition": "A mass of relatively unorganized proliferating plant cells that can form at wounds or in culture; callus is not synonymous with roots or shoots."
+        },
+        {
+          "lessonId": "THC-ENC-192",
+          "term": "callus",
+          "definition": "Proliferating wound-associated tissue that can develop around damaged plant surfaces; visible swelling is not proof that original vascular function is fully restored."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "cross contamination",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.087,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-170",
+          "term": "cross-contamination",
+          "definition": "Transfer of contamination from one plant, surface, batch, or workflow zone to another."
+        },
+        {
+          "lessonId": "THC-ENC-322",
+          "term": "cross-contamination",
+          "definition": "Unintended transfer of pests, pathogens, soil, plant sap, debris, or other biological material between zones, crops, or surfaces."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "necrosis",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.143,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-178",
+          "term": "necrosis",
+          "definition": "Localized or extensive death of plant cells or tissues."
+        },
+        {
+          "lessonId": "THC-ENC-199",
+          "term": "necrosis",
+          "definition": "Death of plant tissue, often visible as dry, darkened, collapsed, or discolored areas."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "cryopreservation",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.217,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-180",
+          "term": "cryopreservation",
+          "definition": "Long-term preservation of viable biological material at cryogenic temperature so metabolic activity is greatly reduced; recovery requires a validated protocol."
+        },
+        {
+          "lessonId": "THC-ENC-214",
+          "term": "cryopreservation",
+          "definition": "Storage at extremely low temperature to slow or stop biological deterioration for long-term preservation."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "turgor",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.2,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-199",
+          "term": "turgor",
+          "definition": "Cellular water pressure that contributes to leaf and shoot firmness."
+        },
+        {
+          "lessonId": "THC-ENC-266",
+          "term": "turgor",
+          "definition": "Pressure of cell contents against cell walls that contributes to tissue rigidity."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "dehiscence",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.056,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-207",
+          "term": "dehiscence",
+          "definition": "Opening of an anther or other structure to release its contents, including pollen grains."
+        },
+        {
+          "lessonId": "THC-ENC-239",
+          "term": "dehiscence",
+          "definition": "Opening, rupture, or structural separation that releases or exposes stored material."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "containment",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-320",
+          "term": "containment",
+          "definition": "Actions intended to limit movement or exposure while diagnosis and source evaluation continue; containment is not proof that the pathogen has been eradicated."
+        },
+        {
+          "lessonId": "THC-ENC-338",
+          "term": "containment",
+          "definition": "Measures used to prevent pests, pathogens, plant material, liquids, debris, or contaminated equipment from spreading beyond a defined boundary."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "chain of identity",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.065,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-220",
+          "term": "chain of identity",
+          "definition": "The continuous linkage of labels and records that preserves the identity of biological material as it moves through collection, handling, storage, testing, and use."
+        },
+        {
+          "lessonId": "THC-ENC-314",
+          "term": "chain of identity",
+          "definition": "A documented link between the sampled plant, its location/genotype/cohort, the collected specimen, and the laboratory result."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "secretory disk",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.125,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-223",
+          "term": "secretory disk",
+          "definition": "The organized group of secretory cells at the base of a glandular head."
+        },
+        {
+          "lessonId": "THC-ENC-224",
+          "term": "secretory disk",
+          "definition": "The disk-like layer of metabolically specialized cells beneath the storage cavity."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "mep pathway",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-227",
+          "term": "MEP pathway",
+          "definition": "The plastidial 2-C-methyl-D-erythritol-4-phosphate pathway that supplies isoprenoid building blocks for compounds including GPP."
+        },
+        {
+          "lessonId": "THC-ENC-242",
+          "term": "MEP pathway",
+          "definition": "The methylerythritol-phosphate pathway, a plastid-localized route that produces IPP and DMAPP in plants."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "composite sample",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.04,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-240",
+          "term": "composite sample",
+          "definition": "A sample formed by combining multiple increments according to a declared procedure to better represent a target population."
+        },
+        {
+          "lessonId": "THC-ENC-315",
+          "term": "composite sample",
+          "definition": "A combined specimen made from material collected from multiple tissues or plants and tested as one analytical unit."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "oxygenated monoterpene",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.15,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-243",
+          "term": "oxygenated monoterpene",
+          "definition": "A monoterpene derivative containing oxygen, such as linalool or certain terpene alcohols, oxides, ketones, and aldehydes."
+        },
+        {
+          "lessonId": "THC-ENC-249",
+          "term": "oxygenated monoterpene",
+          "definition": "A ten-carbon terpene-derived compound containing oxygen in its molecular structure."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "headspace",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-246",
+          "term": "headspace",
+          "definition": "The gas phase above a sample in which emitted volatile compounds can be measured."
+        },
+        {
+          "lessonId": "THC-ENC-257",
+          "term": "headspace",
+          "definition": "The gas volume inside a sealed package above or around the stored material."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "beta caryophyllene",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-244",
+          "term": "beta-caryophyllene",
+          "definition": "A common cannabis sesquiterpene produced by functionally characterized cannabis terpene synthases."
+        },
+        {
+          "lessonId": "THC-ENC-250",
+          "term": "beta-caryophyllene",
+          "definition": "A bicyclic sesquiterpene commonly detected in cannabis inflorescences."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "relative abundance",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.179,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-250",
+          "term": "relative abundance",
+          "definition": "The proportion of one analyte compared with other measured compounds rather than its absolute mass or concentration."
+        },
+        {
+          "lessonId": "THC-ENC-257",
+          "term": "relative abundance",
+          "definition": "The fraction of a measured profile represented by one analyte, which can change even when that analyte does not increase in absolute amount."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "symptom",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.208,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-261",
+          "term": "symptom",
+          "definition": "A visible or measurable plant response to injury, stress, disease, or altered development; a symptom is not itself the cause."
+        },
+        {
+          "lessonId": "THC-ENC-332",
+          "term": "symptom",
+          "definition": "A plant response to injury, disease, nutrition, environment, or other stress, such as chlorosis, necrosis, wilt, distortion, lesion, or stunting."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "source water",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.125,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-276",
+          "term": "source water",
+          "definition": "The untreated or incoming water supply used to prepare irrigation or nutrient solution."
+        },
+        {
+          "lessonId": "THC-ENC-328",
+          "term": "source water",
+          "definition": "The water entering a production system from a municipal supply, well, pond, stream, rain capture, reclaimed source, or other origin."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "alate",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.208,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-286",
+          "term": "alate",
+          "definition": "Winged adult aphid form associated with dispersal and colonization of new plants."
+        },
+        {
+          "lessonId": "THC-ENC-294",
+          "term": "alate",
+          "definition": "Winged aphid form capable of dispersal; rice root aphid alates can emerge from the root zone and may be noticed on leaves or traps."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "action threshold",
+      "useCount": 3,
+      "minimumDefinitionSimilarity": 0.167,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-298",
+          "term": "action threshold",
+          "definition": "A defined pest, injury, or risk level at which a management response is justified to prevent unacceptable damage or loss."
+        },
+        {
+          "lessonId": "THC-ENC-321",
+          "term": "action threshold",
+          "definition": "A defined pest, injury, disease-risk, or crop-value condition that triggers a management decision; it is not automatically the same for every crop, cultivar, stage, or production system."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "sclerotium",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.174,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-303",
+          "term": "sclerotium",
+          "definition": "A hardened fungal survival structure capable of persisting between favorable infection periods."
+        },
+        {
+          "lessonId": "THC-ENC-307",
+          "term": "sclerotium",
+          "definition": "A hardened, melanized survival structure formed by Sclerotinia that can persist and later produce new inoculum under favorable conditions."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    },
+    {
+      "normalizedTerm": "tolerance",
+      "useCount": 2,
+      "minimumDefinitionSimilarity": 0.034,
+      "examplePair": [
+        {
+          "lessonId": "THC-ENC-319",
+          "term": "tolerance",
+          "definition": "The ability of a host to maintain performance despite infection or disease; tolerance is distinct from reducing pathogen abundance or infection."
+        },
+        {
+          "lessonId": "THC-ENC-333",
+          "term": "tolerance",
+          "definition": "The amount of pest presence, injury, symptom expression, contamination risk, or uncertainty a program is willing to accept before changing management."
+        }
+      ],
+      "status": "review_for_definition_scope_or_drift"
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "THC-ENC-001",
+      "number": 1,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-002",
+      "number": 2,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-003",
+      "number": 3,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-004",
+      "number": 4,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-005",
+      "number": 5,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-006",
+      "number": 6,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-007",
+      "number": 7,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-008",
+      "number": 8,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-009",
+      "number": 9,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-010",
+      "number": 10,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-011",
+      "number": 11,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-012",
+      "number": 12,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-013",
+      "number": 13,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-014",
+      "number": 14,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-015",
+      "number": 15,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-016",
+      "number": 16,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-017",
+      "number": 17,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-018",
+      "number": 18,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-019",
+      "number": 19,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "number": 20,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-021",
+      "number": 21,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "number": 22,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-023",
+      "number": 23,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-024",
+      "number": 24,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-025",
+      "number": 25,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-026",
+      "number": 26,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-027",
+      "number": 27,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-028",
+      "number": 28,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-029",
+      "number": 29,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "number": 30,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "number": 31,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-032",
+      "number": 32,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-033",
+      "number": 33,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-034",
+      "number": 34,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-035",
+      "number": 35,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-036",
+      "number": 36,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-037",
+      "number": 37,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-038",
+      "number": 38,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-039",
+      "number": 39,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-040",
+      "number": 40,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-041",
+      "number": 41,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-042",
+      "number": 42,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-043",
+      "number": 43,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "number": 44,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "number": 45,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-046",
+      "number": 46,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-047",
+      "number": 47,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-048",
+      "number": 48,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-049",
+      "number": 49,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-050",
+      "number": 50,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-051",
+      "number": 51,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-052",
+      "number": 52,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-053",
+      "number": 53,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-054",
+      "number": 54,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-055",
+      "number": 55,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-056",
+      "number": 56,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-057",
+      "number": 57,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-058",
+      "number": 58,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-059",
+      "number": 59,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-060",
+      "number": 60,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-061",
+      "number": 61,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-062",
+      "number": 62,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-063",
+      "number": 63,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-064",
+      "number": 64,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-065",
+      "number": 65,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-066",
+      "number": 66,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-067",
+      "number": 67,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-068",
+      "number": 68,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-069",
+      "number": 69,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-070",
+      "number": 70,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-071",
+      "number": 71,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-072",
+      "number": 72,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-073",
+      "number": 73,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-074",
+      "number": 74,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-075",
+      "number": 75,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-076",
+      "number": 76,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-077",
+      "number": 77,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-078",
+      "number": 78,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-079",
+      "number": 79,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-080",
+      "number": 80,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-081",
+      "number": 81,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-082",
+      "number": 82,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-083",
+      "number": 83,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-084",
+      "number": 84,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-085",
+      "number": 85,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-086",
+      "number": 86,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-087",
+      "number": 87,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-088",
+      "number": 88,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-089",
+      "number": 89,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "number": 90,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "number": 91,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-092",
+      "number": 92,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-093",
+      "number": 93,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-094",
+      "number": 94,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-095",
+      "number": 95,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-096",
+      "number": 96,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-097",
+      "number": 97,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-098",
+      "number": 98,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-099",
+      "number": 99,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "number": 100,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "number": 101,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "number": 102,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "number": 103,
+      "findingCount": 1,
+      "findings": [
+        {
+          "findingId": "dli-missing-unit",
+          "severity": "review",
+          "lessonId": "THC-ENC-103",
+          "field": "coreScience[3]",
+          "excerpt": "Constant light. DLI = PPFD × hours × 3600 / 1,000,000 = PPFD × hours × 0.0036. For an illustrative constant 500 µmol m⁻² s⁻¹ over 18 h, DLI = 32.4 mol m⁻² d⁻¹.",
+          "note": "Numeric DLI should identify mol per square metre per day."
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "number": 104,
+      "findingCount": 1,
+      "findings": [
+        {
+          "findingId": "dli-missing-unit",
+          "severity": "review",
+          "lessonId": "THC-ENC-104",
+          "field": "cultivationRelevance[2]",
+          "excerpt": "Compare two hypothetical constant-light schedules with equal DLI: 500 µmol m−2 s−1 for 18 hours and 750 µmol m−2 s−1 for 12 hours both produce 32.4 mol m−2 d−1, but have different 6-hour and 12-hour dark intervals respectively. These are arithmetic illustrations, not recommended targets.",
+          "note": "Numeric DLI should identify mol per square metre per day."
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "number": 105,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "number": 106,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "number": 107,
+      "findingCount": 1,
+      "findings": [
+        {
+          "findingId": "absolute-numerical-language",
+          "severity": "review",
+          "lessonId": "THC-ENC-107",
+          "field": "coreScience[3]",
+          "excerpt": "Point-source limiting case. For an ideal isotropic point source in unobstructed space, irradiance on a surface perpendicular to the incoming rays is proportional to 1/r². At fixed source strength, E(2r)/E(r)=1/4. For a tilted receiver, the incidence-angle cosine must also be considered.",
+          "note": "Absolute or optimization language paired with a number should be checked for context, scope, and evidence limits."
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "number": 108,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-109",
+      "number": 109,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-110",
+      "number": 110,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-111",
+      "number": 111,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-112",
+      "number": 112,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-113",
+      "number": 113,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-114",
+      "number": 114,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-115",
+      "number": 115,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-116",
+      "number": 116,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-117",
+      "number": 117,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-118",
+      "number": 118,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "number": 119,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "number": 120,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-121",
+      "number": 121,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-122",
+      "number": 122,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-123",
+      "number": 123,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-124",
+      "number": 124,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-125",
+      "number": 125,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-126",
+      "number": 126,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-127",
+      "number": 127,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-128",
+      "number": 128,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-129",
+      "number": 129,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-130",
+      "number": 130,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-131",
+      "number": 131,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-132",
+      "number": 132,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-133",
+      "number": 133,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-134",
+      "number": 134,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-135",
+      "number": 135,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "number": 136,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "number": 137,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "number": 138,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "number": 139,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-140",
+      "number": 140,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-141",
+      "number": 141,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-142",
+      "number": 142,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-143",
+      "number": 143,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-144",
+      "number": 144,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "number": 145,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "number": 146,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-147",
+      "number": 147,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-148",
+      "number": 148,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-149",
+      "number": 149,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-150",
+      "number": 150,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-151",
+      "number": 151,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-152",
+      "number": 152,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-153",
+      "number": 153,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-154",
+      "number": 154,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-155",
+      "number": 155,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-156",
+      "number": 156,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-157",
+      "number": 157,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-158",
+      "number": 158,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-159",
+      "number": 159,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "number": 160,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "number": 161,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "number": 162,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "number": 163,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-164",
+      "number": 164,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-165",
+      "number": 165,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-166",
+      "number": 166,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-167",
+      "number": 167,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-168",
+      "number": 168,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-169",
+      "number": 169,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-170",
+      "number": 170,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-171",
+      "number": 171,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-172",
+      "number": 172,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-173",
+      "number": 173,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-174",
+      "number": 174,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-175",
+      "number": 175,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-176",
+      "number": 176,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-177",
+      "number": 177,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-178",
+      "number": 178,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-179",
+      "number": 179,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-180",
+      "number": 180,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-181",
+      "number": 181,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-182",
+      "number": 182,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-183",
+      "number": 183,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-184",
+      "number": 184,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-185",
+      "number": 185,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "number": 186,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "number": 187,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-188",
+      "number": 188,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-189",
+      "number": 189,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-190",
+      "number": 190,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-191",
+      "number": 191,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-192",
+      "number": 192,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-193",
+      "number": 193,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-194",
+      "number": 194,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-195",
+      "number": 195,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "number": 196,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "number": 197,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "number": 198,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "number": 199,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-200",
+      "number": 200,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-201",
+      "number": 201,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-202",
+      "number": 202,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-203",
+      "number": 203,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-204",
+      "number": 204,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-205",
+      "number": 205,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-206",
+      "number": 206,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-207",
+      "number": 207,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-208",
+      "number": 208,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-209",
+      "number": 209,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "number": 210,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "number": 211,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-212",
+      "number": 212,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-213",
+      "number": 213,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-214",
+      "number": 214,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-215",
+      "number": 215,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-216",
+      "number": 216,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-217",
+      "number": 217,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-218",
+      "number": 218,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-219",
+      "number": 219,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-220",
+      "number": 220,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-221",
+      "number": 221,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-222",
+      "number": 222,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-223",
+      "number": 223,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-224",
+      "number": 224,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-225",
+      "number": 225,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-226",
+      "number": 226,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "number": 227,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "number": 228,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-229",
+      "number": 229,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-230",
+      "number": 230,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-231",
+      "number": 231,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-232",
+      "number": 232,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-233",
+      "number": 233,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-234",
+      "number": 234,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-235",
+      "number": 235,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "number": 236,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "number": 237,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "number": 238,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-239",
+      "number": 239,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-240",
+      "number": 240,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-241",
+      "number": 241,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-242",
+      "number": 242,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-243",
+      "number": 243,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-244",
+      "number": 244,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-245",
+      "number": 245,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-246",
+      "number": 246,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-247",
+      "number": 247,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-248",
+      "number": 248,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-249",
+      "number": 249,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-250",
+      "number": 250,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-251",
+      "number": 251,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-252",
+      "number": 252,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-253",
+      "number": 253,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-254",
+      "number": 254,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-255",
+      "number": 255,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-256",
+      "number": 256,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-257",
+      "number": 257,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-258",
+      "number": 258,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-259",
+      "number": 259,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-260",
+      "number": 260,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-261",
+      "number": 261,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-262",
+      "number": 262,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "number": 263,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "number": 264,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-265",
+      "number": 265,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-266",
+      "number": 266,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-267",
+      "number": 267,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-268",
+      "number": 268,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-269",
+      "number": 269,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-270",
+      "number": 270,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-271",
+      "number": 271,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "number": 272,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "number": 273,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "number": 274,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "number": 275,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "number": 276,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-277",
+      "number": 277,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-278",
+      "number": 278,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-279",
+      "number": 279,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-280",
+      "number": 280,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-281",
+      "number": 281,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-282",
+      "number": 282,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-283",
+      "number": 283,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-284",
+      "number": 284,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-285",
+      "number": 285,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-286",
+      "number": 286,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-287",
+      "number": 287,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-288",
+      "number": 288,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-289",
+      "number": 289,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-290",
+      "number": 290,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-291",
+      "number": 291,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-292",
+      "number": 292,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-293",
+      "number": 293,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-294",
+      "number": 294,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-295",
+      "number": 295,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-296",
+      "number": 296,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-297",
+      "number": 297,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-298",
+      "number": 298,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-299",
+      "number": 299,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-300",
+      "number": 300,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-301",
+      "number": 301,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-302",
+      "number": 302,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-303",
+      "number": 303,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-304",
+      "number": 304,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-305",
+      "number": 305,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-306",
+      "number": 306,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-307",
+      "number": 307,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "number": 308,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "number": 309,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "number": 310,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-311",
+      "number": 311,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-312",
+      "number": 312,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-313",
+      "number": 313,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-314",
+      "number": 314,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-315",
+      "number": 315,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-316",
+      "number": 316,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-317",
+      "number": 317,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "number": 318,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "number": 319,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-320",
+      "number": 320,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-321",
+      "number": 321,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-322",
+      "number": 322,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-323",
+      "number": 323,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-324",
+      "number": 324,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-325",
+      "number": 325,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-326",
+      "number": 326,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-327",
+      "number": 327,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-328",
+      "number": 328,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-329",
+      "number": 329,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-330",
+      "number": 330,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-331",
+      "number": 331,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-332",
+      "number": 332,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-333",
+      "number": 333,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-334",
+      "number": 334,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-335",
+      "number": 335,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-336",
+      "number": 336,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-337",
+      "number": 337,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-338",
+      "number": 338,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-339",
+      "number": 339,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-340",
+      "number": 340,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-341",
+      "number": 341,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-342",
+      "number": 342,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-343",
+      "number": 343,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-344",
+      "number": 344,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-345",
+      "number": 345,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-346",
+      "number": 346,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-347",
+      "number": 347,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-348",
+      "number": 348,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "number": 349,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "number": 350,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-351",
+      "number": 351,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-352",
+      "number": 352,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-353",
+      "number": 353,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-354",
+      "number": 354,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-355",
+      "number": 355,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-356",
+      "number": 356,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-357",
+      "number": 357,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-358",
+      "number": 358,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-359",
+      "number": 359,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-360",
+      "number": 360,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-361",
+      "number": 361,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-362",
+      "number": 362,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-363",
+      "number": 363,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-364",
+      "number": 364,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-365",
+      "number": 365,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "number": 366,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "number": 367,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-368",
+      "number": 368,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-369",
+      "number": 369,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-370",
+      "number": 370,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-371",
+      "number": 371,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-372",
+      "number": 372,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "number": 373,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "number": 374,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-375",
+      "number": 375,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-376",
+      "number": 376,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-377",
+      "number": 377,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-378",
+      "number": 378,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-379",
+      "number": 379,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "number": 380,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "number": 381,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "number": 382,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-383",
+      "number": 383,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-384",
+      "number": 384,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-385",
+      "number": 385,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-386",
+      "number": 386,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-387",
+      "number": 387,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-388",
+      "number": 388,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-389",
+      "number": 389,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-390",
+      "number": 390,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-391",
+      "number": 391,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "number": 392,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "number": 393,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "number": 394,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "number": 395,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "number": 396,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-397",
+      "number": 397,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-398",
+      "number": 398,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-399",
+      "number": 399,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-400",
+      "number": 400,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-401",
+      "number": 401,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "number": 402,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "number": 403,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "number": 404,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "number": 405,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "number": 406,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "number": 407,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "number": 408,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "number": 409,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "number": 410,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-411",
+      "number": 411,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-412",
+      "number": 412,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-413",
+      "number": 413,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-414",
+      "number": 414,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-415",
+      "number": 415,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "number": 416,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "number": 417,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "number": 418,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-419",
+      "number": 419,
+      "findingCount": 0,
+      "findings": []
+    },
+    {
+      "lessonId": "THC-ENC-420",
+      "number": 420,
+      "findingCount": 0,
+      "findings": []
+    }
+  ]
+}

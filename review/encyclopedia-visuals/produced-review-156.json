@@ -1,0 +1,2005 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-156",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_01_core-concept-overview.png",
+      "candidateSha256": "29a0ecee7ee96712b943c5f56ba9314e5cc1be3ecc31fe4d5e662f6ad41d2e72",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "57aca9f0e1bbab53dc5fa7d387d50b01353790f7e8751adb62785f89f9fc08c6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "916776e941711574cf28a224bd66fd8e9a08df26cd2dc42fe11358f39f4a9f08",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_04_measurement-or-data-reference.png",
+      "candidateSha256": "a62c2992b56cd6396561d0bcb67cb21c8cbda0e2abe0d323543e0eb8b4d42b06",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_05_comparison-or-contrast.png",
+      "candidateSha256": "baf151802312adad7f44970958b67d46d55052a16b5fe0c663abbbcd7838ce4f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "f60e8ac1240c3ed07d7a70f9805bb0ff46b27b3091a5c77492c4f078da2f4442",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_07_environment-or-cultivation-context.png",
+      "candidateSha256": "efe6367f1d0507499ccb0a39e424aeb6b263747cb521f4d53307c53ce44eef9d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_08_microscopy-or-detail-view.png",
+      "candidateSha256": "3c6de0e79ba80e117afe406a680a1e1af32657db41f8d8e2ff5fdf96a58296bf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_09_misconception-correction.png",
+      "candidateSha256": "bc66893fb21da7f871e95a00b98ed81e16f3dcb4c84769996f8684087e08014c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "visualTaskId": "THC-ENC-373:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Rain, Dew, and Flower-Disease Pressure. Objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-373_10_summary-reference-graphic.png",
+      "candidateSha256": "da0d53b5f284ad03a585b257ec661c38de4505fff7d90caff4de6aabee78982d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-373_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Rain, Dew, and Flower-Disease Pressure: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Rain, Dew, and Flower-Disease Pressure — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "leaf wetness",
+        "dew point",
+        "wetness duration",
+        "inoculum",
+        "latent infection",
+        "flower density",
+        "Botrytis",
+        "Fusarium"
+      ],
+      "accuracyRequirements": [
+        "Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+        "Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+        "Absence of visible mold is not proof of absence. Conversely, wet weather does not prove disease. Diagnosis needs representative inspection, environmental history, organism testing where appropriate, and careful separation of abiotic discoloration from infection."
+      ],
+      "misconceptionGuards": [
+        "Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+        "Visible mold can be trimmed away to clear the batch: Removing visibly affected tissue does not establish that remaining material is free of contamination or microbial products."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-013",
+          "V19-SRC-014",
+          "V19-SRC-015",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0233"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_01_core-concept-overview.png",
+      "candidateSha256": "e10d8142a5f54bbd6020eb52fa6a0fc4fe2574b10ae31447c17f87dc2cb8c9b5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "e1ec29208af827682c4d9c26348d8a058f2f2b396cbf74ba2b64182a91163abb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "d4d501fcc9ed60e8c04e74f0f174675c9159909006d5b6e298486024796fa6ca",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_04_measurement-or-data-reference.png",
+      "candidateSha256": "984b670426d11ab47f42bde904664f86940c5f7327c28ff596eeaf266860519f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_05_comparison-or-contrast.png",
+      "candidateSha256": "237590491c39c440f39582a165de89993d8a206188a9546b60dd961cb5d07633",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "088f19ee83bb3254bc891a4ca076e0ef8f36a878ffb8b18c10cc52b38792b7a4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_07_environment-or-cultivation-context.png",
+      "candidateSha256": "41a3e70f713dfa3a6422972a286cb72a632a857949cea1f46d76fe059360f233",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_08_microscopy-or-detail-view.png",
+      "candidateSha256": "0dc9e6ea1cfbfa6e64385e0c52d4f325c3d210f7780674f47c95a81ed5c0dbbe",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_09_misconception-correction.png",
+      "candidateSha256": "23b37a07ef5ecaab99aef3ea7a91408ba9f32cc3928b25797896ce3766b85ed7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "visualTaskId": "THC-ENC-374:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Smoke, Dust, and Particulate Contamination. Objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-374_10_summary-reference-graphic.png",
+      "candidateSha256": "9053aadd2b898e65126013da132b2310a6d9533a1c3dca9e00c1ac5495af6455",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-374_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Smoke, Dust, and Particulate Contamination: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Smoke, Dust, and Particulate Contamination — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "particulate matter",
+        "deposition",
+        "resuspension",
+        "source",
+        "exposure pathway",
+        "gas exchange",
+        "residue",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+        "A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+        "Do not assume rain or washing makes exposed flowers safe. Water may move particles deeper, promote disease, or create unvalidated residues. Do not assume a visually clean crop is chemically unaffected. Separate plant-health observation from contamination and release testing."
+      ],
+      "misconceptionGuards": [
+        "If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+        "Rain automatically cleans smoke-exposed flowers: Rain can move or redistribute deposited material but does not establish removal of every contaminant or demonstrate safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-025",
+          "V19-SRC-026",
+          "V19-SRC-027",
+          "V19-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0234"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-375",
+      "visualTaskId": "THC-ENC-375:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Wildlife, Vertebrate Damage, and Exclusion",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Wildlife, Vertebrate Damage, and Exclusion. Objective: Identify vertebrate damage from evidence and select lawful exclusion measures that do not create new crop, worker, or ecological hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-375_01_core-concept-overview.png",
+      "candidateSha256": "766a149c36a4e4540068d7c76a7c9bd196cbbe019d982b79234f378860e95cd2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-375_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Wildlife, Vertebrate Damage, and Exclusion: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Wildlife, Vertebrate Damage, and Exclusion — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "vertebrate pest",
+        "browse",
+        "girdling",
+        "burrow",
+        "track",
+        "exclusion",
+        "fence",
+        "netting"
+      ],
+      "accuracyRequirements": [
+        "Wildlife injury can include browsing, broken branches, stem girdling, digging, root disturbance, burrows, contamination, and irrigation damage. The same symptom can have several causes: clipped leaves may reflect deer, rabbits, rodents, insects, tools, or wind. Identification should use tracks, droppings, bite pattern, height, camera records, timing, and spatial distribution.",
+        "Exclusion is usually more reliable than repeated harassment, but it must match the animal and site. Fence height, mesh size, bottom sealing, gates, corners, soil contact, climbing surfaces, and maintenance determine performance. Bird netting can trap wildlife and workers if poorly installed. Electric fencing, traps, repellents, and wildlife handling are regulated and require lawful, labeled, and humane use.",
+        "Vegetation, mulch, debris, water, cover crops, and structures can provide habitat. Removing all habitat can harm beneficial species and erosion control, while uncontrolled habitat beside the crop can increase pressure. Management should separate crop protection from broader ecological goals."
+      ],
+      "misconceptionGuards": [
+        "All missing leaves are deer damage: Several animals and nonbiological mechanisms can cause missing or damaged leaves. The responsible species requires corroborating evidence.",
+        "A taller fence fixes every wildlife problem: A barrier is effective only for the conditions and species for which its performance is supported. Height alone does not establish exclusion or safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-024",
+        "V19-SRC-034",
+        "V19-SRC-035"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-024",
+          "V19-SRC-034",
+          "V19-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0235"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-375",
+      "visualTaskId": "THC-ENC-375:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Wildlife, Vertebrate Damage, and Exclusion",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Wildlife, Vertebrate Damage, and Exclusion. Objective: Identify vertebrate damage from evidence and select lawful exclusion measures that do not create new crop, worker, or ecological hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-375_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "ba147405a8440ba83afa98bb5a3205cadd6ec6f2cb9f3d5460d7b19bb441d2ff",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-375_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Wildlife, Vertebrate Damage, and Exclusion: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Wildlife, Vertebrate Damage, and Exclusion — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "vertebrate pest",
+        "browse",
+        "girdling",
+        "burrow",
+        "track",
+        "exclusion",
+        "fence",
+        "netting"
+      ],
+      "accuracyRequirements": [
+        "Wildlife injury can include browsing, broken branches, stem girdling, digging, root disturbance, burrows, contamination, and irrigation damage. The same symptom can have several causes: clipped leaves may reflect deer, rabbits, rodents, insects, tools, or wind. Identification should use tracks, droppings, bite pattern, height, camera records, timing, and spatial distribution.",
+        "Exclusion is usually more reliable than repeated harassment, but it must match the animal and site. Fence height, mesh size, bottom sealing, gates, corners, soil contact, climbing surfaces, and maintenance determine performance. Bird netting can trap wildlife and workers if poorly installed. Electric fencing, traps, repellents, and wildlife handling are regulated and require lawful, labeled, and humane use.",
+        "Vegetation, mulch, debris, water, cover crops, and structures can provide habitat. Removing all habitat can harm beneficial species and erosion control, while uncontrolled habitat beside the crop can increase pressure. Management should separate crop protection from broader ecological goals."
+      ],
+      "misconceptionGuards": [
+        "All missing leaves are deer damage: Several animals and nonbiological mechanisms can cause missing or damaged leaves. The responsible species requires corroborating evidence.",
+        "A taller fence fixes every wildlife problem: A barrier is effective only for the conditions and species for which its performance is supported. Height alone does not establish exclusion or safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-024",
+        "V19-SRC-034",
+        "V19-SRC-035"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-024",
+          "V19-SRC-034",
+          "V19-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0235"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-375",
+      "visualTaskId": "THC-ENC-375:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Wildlife, Vertebrate Damage, and Exclusion",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Wildlife, Vertebrate Damage, and Exclusion. Objective: Identify vertebrate damage from evidence and select lawful exclusion measures that do not create new crop, worker, or ecological hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-375_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "83dcb3ba8c89853610c9428cee99cfb6c22610a210615534a45b24b94bf6b968",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-375_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Wildlife, Vertebrate Damage, and Exclusion: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Wildlife, Vertebrate Damage, and Exclusion — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "vertebrate pest",
+        "browse",
+        "girdling",
+        "burrow",
+        "track",
+        "exclusion",
+        "fence",
+        "netting"
+      ],
+      "accuracyRequirements": [
+        "Wildlife injury can include browsing, broken branches, stem girdling, digging, root disturbance, burrows, contamination, and irrigation damage. The same symptom can have several causes: clipped leaves may reflect deer, rabbits, rodents, insects, tools, or wind. Identification should use tracks, droppings, bite pattern, height, camera records, timing, and spatial distribution.",
+        "Exclusion is usually more reliable than repeated harassment, but it must match the animal and site. Fence height, mesh size, bottom sealing, gates, corners, soil contact, climbing surfaces, and maintenance determine performance. Bird netting can trap wildlife and workers if poorly installed. Electric fencing, traps, repellents, and wildlife handling are regulated and require lawful, labeled, and humane use.",
+        "Vegetation, mulch, debris, water, cover crops, and structures can provide habitat. Removing all habitat can harm beneficial species and erosion control, while uncontrolled habitat beside the crop can increase pressure. Management should separate crop protection from broader ecological goals."
+      ],
+      "misconceptionGuards": [
+        "All missing leaves are deer damage: Several animals and nonbiological mechanisms can cause missing or damaged leaves. The responsible species requires corroborating evidence.",
+        "A taller fence fixes every wildlife problem: A barrier is effective only for the conditions and species for which its performance is supported. Height alone does not establish exclusion or safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-024",
+        "V19-SRC-034",
+        "V19-SRC-035"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-024",
+          "V19-SRC-034",
+          "V19-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0235"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-375",
+      "visualTaskId": "THC-ENC-375:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Wildlife, Vertebrate Damage, and Exclusion",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Wildlife, Vertebrate Damage, and Exclusion. Objective: Identify vertebrate damage from evidence and select lawful exclusion measures that do not create new crop, worker, or ecological hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-375_04_measurement-or-data-reference.png",
+      "candidateSha256": "3a12e0d12c109866f7a9c54ec532e2d2b0035a4bea372488a7af61d8f9e5febd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-375_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Wildlife, Vertebrate Damage, and Exclusion: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Wildlife, Vertebrate Damage, and Exclusion — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "vertebrate pest",
+        "browse",
+        "girdling",
+        "burrow",
+        "track",
+        "exclusion",
+        "fence",
+        "netting"
+      ],
+      "accuracyRequirements": [
+        "Wildlife injury can include browsing, broken branches, stem girdling, digging, root disturbance, burrows, contamination, and irrigation damage. The same symptom can have several causes: clipped leaves may reflect deer, rabbits, rodents, insects, tools, or wind. Identification should use tracks, droppings, bite pattern, height, camera records, timing, and spatial distribution.",
+        "Exclusion is usually more reliable than repeated harassment, but it must match the animal and site. Fence height, mesh size, bottom sealing, gates, corners, soil contact, climbing surfaces, and maintenance determine performance. Bird netting can trap wildlife and workers if poorly installed. Electric fencing, traps, repellents, and wildlife handling are regulated and require lawful, labeled, and humane use.",
+        "Vegetation, mulch, debris, water, cover crops, and structures can provide habitat. Removing all habitat can harm beneficial species and erosion control, while uncontrolled habitat beside the crop can increase pressure. Management should separate crop protection from broader ecological goals."
+      ],
+      "misconceptionGuards": [
+        "All missing leaves are deer damage: Several animals and nonbiological mechanisms can cause missing or damaged leaves. The responsible species requires corroborating evidence.",
+        "A taller fence fixes every wildlife problem: A barrier is effective only for the conditions and species for which its performance is supported. Height alone does not establish exclusion or safety."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-024",
+        "V19-SRC-034",
+        "V19-SRC-035"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-024",
+          "V19-SRC-034",
+          "V19-SRC-035"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0235"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

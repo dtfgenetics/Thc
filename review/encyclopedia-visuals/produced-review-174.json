@@ -1,0 +1,2019 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-174",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "aabf084d8eefc50443422aa7f916ee5c7f6a726a4b43921bf94666d640f17aa8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Experimental Design, Controls, and Replication — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_04_measurement-or-data-reference.png",
+      "candidateSha256": "fb8fecf8f941f9bb0730cb072fc45c586b15f59d67ddceb8abc5fb67154cde93",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Experimental Design, Controls, and Replication — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_05_comparison-or-contrast.png",
+      "candidateSha256": "778d8af046b5dea11005134e65ca6b1d189c787a0ad2e69d84f511b286afa2f7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Experimental Design, Controls, and Replication — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "52ab3f1a473c8c224f421bf9df67f66beea9052b3138554ad336766ec653a422",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Experimental Design, Controls, and Replication — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_07_environment-or-cultivation-context.png",
+      "candidateSha256": "62dc848362134f62685fdf6be956ffe6620b71b0c187c21018ca2661ba90d7b8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Experimental Design, Controls, and Replication — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_08_microscopy-or-detail-view.png",
+      "candidateSha256": "edb19233871ca17bd368fffc7f12491b541c076055d922ee44d725752b6c3487",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Experimental Design, Controls, and Replication — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_09_misconception-correction.png",
+      "candidateSha256": "cc78df12e711c56a8c7e108362e48ffcda83146dd7999f0ff5a9d4ab37a717f1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Experimental Design, Controls, and Replication — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "visualTaskId": "THC-ENC-416:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Experimental Design, Controls, and Replication",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Experimental Design, Controls, and Replication. Objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-416_10_summary-reference-graphic.png",
+      "candidateSha256": "ed0f051b905a71352685ead37016fd76ba2ae4532c3423aa7ec77b57f12f3bc6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-416_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Experimental Design, Controls, and Replication: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Experimental Design, Controls, and Replication — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "experimental unit",
+        "treatment",
+        "control",
+        "randomization",
+        "replication",
+        "block",
+        "pseudoreplication",
+        "factorial"
+      ],
+      "accuracyRequirements": [
+        "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+        "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+        "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+      ],
+      "misconceptionGuards": [
+        "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+        "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-018",
+          "V21-SRC-009",
+          "V21-SRC-026",
+          "V21-SRC-030",
+          "V21-SRC-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0029",
+          "ENC-EVID-0276"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_01_core-concept-overview.png",
+      "candidateSha256": "a90a4d944138307481e01e108b871bb284f9e2319f9f16bef566adb676f78e4a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Correlation, Causation, and Confounding — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "8d4c18e4ab1e9a7c7aec5058cc792d4a1f72c098cc1bfbcf05cce485a56603da",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Correlation, Causation, and Confounding — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "5b2b3c86c536987b8eb44568ec5b46cef59dcb8a7ee9d7d4abd26ce12ac3c04d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Correlation, Causation, and Confounding — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_04_measurement-or-data-reference.png",
+      "candidateSha256": "5b595d55a32eb8d3be13301cd39170dc4d1472d20d26b31b4aa0e9e1622efe5f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Correlation, Causation, and Confounding — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_05_comparison-or-contrast.png",
+      "candidateSha256": "93f2dfe564bf498fead4c62355e43181c132d30bf8c8224546e950685a3f56bb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Correlation, Causation, and Confounding — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "75e3c61cc13e224a97ff8630b47f829d01f8ea55f918144ab960154842858e8f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Correlation, Causation, and Confounding — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_07_environment-or-cultivation-context.png",
+      "candidateSha256": "305677b23b3d67f68e2e47810f4c310d880425456c9d7dfca226f08d30126c70",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Correlation, Causation, and Confounding — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_08_microscopy-or-detail-view.png",
+      "candidateSha256": "f96db88918d02e54f2a0c1d0122d4c4c599520fb639094ce0f4b1cb29c575a94",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Correlation, Causation, and Confounding — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_09_misconception-correction.png",
+      "candidateSha256": "59ec3d30e9a1657cf7581677d8bf3e4ac28577d0b60fe5f96116f49d5cd795ae",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Correlation, Causation, and Confounding — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "visualTaskId": "THC-ENC-417:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Correlation, Causation, and Confounding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Correlation, Causation, and Confounding. Objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-417_10_summary-reference-graphic.png",
+      "candidateSha256": "5b03c5fa1e132e8b329a8fc70cc4cda4004104532ff344d52760af452f2244d5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-417_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Correlation, Causation, and Confounding: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Correlation, Causation, and Confounding — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "correlation",
+        "causation",
+        "confounder",
+        "mediator",
+        "collider",
+        "reverse causation",
+        "selection bias",
+        "temporal sequence"
+      ],
+      "accuracyRequirements": [
+        "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+        "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+        "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+      ],
+      "misconceptionGuards": [
+        "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+        "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-009",
+          "V21-SRC-030",
+          "V21-SRC-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0277"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "visualTaskId": "THC-ENC-418:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Cultivar-Specific Evidence and Generalization Limits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Cultivar-Specific Evidence and Generalization Limits. Objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-418_01_core-concept-overview.png",
+      "candidateSha256": "b4d3c0061f2add9026566f5faf53406d41e44fcf492f87f3029f044a4a401197",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-418_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Cultivar-Specific Evidence and Generalization Limits: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Cultivar-Specific Evidence and Generalization Limits — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "cultivar",
+        "accession",
+        "chemotype",
+        "phenotype",
+        "genotype-by-environment interaction",
+        "management interaction",
+        "external validity"
+      ],
+      "accuracyRequirements": [
+        "Cannabis populations can differ in flowering response, architecture, sex expression, disease susceptibility, nutrient response, water use, cannabinoid-acid profile, volatile composition, and stress tolerance. A commercial cultivar name may not uniquely identify a genotype. Seed-derived plants within a named population can segregate, while clones share a source genotype but can differ through health, epigenetic state, pathogen status, age, and environment.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. Genotype-by-management interaction extends the idea to irrigation, density, pruning, lighting, nutrition, and harvest practices. A treatment that increases yield in one cultivar can have no effect or reduce quality in another. Ranking stability requires replicated comparison across relevant conditions rather than assuming the highest performer in one trial is broadly superior.",
+        "Generalization should state the source material and target population. Mechanistic plant physiology may transfer broadly, while numerical thresholds and production claims often require local validation. Genetic markers can support identity, ancestry, or trait prediction only within their validated population and method. Phenotype similarity cannot prove genetic identity, and one laboratory profile cannot establish stable cultivar performance."
+      ],
+      "misconceptionGuards": [
+        "Cultivars with the same name are genetically identical: Names can contain multiple genetic populations or be reused across unrelated material, so controlled identity requires more than a label.",
+        "A response observed in one clone applies to all cannabis: A clone establishes evidence for that genotype under the tested conditions, not for the entire species."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0038",
+          "ENC-EVID-0278"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "visualTaskId": "THC-ENC-418:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Cultivar-Specific Evidence and Generalization Limits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Cultivar-Specific Evidence and Generalization Limits. Objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-418_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "b460a153d1702b2012d517a912052fe993868e890584e81b8a1cae64039c20c4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-418_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Cultivar-Specific Evidence and Generalization Limits: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Cultivar-Specific Evidence and Generalization Limits — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "cultivar",
+        "accession",
+        "chemotype",
+        "phenotype",
+        "genotype-by-environment interaction",
+        "management interaction",
+        "external validity"
+      ],
+      "accuracyRequirements": [
+        "Cannabis populations can differ in flowering response, architecture, sex expression, disease susceptibility, nutrient response, water use, cannabinoid-acid profile, volatile composition, and stress tolerance. A commercial cultivar name may not uniquely identify a genotype. Seed-derived plants within a named population can segregate, while clones share a source genotype but can differ through health, epigenetic state, pathogen status, age, and environment.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. Genotype-by-management interaction extends the idea to irrigation, density, pruning, lighting, nutrition, and harvest practices. A treatment that increases yield in one cultivar can have no effect or reduce quality in another. Ranking stability requires replicated comparison across relevant conditions rather than assuming the highest performer in one trial is broadly superior.",
+        "Generalization should state the source material and target population. Mechanistic plant physiology may transfer broadly, while numerical thresholds and production claims often require local validation. Genetic markers can support identity, ancestry, or trait prediction only within their validated population and method. Phenotype similarity cannot prove genetic identity, and one laboratory profile cannot establish stable cultivar performance."
+      ],
+      "misconceptionGuards": [
+        "Cultivars with the same name are genetically identical: Names can contain multiple genetic populations or be reused across unrelated material, so controlled identity requires more than a label.",
+        "A response observed in one clone applies to all cannabis: A clone establishes evidence for that genotype under the tested conditions, not for the entire species."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0038",
+          "ENC-EVID-0278"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "visualTaskId": "THC-ENC-418:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Cultivar-Specific Evidence and Generalization Limits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Cultivar-Specific Evidence and Generalization Limits. Objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-418_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "44ee848f16ccae3ae1c037f44d7389aeb360c95b3f1ee3c9b345e85c164d887a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-418_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Cultivar-Specific Evidence and Generalization Limits: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Cultivar-Specific Evidence and Generalization Limits — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "cultivar",
+        "accession",
+        "chemotype",
+        "phenotype",
+        "genotype-by-environment interaction",
+        "management interaction",
+        "external validity"
+      ],
+      "accuracyRequirements": [
+        "Cannabis populations can differ in flowering response, architecture, sex expression, disease susceptibility, nutrient response, water use, cannabinoid-acid profile, volatile composition, and stress tolerance. A commercial cultivar name may not uniquely identify a genotype. Seed-derived plants within a named population can segregate, while clones share a source genotype but can differ through health, epigenetic state, pathogen status, age, and environment.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. Genotype-by-management interaction extends the idea to irrigation, density, pruning, lighting, nutrition, and harvest practices. A treatment that increases yield in one cultivar can have no effect or reduce quality in another. Ranking stability requires replicated comparison across relevant conditions rather than assuming the highest performer in one trial is broadly superior.",
+        "Generalization should state the source material and target population. Mechanistic plant physiology may transfer broadly, while numerical thresholds and production claims often require local validation. Genetic markers can support identity, ancestry, or trait prediction only within their validated population and method. Phenotype similarity cannot prove genetic identity, and one laboratory profile cannot establish stable cultivar performance."
+      ],
+      "misconceptionGuards": [
+        "Cultivars with the same name are genetically identical: Names can contain multiple genetic populations or be reused across unrelated material, so controlled identity requires more than a label.",
+        "A response observed in one clone applies to all cannabis: A clone establishes evidence for that genotype under the tested conditions, not for the entire species."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0038",
+          "ENC-EVID-0278"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "visualTaskId": "THC-ENC-418:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Cultivar-Specific Evidence and Generalization Limits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Cultivar-Specific Evidence and Generalization Limits. Objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-418_04_measurement-or-data-reference.png",
+      "candidateSha256": "aea11e8dee0f3857a88d59c287dea9f3a26b932d27299e3566f5100bb63008f5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-418_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Cultivar-Specific Evidence and Generalization Limits: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Cultivar-Specific Evidence and Generalization Limits — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "cultivar",
+        "accession",
+        "chemotype",
+        "phenotype",
+        "genotype-by-environment interaction",
+        "management interaction",
+        "external validity"
+      ],
+      "accuracyRequirements": [
+        "Cannabis populations can differ in flowering response, architecture, sex expression, disease susceptibility, nutrient response, water use, cannabinoid-acid profile, volatile composition, and stress tolerance. A commercial cultivar name may not uniquely identify a genotype. Seed-derived plants within a named population can segregate, while clones share a source genotype but can differ through health, epigenetic state, pathogen status, age, and environment.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. Genotype-by-management interaction extends the idea to irrigation, density, pruning, lighting, nutrition, and harvest practices. A treatment that increases yield in one cultivar can have no effect or reduce quality in another. Ranking stability requires replicated comparison across relevant conditions rather than assuming the highest performer in one trial is broadly superior.",
+        "Generalization should state the source material and target population. Mechanistic plant physiology may transfer broadly, while numerical thresholds and production claims often require local validation. Genetic markers can support identity, ancestry, or trait prediction only within their validated population and method. Phenotype similarity cannot prove genetic identity, and one laboratory profile cannot establish stable cultivar performance."
+      ],
+      "misconceptionGuards": [
+        "Cultivars with the same name are genetically identical: Names can contain multiple genetic populations or be reused across unrelated material, so controlled identity requires more than a label.",
+        "A response observed in one clone applies to all cannabis: A clone establishes evidence for that genotype under the tested conditions, not for the entire species."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0038",
+          "ENC-EVID-0278"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "visualTaskId": "THC-ENC-418:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Cultivar-Specific Evidence and Generalization Limits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Cultivar-Specific Evidence and Generalization Limits. Objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-418_05_comparison-or-contrast.png",
+      "candidateSha256": "acf382648c0074199594e44c7d0174783fe2f4a1471c2151e00824dddb0ee56d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-418_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Cultivar-Specific Evidence and Generalization Limits: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Cultivar-Specific Evidence and Generalization Limits — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "cultivar",
+        "accession",
+        "chemotype",
+        "phenotype",
+        "genotype-by-environment interaction",
+        "management interaction",
+        "external validity"
+      ],
+      "accuracyRequirements": [
+        "Cannabis populations can differ in flowering response, architecture, sex expression, disease susceptibility, nutrient response, water use, cannabinoid-acid profile, volatile composition, and stress tolerance. A commercial cultivar name may not uniquely identify a genotype. Seed-derived plants within a named population can segregate, while clones share a source genotype but can differ through health, epigenetic state, pathogen status, age, and environment.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. Genotype-by-management interaction extends the idea to irrigation, density, pruning, lighting, nutrition, and harvest practices. A treatment that increases yield in one cultivar can have no effect or reduce quality in another. Ranking stability requires replicated comparison across relevant conditions rather than assuming the highest performer in one trial is broadly superior.",
+        "Generalization should state the source material and target population. Mechanistic plant physiology may transfer broadly, while numerical thresholds and production claims often require local validation. Genetic markers can support identity, ancestry, or trait prediction only within their validated population and method. Phenotype similarity cannot prove genetic identity, and one laboratory profile cannot establish stable cultivar performance."
+      ],
+      "misconceptionGuards": [
+        "Cultivars with the same name are genetically identical: Names can contain multiple genetic populations or be reused across unrelated material, so controlled identity requires more than a label.",
+        "A response observed in one clone applies to all cannabis: A clone establishes evidence for that genotype under the tested conditions, not for the entire species."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0038",
+          "ENC-EVID-0278"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "visualTaskId": "THC-ENC-418:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Cultivar-Specific Evidence and Generalization Limits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Cultivar-Specific Evidence and Generalization Limits. Objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-418_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "5833a2d6455457d3d2610e4dee0a19a132dc618f20cda358bec3124c34265d61",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-418_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Cultivar-Specific Evidence and Generalization Limits: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Cultivar-Specific Evidence and Generalization Limits — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "cultivar",
+        "accession",
+        "chemotype",
+        "phenotype",
+        "genotype-by-environment interaction",
+        "management interaction",
+        "external validity"
+      ],
+      "accuracyRequirements": [
+        "Cannabis populations can differ in flowering response, architecture, sex expression, disease susceptibility, nutrient response, water use, cannabinoid-acid profile, volatile composition, and stress tolerance. A commercial cultivar name may not uniquely identify a genotype. Seed-derived plants within a named population can segregate, while clones share a source genotype but can differ through health, epigenetic state, pathogen status, age, and environment.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. Genotype-by-management interaction extends the idea to irrigation, density, pruning, lighting, nutrition, and harvest practices. A treatment that increases yield in one cultivar can have no effect or reduce quality in another. Ranking stability requires replicated comparison across relevant conditions rather than assuming the highest performer in one trial is broadly superior.",
+        "Generalization should state the source material and target population. Mechanistic plant physiology may transfer broadly, while numerical thresholds and production claims often require local validation. Genetic markers can support identity, ancestry, or trait prediction only within their validated population and method. Phenotype similarity cannot prove genetic identity, and one laboratory profile cannot establish stable cultivar performance."
+      ],
+      "misconceptionGuards": [
+        "Cultivars with the same name are genetically identical: Names can contain multiple genetic populations or be reused across unrelated material, so controlled identity requires more than a label.",
+        "A response observed in one clone applies to all cannabis: A clone establishes evidence for that genotype under the tested conditions, not for the entire species."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-026",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0038",
+          "ENC-EVID-0278"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

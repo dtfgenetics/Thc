@@ -1,0 +1,1957 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-068",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_09_misconception-correction.png",
+      "candidateSha256": "a4571956756dfdf9425e0aafcb7e8ddd3a773fa34205a323b76694db9ff66cdf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Why Cuttings Preserve Genotype — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_10_summary-reference-graphic.png",
+      "candidateSha256": "8893e0f3c6ae03a269f4ed884a5d0688465b505053b8196f2e922205169f463a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Why Cuttings Preserve Genotype — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_01_core-concept-overview.png",
+      "candidateSha256": "290230c2c67b46707193cc377c460d145ecaef9fa22d72564cff772c4d4a0507",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Mother-Plant Identity and Health Status — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "c0002fee8a48c8bfcec65f062cb7a0418ac1ab808915fb94ad4c094ee71c6627",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Mother-Plant Identity and Health Status — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "9af38447326f73d40c136e962faef18c7d11f3a324234e8fac19b2f7e82c0870",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Mother-Plant Identity and Health Status — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_04_measurement-or-data-reference.png",
+      "candidateSha256": "20f3275345b6cc88d01ad4264ae110a1840a8c2a9da53b266b6534ea3d4192a1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Mother-Plant Identity and Health Status — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_05_comparison-or-contrast.png",
+      "candidateSha256": "7343b6b6d8eb849dc0421de32ff3da538cf8c7a1dd5611dab7d48d7f63395844",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Mother-Plant Identity and Health Status — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "b49734142167f4b166b9636c4ea151ec9fcb5c73aa633dff94b47a7152cae371",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Mother-Plant Identity and Health Status — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f7d1c74503f2e7164442b34d05c78222cebcd912814f7918d194c65cee9d7e60",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Mother-Plant Identity and Health Status — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_08_microscopy-or-detail-view.png",
+      "candidateSha256": "70a41fe0eef248315d087de26d9dde1f3fd8acc4771b13ad8f50dae2865bf963",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Mother-Plant Identity and Health Status — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_09_misconception-correction.png",
+      "candidateSha256": "d6b6d24976e298beb6457e1cbd7fca1f1397802ee91e17a324c82a3e45093d7a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Mother-Plant Identity and Health Status — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-162",
+      "visualTaskId": "THC-ENC-162:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Mother-Plant Identity and Health Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Mother-Plant Identity and Health Status. Objective: Build a mother-stock identity and health system that separates provenance, visible condition, laboratory status, and propagation performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-162_10_summary-reference-graphic.png",
+      "candidateSha256": "74aa6416be2a5c8bda76a1499fc6bbef08a46beb03d06d0d2fcb92b8cc2d8925",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-162_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Mother-Plant Identity and Health Status: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Mother-Plant Identity and Health Status — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mother plant",
+        "donor plant",
+        "provenance",
+        "clean stock",
+        "quarantine",
+        "latent infection",
+        "release status"
+      ],
+      "accuracyRequirements": [
+        "A mother plant is both a genetic source and a biological reservoir. Every cutting inherits tissue from that donor, so mother identity, health, nutrition, stress history, and infection status affect the entire downstream clone batch.",
+        "Visual inspection can identify obvious pests, lesions, distortion, nutrient stress, and poor vigor, but it cannot prove absence of latent viruses, viroids, endophytes, or systemic pathogens. Hop latent viroid is especially important because infected plants may be propagated before severe symptoms appear, allowing the clone network to distribute the agent.",
+        "Clean stock should mean material that has passed a defined identity and health-release program. It should not mean merely ‘looks clean.’ A defensible program defines the organisms tested, sample tissue, method, laboratory, date, lot, retest interval, quarantine status, and release authority."
+      ],
+      "misconceptionGuards": [
+        "Mother plants only need to be vigorous: Vigor does not establish identity, physiological suitability or freedom from latent infection; stock health and traceability require separate evaluation.",
+        "No symptoms means no systemic pathogen: Systemic infections can remain asymptomatic, so visual inspection alone cannot establish pathogen status."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "V09-SRC-002 — THC Cultivation SOP Source Materials Packet v1.0 (project control source).",
+        "Punja ZK et al. (2025). Transmission, spread, longevity and management of hop latent viroid, a widespread and destructive pathogen affecting Cannabis plants in North America. Plants 14:830. DOI 10.3390/plants14050830."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-116",
+          "ENC-AUTH-134"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0282"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_01_core-concept-overview.png",
+      "candidateSha256": "928234925fb1bab96f9731334654c3fbd228a0d3b409a9af6bcefc61fd0de00c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "798c3ebfdcb8c61ac55ecd16d4fbf38b379d66208d702a8562f6f2474fff9fca",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "c7f3bbcd1a7e981df06435e53d5aa93fc69d586aeadd269e103e983e362e5aac",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_04_measurement-or-data-reference.png",
+      "candidateSha256": "be0368f229a595f846d8490ed55d2b3a5ea2274100aef2c1b994cf1f8a7406a2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_05_comparison-or-contrast.png",
+      "candidateSha256": "24a7e159609ca453e681357d209a934a0b75a018833cc917ea3cfcef867488e7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "e666fda8d2cbdefc5604979a2a8682453c824b3aaf6335a428395e092c89c23b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_07_environment-or-cultivation-context.png",
+      "candidateSha256": "92effcf202e583a18002477a22ea56efa131a3369980355b8df3f6beeb8b0674",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_08_microscopy-or-detail-view.png",
+      "candidateSha256": "ff8f513f9c8bed5e2b10337dd064983143dadf88f943401b5a5c5ec6880a103e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_09_misconception-correction.png",
+      "candidateSha256": "7152106a0443b096afb04add3946f2f17bd5c3f42bcef40141896b217b8d377d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-163",
+      "visualTaskId": "THC-ENC-163:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Juvenility, Maturity, and Cutting Competence",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Juvenility, Maturity, and Cutting Competence. Objective: Explain how ontogenetic age, tissue position, donor condition, and genotype affect a cutting’s competence to form roots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-163_10_summary-reference-graphic.png",
+      "candidateSha256": "6a23e3f47f4e62d268f0a18f30b1a646aa146971f101fc2d871c74c586b82ad4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-163_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Juvenility, Maturity, and Cutting Competence: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Juvenility, Maturity, and Cutting Competence — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "juvenility",
+        "maturation",
+        "competence",
+        "rejuvenation",
+        "ontogeny",
+        "physiological age"
+      ],
+      "accuracyRequirements": [
+        "Juvenility and maturity describe developmental states, not simply calendar age. In many woody and herbaceous plants, juvenile tissues root more readily than mature tissues, but the magnitude and direction of the effect are species- and genotype-dependent.",
+        "Within one cannabis mother, shoot position, branch vigor, recent pruning, light exposure, nutritional status, and reproductive history may influence cutting behavior and should be treated as trial variables rather than universal causal factors. Reverted or repeatedly maintained material may show unusual morphology or delayed normalization without necessarily having changed genotype.",
+        "Rooting competence is the capacity of a tissue to respond to wound, auxin, carbohydrate, oxygen, moisture, and environmental signals by initiating and developing adventitious roots. It should be evaluated by measured rooting outcomes rather than inferred from labels such as ‘young mother’ or ‘old clone.’"
+      ],
+      "misconceptionGuards": [
+        "Calendar age alone predicts rooting: Developmental phase, tissue condition, genotype and environmental history can influence root initiation independently of chronological age.",
+        "Taking a new cutting resets all biological history: Vegetative propagation can retain developmental characteristics and systemic infections from the donor; a new cutting does not guarantee a biological reset."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Holmes JE, Lung S, Collyer D, Punja ZK. (2021). Variables affecting shoot growth and plantlet recovery in tissue cultures of drug-type Cannabis sativa L. Frontiers in Plant Science 12:732344. DOI 10.3389/fpls.2021.732344.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y.",
+        "Díaz-Sala C. (2020). A Perspective on Adventitious Root Formation in Tree Species. Plants 9:1789. DOI 10.3390/plants9121789."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-134",
+          "ENC-AUTH-136",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0283"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-164",
+      "visualTaskId": "THC-ENC-164:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Cutting Selection and Carbohydrate Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Cutting Selection and Carbohydrate Status. Objective: Select cuttings using measured tissue quality rather than a rigid node-count recipe. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-164_01_core-concept-overview.png",
+      "candidateSha256": "7fa4146253c5de440eda3e43819f7ea294b2ad4afbb2bd8f423b8605d55603c0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-164_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Cutting Selection and Carbohydrate Status: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Cutting Selection and Carbohydrate Status — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "source–sink status",
+        "carbohydrate reserve",
+        "cutting diameter",
+        "leaf area",
+        "apical meristem",
+        "donor nutrition"
+      ],
+      "accuracyRequirements": [
+        "A detached cutting temporarily loses root access to water and minerals. It must survive from stored resources, photosynthesis, and controlled water loss while new roots develop. Carbohydrate status, nitrogen status, leaf area, stem maturity, and intact meristems can therefore affect survival and rooting.",
+        "Cannabis studies show strong cultivar effects and demonstrate that cutting morphology and donor conditions can influence outcomes. An intact apex can contribute endogenous auxin, while greater leaf area can increase potential transpiring surface; the net rooting effect must be validated for the genotype and protocol. Removing too much leaf tissue can also reduce photosynthetic capacity and stored resources.",
+        "Cutting length, node number, diameter, and leaf trimming should be treated as protocol variables. A successful specification defines an acceptable range for the actual genotype and system instead of turning one research method into a universal rule."
+      ],
+      "misconceptionGuards": [
+        "Every cutting needs exactly the same number of nodes: Node count is a morphological descriptor rather than a universal physiological requirement; meristem condition and developmental history also influence the biological response.",
+        "Bigger cuttings always root faster: Size does not independently determine rooting speed because tissue maturity, stored carbohydrates, water relations and genotype can vary together."
+      ],
+      "sourceAnchors": [
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Campbell SM et al. (2021). Evaluation of substrate composition and exogenous hormone application on vegetative propagule rooting success of essential oil hemp (Cannabis sativa L.). PLOS ONE 16:e0249160. DOI 10.1371/journal.pone.0249160.",
+        "Liang J et al. (2026). Efficient propagation protocol and genetic similarity assessment of medicinal cannabis based on photoautotrophic micropropagation. Frontiers in Plant Science. DOI 10.3389/fpls.2026.1846572.",
+        "Druege U et al. (2019). Molecular and physiological control of adventitious rooting in cuttings: phytohormone action meets resource allocation. Annals of Botany. DOI 10.1093/aob/mcy234."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-133",
+          "ENC-AUTH-137",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0284"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-164",
+      "visualTaskId": "THC-ENC-164:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Cutting Selection and Carbohydrate Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Cutting Selection and Carbohydrate Status. Objective: Select cuttings using measured tissue quality rather than a rigid node-count recipe. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-164_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "9a22ad37a5e7aac01a74a80c7782fad79d9272270e4421c5d78f64e59d86ad1c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-164_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Cutting Selection and Carbohydrate Status: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Cutting Selection and Carbohydrate Status — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "source–sink status",
+        "carbohydrate reserve",
+        "cutting diameter",
+        "leaf area",
+        "apical meristem",
+        "donor nutrition"
+      ],
+      "accuracyRequirements": [
+        "A detached cutting temporarily loses root access to water and minerals. It must survive from stored resources, photosynthesis, and controlled water loss while new roots develop. Carbohydrate status, nitrogen status, leaf area, stem maturity, and intact meristems can therefore affect survival and rooting.",
+        "Cannabis studies show strong cultivar effects and demonstrate that cutting morphology and donor conditions can influence outcomes. An intact apex can contribute endogenous auxin, while greater leaf area can increase potential transpiring surface; the net rooting effect must be validated for the genotype and protocol. Removing too much leaf tissue can also reduce photosynthetic capacity and stored resources.",
+        "Cutting length, node number, diameter, and leaf trimming should be treated as protocol variables. A successful specification defines an acceptable range for the actual genotype and system instead of turning one research method into a universal rule."
+      ],
+      "misconceptionGuards": [
+        "Every cutting needs exactly the same number of nodes: Node count is a morphological descriptor rather than a universal physiological requirement; meristem condition and developmental history also influence the biological response.",
+        "Bigger cuttings always root faster: Size does not independently determine rooting speed because tissue maturity, stored carbohydrates, water relations and genotype can vary together."
+      ],
+      "sourceAnchors": [
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Campbell SM et al. (2021). Evaluation of substrate composition and exogenous hormone application on vegetative propagule rooting success of essential oil hemp (Cannabis sativa L.). PLOS ONE 16:e0249160. DOI 10.1371/journal.pone.0249160.",
+        "Liang J et al. (2026). Efficient propagation protocol and genetic similarity assessment of medicinal cannabis based on photoautotrophic micropropagation. Frontiers in Plant Science. DOI 10.3389/fpls.2026.1846572.",
+        "Druege U et al. (2019). Molecular and physiological control of adventitious rooting in cuttings: phytohormone action meets resource allocation. Annals of Botany. DOI 10.1093/aob/mcy234."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-133",
+          "ENC-AUTH-137",
+          "ENC-AUTH-138"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0284"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

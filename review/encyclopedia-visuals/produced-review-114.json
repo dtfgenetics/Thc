@@ -1,0 +1,1867 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-114",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "8929be9f0a0d90c2dec6f0b4834e1dcaa133c621972c7cabf2c4f082b8e18cbd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Humidity and Transpiration Imbalance — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_04_measurement-or-data-reference.png",
+      "candidateSha256": "8eb26fbd581a4676baae6c1856548b1b143afc84aaa04c6000adc52143e77ab7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Humidity and Transpiration Imbalance — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_05_comparison-or-contrast.png",
+      "candidateSha256": "efa5797fb710bca3f8aa92cac49861a963408702b2b78129d38e539560803a0b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Humidity and Transpiration Imbalance — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "cb8848e80f053ff2d983fa319d2a6a5f430d1bcce4673b20ad793c56f37ba88c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Humidity and Transpiration Imbalance — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_07_environment-or-cultivation-context.png",
+      "candidateSha256": "8478f9d976f0c343ce11dea8ab130eb366831dc1ab694de8a5b61f20ff72f673",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Humidity and Transpiration Imbalance — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_08_microscopy-or-detail-view.png",
+      "candidateSha256": "12f84bca8d66e15230173e57fee28835271283992eda7f4085cfddecb50df540",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Humidity and Transpiration Imbalance — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_09_misconception-correction.png",
+      "candidateSha256": "b61376f29d17f1e5f3be9fe8579491b24ec347f5c2015549291abf352f5db02d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Humidity and Transpiration Imbalance — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-272",
+      "visualTaskId": "THC-ENC-272:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Humidity and Transpiration Imbalance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Humidity and Transpiration Imbalance. Objective: Diagnose humidity-related problems through vapor pressure, leaf temperature, root supply, airflow, wetness, and developmental response rather than relative humidity alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-272_10_summary-reference-graphic.png",
+      "candidateSha256": "694354ecf833701fecdffc9307e2895f7a2f0437117b6a575d9aa794ebbbbfde",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-272_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Humidity and Transpiration Imbalance: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Humidity and Transpiration Imbalance — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "relative humidity",
+        "vapor pressure deficit",
+        "leaf VPD",
+        "boundary layer",
+        "dew point"
+      ],
+      "accuracyRequirements": [
+        "Relative humidity is temperature dependent and does not by itself describe plant water demand. Transpiration depends on the vapor-pressure difference between leaf and air together with radiation, stomatal conductance, boundary-layer resistance, leaf area, airflow, and the root system's ability to replace lost water.",
+        "The same room RH can correspond to different plant conditions when leaf temperature differs across canopy positions. Warm illuminated leaves can experience a larger vapor-pressure gradient than the surrounding air calculation suggests, while cold leaves or surfaces can approach dew point and develop local condensation even when average room RH is below 100 percent.",
+        "Very low evaporative demand can reduce transpiration and drying and can contribute to physiological disorders such as oedema in susceptible tissues. Very high evaporative demand can increase hydraulic load and contribute to wilt, curl, stomatal restriction, or margin injury when root and vascular supply cannot keep pace."
+      ],
+      "misconceptionGuards": [
+        "High RH automatically means the crop is overwatered: Relative humidity describes atmospheric water vapor relative to saturation, not the water content of a substrate.",
+        "Low RH directly proves nutrient burn or calcium deficiency: Atmospheric humidity alone does not establish the cause of tissue injury or a particular mineral disorder."
+      ],
+      "sourceAnchors": [
+        "Corredor-Perilla IC, Kwon T-H, Park S-H. (2025). Elevated relative humidity significantly decreases cannabinoid concentrations while delaying flowering development in Cannabis sativa L. Frontiers in Plant Science 16:1678142. doi:10.3389/fpls.2025.1678142. Controlled CBD-dominant single-genotype study comparing low and high RH ranges; the result is genotype-, protocol-, and environment-specific and is not a universal humidity optimum.",
+        "Controlled Volume 05 and Volume 14 evidence registers require RH, air and leaf temperature, VPD method, dew point, airflow, radiation, root water status, and surface wetness to remain separate measurements rather than collapsing them into one humidity diagnosis.",
+        "General stomatal and plant-hydraulic literature is used only for mechanism: identical calculated VPD can arise from different temperature/RH combinations, so plant response and thermal context must be measured before attributing symptoms to humidity alone."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-037"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0048"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_01_core-concept-overview.png",
+      "candidateSha256": "31f950386e7cc45c94d526a992d393d5c8d559c1c85412a6165cdfb65a21fc6d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Root-Zone Hypoxia: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Root-Zone Hypoxia — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "1633625709b436621ca9cd7685dba7172462fe34bc887df32925401df5b7522c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Root-Zone Hypoxia: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Root-Zone Hypoxia — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "41e3f24b27741587b5bfd7fe6177472178772bf151ca3f069e0caf8e23467a3d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Root-Zone Hypoxia: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Root-Zone Hypoxia — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_04_measurement-or-data-reference.png",
+      "candidateSha256": "c7dfba43134bdeadfdf67e87e1f1eb24bbba8e49fd9b00ace8d1f8246cb58be2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Root-Zone Hypoxia: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Root-Zone Hypoxia — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_05_comparison-or-contrast.png",
+      "candidateSha256": "ae7ca68b56c093a50e398617a8ea878992e63190764bc0229f9badd40628ef2c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Root-Zone Hypoxia: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Root-Zone Hypoxia — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "5f967bbb08f1aee4316dfab5a60ca9edd2877e55f47dfc23aacb1cca76351c6b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Root-Zone Hypoxia: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Root-Zone Hypoxia — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_07_environment-or-cultivation-context.png",
+      "candidateSha256": "6ce13882004770140ca037b8ba40819fa9b0e6361e6c868c9fef0ec19c05e9c8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Root-Zone Hypoxia: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Root-Zone Hypoxia — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_08_microscopy-or-detail-view.png",
+      "candidateSha256": "58bd6bfd8495e2c8b4c9a6d1b78b482608c6b2e40d26c25662625eaf41758566",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Root-Zone Hypoxia: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Root-Zone Hypoxia — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_09_misconception-correction.png",
+      "candidateSha256": "af1385b0e817ccfc27ba3ac8c262d7535672e7ff06adc55a073d5f8fd188f9ed",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Root-Zone Hypoxia: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Root-Zone Hypoxia — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-273",
+      "visualTaskId": "THC-ENC-273:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Root-Zone Hypoxia",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Root-Zone Hypoxia. Objective: Explain oxygen limitation in roots and distinguish hypoxia from pathogens, salinity, drought, temperature injury, and nutrient deficiency using root-zone state, duration, aeration, and plant response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-273_10_summary-reference-graphic.png",
+      "candidateSha256": "de8b83e4ed51782fb64aaa4fdd18153919857f2938b2c0e3d15f69399b5730e6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-273_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Root-Zone Hypoxia: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Root-Zone Hypoxia — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hypoxia",
+        "anoxia",
+        "oxygen diffusion",
+        "water-filled pore space",
+        "dissolved oxygen"
+      ],
+      "accuracyRequirements": [
+        "Roots require oxygen for aerobic respiration, membrane maintenance, active transport, growth, and defense. When pore spaces remain water-filled or a solution is poorly aerated, oxygen supply can fall behind respiratory demand because oxygen moves much more slowly through water than through air.",
+        "Hypoxia is therefore a supply-versus-demand problem, not simply a synonym for 'too much water.' Saturation duration, substrate structure, root density, solution temperature, microbial respiration, irrigation frequency, compaction, and gas exchange all change how quickly oxygen becomes limiting.",
+        "As oxygen becomes limiting, roots lose energy available for active transport and normal membrane function. Water and mineral uptake can decline even while the root zone is physically wet, which is why hypoxic plants can wilt or display nutrient-like symptoms."
+      ],
+      "misconceptionGuards": [
+        "Overwatering is simply applying too many milliliters: Oxygen availability depends on substrate structure and gas exchange, not simply the volume of liquid applied.",
+        "Wet roots cannot be water-stressed: Water abundance does not establish whether roots retain the physiological capacity to absorb and transport water."
+      ],
+      "sourceAnchors": [
+        "Loreti E, Perata P. (2020). The Many Facets of Hypoxia in Plants. Plants 9:745. Establishes oxygen-sensing, respiratory, waterlogging, and survival mechanisms used here for root hypoxia physiology.",
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). The cannabis DWC system maintained dissolved oxygen near 7.8 mg·L⁻¹, illustrating explicit oxygen control in hydroponic cannabis research rather than an injury-threshold experiment.",
+        "Controlled Volume 14 manuscript v1.0 requires oxygen supply, saturation duration, temperature, roots, salinity, pathogens, irrigation distribution, and dissolved-oxygen method to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-053"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0141"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_01_core-concept-overview.png",
+      "candidateSha256": "173ffa4334c6e9be77877d1ad825eceabbf1faec8c719b3fd014e3f1182b5b3f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Salinity and Osmotic Stress: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Salinity and Osmotic Stress — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "cd9d7e0ad0a9cd2c4b2dff5789bae7c595518a883d9d1baffe173256c6ea77d0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Salinity and Osmotic Stress: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Salinity and Osmotic Stress — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "05e6a03a25caac823eefc4ed216ae010d59ed991ba82603c81b3fe229f7cfce9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Salinity and Osmotic Stress: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Salinity and Osmotic Stress — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_04_measurement-or-data-reference.png",
+      "candidateSha256": "2b3297d1ccf840cd98f2c1a80d2b81f9ce78103d5d8a5f3de2d382baeb689819",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Salinity and Osmotic Stress: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Salinity and Osmotic Stress — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_05_comparison-or-contrast.png",
+      "candidateSha256": "2e3f3c89953d89a7fcc8d64b4a1eb294f1fc31c999c47f9514a916d487c4292e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Salinity and Osmotic Stress: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Salinity and Osmotic Stress — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "4b84950522d760c0ecd662a60b57793a620ee6e0a2f36bf5cba82a79c9d0fe11",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Salinity and Osmotic Stress: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Salinity and Osmotic Stress — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

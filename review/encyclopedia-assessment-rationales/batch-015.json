@@ -1,0 +1,1977 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-015",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-281",
+      "title": "Pest Identification by Life Stage and Injury Pattern",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-281.json",
+      "prompts": [
+        "For \"Pest Identification by Life Stage and Injury Pattern\", explain the mechanism behind this objective: Build a repeatable arthropod-identification workflow that combines life stage, body form, feeding injury, location, magnified evidence, and population trend before assigning a pest identity or control response. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A leaf symptom photo is enough to identify an arthropod species\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Scout both affected and apparently healthy plants and examine multiple canopy levels, leaf surfaces, growing points, stems, flowers, media surfaces, and sticky cards where appropriate. Build a verification plan using the lesson's record set (Plant injury, Organism evidence, Sampling method). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-281-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build a repeatable arthropod-identification workflow that combines life stage, body form, feeding injury, location, magnified evidence, and population trend before assigning a pest identity or control response.",
+            "Use the lesson mechanism or workflow: Cannabis and hemp can host mites, thrips, aphids, whiteflies, caterpillars, leafhoppers, fungus gnats, and other invertebrates. Many create overlapping symptoms such as stippling, bronzing, curling, distortion, chlorosis, scarring, frass, webbing, honeydew, or reduced growth, so visible injury alone is not sufficient for species identification.",
+            "Select a discriminating observation or measurement: Plant injury: Record affected organ, leaf age, upper/lower surface, growing point or flower involvement, pattern, severity, progression, and matched unaffected tissue.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-281-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A leaf symptom photo is enough to identify an arthropod species: Symptoms can overlap among unrelated arthropods and nonbiological disorders; species identification requires diagnostic specimen characteristics.",
+            "Correct it using controlled lesson science: Identification improves when the observer links organism morphology to developmental stage and feeding site. Eggs may be inserted into tissue or attached to surfaces; immature stages can be wingless or have a different number of legs than adults; pupal or quiescent stages may occur away from feeding sites. A scouting method that searches only for the adult form can therefore miss an active population.",
+            "Apply the stated transfer limit: Published cannabis and hemp pest surveys document important pest complexes, but prevalence differs by region, production system, season, plant material, and sampling method. Morphological identification can require specialist expertise, and injury patterns frequently overlap with abiotic disorders and infectious disease. Species identity should therefore be stated at the confidence level supported by the specimen and method used.",
+            "Name a measurement that could distinguish the explanations: Organism evidence: Record count or presence by life stage, body shape, color, leg or wing characters visible at the available magnification, webbing, cast skins, frass, honeydew, fecal spots, eggs, and feeding location."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-281-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Scout both affected and apparently healthy plants and examine multiple canopy levels, leaf surfaces, growing points, stems, flowers, media surfaces, and sticky cards where appropriate.",
+            "Record a baseline and the intervention with the same method: Plant injury: Record affected organ, leaf age, upper/lower surface, growing point or flower involvement, pattern, severity, progression, and matched unaffected tissue. | Organism evidence: Record count or presence by life stage, body shape, color, leg or wing characters visible at the available magnification, webbing, cast skins, frass, honeydew, fecal spots, eggs, and feeding location. | Sampling method: Record hand-lens or microscope magnification, leaf or shoot sampling method, tap test, sticky-card placement, sample number, date, and collector.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published cannabis and hemp pest surveys document important pest complexes, but prevalence differs by region, production system, season, plant material, and sampling method. Morphological identification can require specialist expertise, and injury patterns frequently overlap with abiotic disorders and infectious disease. Species identity should therefore be stated at the confidence level supported by the specimen and method used."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Panthi B. et al. (2024), Arthropod and mollusk pests of hemp, Cannabis sativa, and their indoor management plan in Florida, Journal of Integrated Pest Management 15(1):1. Documents hemp/cannabis pest diversity and emphasizes specialist taxonomic confirmation when species-level identity is uncertain. https://academic.oup.com/jipm/article/15/1/1/7499162",
+        "Cranshaw W. et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States: A Work in Progress, Journal of Integrated Pest Management 10(1):26. Establishes major U.S. hemp arthropod pests and production-system context. https://academic.oup.com/jipm/article/10/1/26/5555744",
+        "NC State Extension, Insect & Mite Management — Hemp, reviewed September 25, 2025. Current extension portal for hemp insect/mite fact sheets and label-sensitive management references. https://hemp.ces.ncsu.edu/insect-mite-management/",
+        "Controlled Master Content Map v1.0 fixes THC-ENC-281 as the Part 15 diagnostic entry and requires a diagnostic decision-tree teaching visual; permanent IDs are not recycled."
+      ],
+      "evidenceLimits": [
+        "Published cannabis and hemp pest surveys document important pest complexes, but prevalence differs by region, production system, season, plant material, and sampling method. Morphological identification can require specialist expertise, and injury patterns frequently overlap with abiotic disorders and infectious disease. Species identity should therefore be stated at the confidence level supported by the specimen and method used."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-281-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-281-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-281-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-282",
+      "title": "Two-Spotted Spider Mites",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-282.json",
+      "prompts": [
+        "For \"Two-Spotted Spider Mites\", explain the mechanism behind this objective: Identify two-spotted spider mite life stages and feeding injury on cannabis or hemp, distinguish active infestation from old damage and other stippling causes, and document population change without relying on a universal action threshold. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Two dark body spots are always obvious and prove the species by themselves\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect leaf undersides with magnification and compare symptomatic leaves with nearby asymptomatic leaves. Record live mites, eggs, webbing, and feeding injury rather than calling all stippling spider-mite damage. Build a verification plan using the lesson's record set (Life stages, Leaf injury, Webbing). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-282-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify two-spotted spider mite life stages and feeding injury on cannabis or hemp, distinguish active infestation from old damage and other stippling causes, and document population change without relying on a universal action threshold.",
+            "Use the lesson mechanism or workflow: Two-spotted spider mite is a generalist mite that feeds on hundreds of plant species and is a recognized pest of indoor and greenhouse Cannabis sativa. Adults and nymphs typically occupy leaf undersides, pierce photosynthetic tissue, and remove cell contents, producing upper-surface stippling that can progress to chlorosis, bronzing, drying, and leaf loss when populations are high.",
+            "Select a discriminating observation or measurement: Life stages: Record eggs, six-legged larvae, nymphs, adults, and whether live stages occur together on the same leaf or plant.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-282-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Two dark body spots are always obvious and prove the species by themselves: Pigmentation varies with physiological state and observation conditions, so diagnostic morphology is needed for reliable identification.",
+            "Correct it using controlled lesson science: Life-stage recognition improves scouting. Eggs are small and spherical; the first active larval stage has six legs; later nymphal stages and adults have eight legs. Adults are commonly pale yellow-green to darker green or brown with paired dark internal spots, but color and spot visibility vary, so the two spots should not be treated as a stand-alone identification test.",
+            "Apply the stated transfer limit: Two-spotted spider mite biology is well studied across many crops, but hemp and cannabis economic thresholds, cultivar responses, predator performance, and management outcomes remain production-system dependent. Extension observations and non-cannabis host studies provide useful mechanisms and identification features but should not be converted into universal cannabis population thresholds or treatment schedules.",
+            "Name a measurement that could distinguish the explanations: Leaf injury: Record stippling, chlorosis, bronzing, drying, leaf drop, upper-versus-lower surface pattern, and standardized images over time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-282-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect leaf undersides with magnification and compare symptomatic leaves with nearby asymptomatic leaves. Record live mites, eggs, webbing, and feeding injury rather than calling all stippling spider-mite damage.",
+            "Record a baseline and the intervention with the same method: Life stages: Record eggs, six-legged larvae, nymphs, adults, and whether live stages occur together on the same leaf or plant. | Leaf injury: Record stippling, chlorosis, bronzing, drying, leaf drop, upper-versus-lower surface pattern, and standardized images over time. | Webbing: Record presence, extent, location, trapped debris, and whether live mites are present in or near the webbing.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Two-spotted spider mite biology is well studied across many crops, but hemp and cannabis economic thresholds, cultivar responses, predator performance, and management outcomes remain production-system dependent. Extension observations and non-cannabis host studies provide useful mechanisms and identification features but should not be converted into universal cannabis population thresholds or treatment schedules."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "NC State Extension, Twospotted Spider Mite in Industrial Hemp (2020; current page accessed 2026). Describes hemp life stages, stippling, webbing, indoor/outdoor occurrence, sampling with magnification, and the absence of a research-based hemp threshold. https://content.ces.ncsu.edu/twospotted-spider-mite-in-industrial-hemp",
+        "Cranshaw W. et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States: A Work in Progress, Journal of Integrated Pest Management 10(1):26. Identifies Tetranychus urticae as a key pest where hemp has an indoor/greenhouse phase. https://academic.oup.com/jipm/article/10/1/26/5555744",
+        "Panthi B. et al. (2024), Arthropod and mollusk pests of hemp, Cannabis sativa, and their indoor management plan in Florida, Journal of Integrated Pest Management 15(1):1. Includes T. urticae among documented hemp/cannabis pests and illustrates magnified identification context. https://academic.oup.com/jipm/article/15/1/1/7499162",
+        "NC State Extension hemp insect/mite portal, updated September 25, 2025, provides the current label-sensitive management entry point. https://hemp.ces.ncsu.edu/insect-mite-management/"
+      ],
+      "evidenceLimits": [
+        "Two-spotted spider mite biology is well studied across many crops, but hemp and cannabis economic thresholds, cultivar responses, predator performance, and management outcomes remain production-system dependent. Extension observations and non-cannabis host studies provide useful mechanisms and identification features but should not be converted into universal cannabis population thresholds or treatment schedules."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-282-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-282-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-282-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-283",
+      "title": "Hemp Russet Mites",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-283.json",
+      "prompts": [
+        "For \"Hemp Russet Mites\", explain the mechanism behind this objective: Recognize hemp russet mite as a microscopic cannabis-associated eriophyid, distinguish its life form and injury from spider mites, broad mites, disease, and abiotic stress, and document confirmation at an evidence level appropriate to its minute size. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Hemp russet mites are large enough for reliable naked-eye scouting\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When russet mite is suspected, sample the newest symptomatic tissue as well as nearby apparently healthy tissue and examine protected leaf, stem, and flower sites with appropriate magnification. Build a verification plan using the lesson's record set (Specimen morphology, Plant injury, Distribution). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-283-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize hemp russet mite as a microscopic cannabis-associated eriophyid, distinguish its life form and injury from spider mites, broad mites, disease, and abiotic stress, and document confirmation at an evidence level appropriate to its minute size.",
+            "Use the lesson mechanism or workflow: Hemp russet mite is far smaller than two-spotted spider mite. Extension and peer-reviewed sources describe adults at roughly two-tenths of a millimeter or less, with a pale, elongate, cigar-like body and only two pairs of legs. Early populations can therefore remain unnoticed with routine naked-eye scouting.",
+            "Select a discriminating observation or measurement: Specimen morphology: Record magnification, body shape, approximate size, color, two-pair leg pattern when resolved, sample site, and whether a qualified identifier confirmed Aculops cannabicola.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-283-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Hemp russet mites are large enough for reliable naked-eye scouting: These microscopic eriophyid mites cannot be reliably identified through unaided visual observation.",
+            "Correct it using controlled lesson science: The mite feeds on cannabis leaf, stem, and reproductive tissues and does not make spider-mite webbing. Injury reported in hemp includes reduced leaf size, brittle or bronzed foliage, curling, yellowing or browning, stunting, and altered floral tissue at high densities. These symptoms overlap strongly with broad mite injury, nutrient or root problems, phytotoxicity, environmental stress, and infectious disease.",
+            "Apply the stated transfer limit: Hemp russet mite is directly documented on hemp/cannabis, but major uncertainties remain around life history under different production conditions, damage thresholds, population sampling, and control efficacy. Molecular detection can improve species confirmation but does not by itself establish pest density, causal contribution to every symptom, economic injury, or an appropriate management response.",
+            "Name a measurement that could distinguish the explanations: Plant injury: Record leaf size, bronzing, brittleness, curling, yellowing/browning, stem or flower involvement, exuviae, progression, and matched unaffected tissue."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-283-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When russet mite is suspected, sample the newest symptomatic tissue as well as nearby apparently healthy tissue and examine protected leaf, stem, and flower sites with appropriate magnification.",
+            "Record a baseline and the intervention with the same method: Specimen morphology: Record magnification, body shape, approximate size, color, two-pair leg pattern when resolved, sample site, and whether a qualified identifier confirmed Aculops cannabicola. | Plant injury: Record leaf size, bronzing, brittleness, curling, yellowing/browning, stem or flower involvement, exuviae, progression, and matched unaffected tissue. | Distribution: Map plants, propagation lots, mother-stock relationships, indoor/outdoor zones, airflow or handling pathways, and whether density is localized or widespread.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Hemp russet mite is directly documented on hemp/cannabis, but major uncertainties remain around life history under different production conditions, damage thresholds, population sampling, and control efficacy. Molecular detection can improve species confirmation but does not by itself establish pest density, causal contribution to every symptom, economic injury, or an appropriate management response."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Hayes C.B. et al. (2023), Biology and management of hemp russet mite (Acari: Eriophyidae), Journal of Economic Entomology 116(5):1706–1714. Direct hemp/cannabis biology research and explicit documentation of major biology, damage, and management knowledge gaps. https://pubmed.ncbi.nlm.nih.gov/37450624/",
+        "Development of a real-time PCR assay for detection of hemp russet mite (Aculops cannabicola) (2023). Reports a species-specific qPCR assay, detection across life stages, and specificity testing against common hemp pests. https://pubmed.ncbi.nlm.nih.gov/37535869/",
+        "NC State Extension, Hemp Russet Mite in Industrial Hemp. Describes minute body size, two pairs of legs, lack of webbing, injury overlap, microscopy-based confirmation, and absence of a research-based hemp threshold. https://content.ces.ncsu.edu/hemp-russet-mite-in-industrial-hemp",
+        "Colorado State University Agricultural Biology, Hemp russet mite. Provides current extension identification, protected-site behavior, injury, and high-magnification scouting context. https://agsci.colostate.edu/agbio/ipm-pests/29895-2/"
+      ],
+      "evidenceLimits": [
+        "Hemp russet mite is directly documented on hemp/cannabis, but major uncertainties remain around life history under different production conditions, damage thresholds, population sampling, and control efficacy. Molecular detection can improve species confirmation but does not by itself establish pest density, causal contribution to every symptom, economic injury, or an appropriate management response."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-283-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-283-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-283-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-284",
+      "title": "Broad Mites",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-284.json",
+      "prompts": [
+        "For \"Broad Mites\", explain the mechanism behind this objective: Identify broad mite life stages and characteristic growing-point injury, distinguish Polyphagotarsonemus latus from hemp russet mite, spider mite, herbicide, nutrient, viral, and environmental differentials, and document confirmation at appropriate magnification. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Twisted new growth is specific for broad mite\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Target scouting at expanding leaves, meristems, buds, and protected folds rather than examining only mature fan leaves. Build a verification plan using the lesson's record set (Growing-point injury, Mite and egg evidence, Differential evidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-284-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify broad mite life stages and characteristic growing-point injury, distinguish Polyphagotarsonemus latus from hemp russet mite, spider mite, herbicide, nutrient, viral, and environmental differentials, and document confirmation at appropriate magnification.",
+            "Use the lesson mechanism or workflow: Broad mite is a microscopic, highly polyphagous mite recognized in greenhouse horticulture and documented as a pest of indoor Cannabis. Adults are much smaller than two-spotted spider mites and typically require at least strong hand-lens magnification or microscopy for reliable observation.",
+            "Select a discriminating observation or measurement: Growing-point injury: Record affected meristems, expanding leaves, buds, bronzing, hardening, twisting, cupping, stunting, necrosis, and whether mature tissue is less affected.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-284-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Twisted new growth is specific for broad mite: Distortion of developing tissue can arise from numerous biological and nonbiological mechanisms.",
+            "Correct it using controlled lesson science: Broad mites tend to occupy young, protected tissues. Feeding is associated with distorted, hardened, bronzed, cupped, twisted, or stunted new growth and malformed buds. Because developing tissues remain deformed after the mites move or decline, visible injury can outlast the active population.",
+            "Apply the stated transfer limit: Broad mite is documented on Cannabis, but the most detailed morphology, life-history, and environmental-response literature is derived from other greenhouse crops. Those mechanisms can guide identification while remaining cross-species evidence. Cannabis-specific economic thresholds, cultivar susceptibility, and treatment performance are not sufficiently standardized to support universal action numbers.",
+            "Name a measurement that could distinguish the explanations: Mite and egg evidence: Record magnification, adult or immature body form, approximate size, color, egg appearance, protected-site location, and identifier confidence."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-284-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Target scouting at expanding leaves, meristems, buds, and protected folds rather than examining only mature fan leaves.",
+            "Record a baseline and the intervention with the same method: Growing-point injury: Record affected meristems, expanding leaves, buds, bronzing, hardening, twisting, cupping, stunting, necrosis, and whether mature tissue is less affected. | Mite and egg evidence: Record magnification, adult or immature body form, approximate size, color, egg appearance, protected-site location, and identifier confidence. | Differential evidence: Record webbing presence/absence, russet-mite search, nutrition/root-zone data, chemical exposure history, environmental events, and infectious-disease evidence.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Broad mite is documented on Cannabis, but the most detailed morphology, life-history, and environmental-response literature is derived from other greenhouse crops. Those mechanisms can guide identification while remaining cross-species evidence. Cannabis-specific economic thresholds, cultivar susceptibility, and treatment performance are not sufficiently standardized to support universal action numbers."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Utah State University Extension, Broad Mite — Hemp. Documents Polyphagotarsonemus latus on hemp, its minute size, life stages, and malformed/hardened leaf and flower injury. https://extension.usu.edu/planthealth/ipm/notes_ag/hemp-broad-mite",
+        "UC Statewide IPM Program, Broad Mite and Cyclamen Mite. Provides detailed identification and warns that broad-mite symptoms can resemble nutrient, herbicide, and adverse-growing-condition injury. https://ipm.ucanr.edu/home-and-landscape/broad-mite-and-cyclamen-mite/",
+        "UF/IFAS Extension, Broad Mite, Polyphagotarsonemus latus (Featured Creatures). Provides morphology, distribution, host range, life-cycle, and egg-identification context. https://ask.ifas.ufl.edu/publication/IN340",
+        "Cranshaw W. et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States: A Work in Progress. Documents broad mite as a pest of indoor-grown Cannabis in the United States. https://academic.oup.com/jipm/article/10/1/26/5555744"
+      ],
+      "evidenceLimits": [
+        "Broad mite is documented on Cannabis, but the most detailed morphology, life-history, and environmental-response literature is derived from other greenhouse crops. Those mechanisms can guide identification while remaining cross-species evidence. Cannabis-specific economic thresholds, cultivar susceptibility, and treatment performance are not sufficiently standardized to support universal action numbers."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-284-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-284-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-284-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-285",
+      "title": "Western Flower Thrips and Related Thrips",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-285.json",
+      "prompts": [
+        "For \"Western Flower Thrips and Related Thrips\", explain the mechanism behind this objective: Identify western flower thrips and related thrips using life stage, body form, feeding injury, fecal evidence, tissue location, and specimen-level characters while distinguishing thrips injury from mites, abrasion, phytotoxicity, nutrient disorders, and plant disease. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Any silvered cannabis leaf proves western flower thrips\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Combine direct inspection of leaves, growing points, and flowers with a tap or shake sample and sticky-card records where appropriate; each method samples a different fraction of the population. Build a verification plan using the lesson's record set (Life stage and morphology, Plant injury, Sampling method). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-285-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify western flower thrips and related thrips using life stage, body form, feeding injury, fecal evidence, tissue location, and specimen-level characters while distinguishing thrips injury from mites, abrasion, phytotoxicity, nutrient disorders, and plant disease.",
+            "Use the lesson mechanism or workflow: Western flower thrips is documented on hemp, including flowers and pollen, while onion thrips and other thrips species can also occur on hemp. Because multiple thrips taxa can share a crop, a generic observation of 'thrips' should not automatically be converted into Frankliniella occidentalis without sufficient specimen evidence.",
+            "Select a discriminating observation or measurement: Life stage and morphology: Record adults, larvae, prepupae or pupae when found, wing presence, body form and color, magnification, and whether diagnostic microscopic characters were evaluated.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-285-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Any silvered cannabis leaf proves western flower thrips: Surface discoloration can result from several forms of injury and is not a species-specific diagnostic feature.",
+            "Correct it using controlled lesson science: Adults are minute, elongate insects with narrow fringed wings; larvae are smaller and wingless. Eggs are inserted into plant tissue, the first two immature stages feed, and later prepupal and pupal stages are generally nonfeeding. Life-stage location therefore changes what a scout is likely to find on leaves, flowers, sticky cards, or protected sites.",
+            "Apply the stated transfer limit: Western flower thrips and related thrips are documented on hemp, but cannabis-specific economic thresholds, cultivar susceptibility, virus-vector relationships, and management outcomes are not standardized across systems. Detailed western flower thrips life-history and identification literature comes largely from other crops and greenhouse systems; those mechanisms are useful for diagnosis but should not be converted into universal cannabis thresholds or disease claims.",
+            "Name a measurement that could distinguish the explanations: Plant injury: Record pale flecks, silvering or scarring, distortion, flower or growing-point involvement, dark fecal spots, progression, and matched unaffected tissue."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-285-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Combine direct inspection of leaves, growing points, and flowers with a tap or shake sample and sticky-card records where appropriate; each method samples a different fraction of the population.",
+            "Record a baseline and the intervention with the same method: Life stage and morphology: Record adults, larvae, prepupae or pupae when found, wing presence, body form and color, magnification, and whether diagnostic microscopic characters were evaluated. | Plant injury: Record pale flecks, silvering or scarring, distortion, flower or growing-point involvement, dark fecal spots, progression, and matched unaffected tissue. | Sampling method: Record leaves or flowers inspected, tap or shake-test method, sticky-card location and interval, specimen collection method, observer, and date.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Western flower thrips and related thrips are documented on hemp, but cannabis-specific economic thresholds, cultivar susceptibility, virus-vector relationships, and management outcomes are not standardized across systems. Detailed western flower thrips life-history and identification literature comes largely from other crops and greenhouse systems; those mechanisms are useful for diagnosis but should not be converted into universal cannabis thresholds or disease claims."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Utah State University Extension, Thrips — Hemp. Documents western flower thrips and onion thrips on field- and greenhouse-grown hemp, adult/larval morphology, feeding flecks or silvery scars with dark fecal spots, and states that no industrial-hemp threshold exists. https://extension.usu.edu/planthealth/ipm/notes_ag/hemp-thrips",
+        "Cranshaw W. et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States: A Work in Progress, Journal of Integrated Pest Management 10(1):26. Reports onion thrips and western flower thrips from hemp and notes western flower thrips association with hemp flowers and pollen. https://academic.oup.com/jipm/article/10/1/26/5555744",
+        "UF/IFAS Extension, Pest Identification Guide: Western Flower Thrips Frankliniella occidentalis, reviewed April 10, 2025. Provides specimen-level identification guidance and life-stage imagery. https://ask.ifas.ufl.edu/publication/IN1127",
+        "UF/IFAS Extension, Western Flower Thrips (Frankliniella occidentalis). Describes life stages, fringed adult wings, nonfeeding prepupal/pupal stages, and microscopic characters needed to separate related species. https://ask.ifas.ufl.edu/publication/IN1089"
+      ],
+      "evidenceLimits": [
+        "Western flower thrips and related thrips are documented on hemp, but cannabis-specific economic thresholds, cultivar susceptibility, virus-vector relationships, and management outcomes are not standardized across systems. Detailed western flower thrips life-history and identification literature comes largely from other crops and greenhouse systems; those mechanisms are useful for diagnosis but should not be converted into universal cannabis thresholds or disease claims."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-285-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-285-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-285-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-286",
+      "title": "Cannabis Aphids",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-286.json",
+      "prompts": [
+        "For \"Cannabis Aphids\", explain the mechanism behind this objective: Identify cannabis aphid, Phorodon cannabis, from life stage, colony pattern, honeydew, host association, and specimen characters while separating aphid presence from virus diagnosis or an automatic treatment decision. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All aphids on cannabis are Phorodon cannabis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect leaf undersides, stems, growing points, and flowers and distinguish live aphids from shed white exuviae. Build a verification plan using the lesson's record set (Aphid abundance, Colony location, Supporting signs). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-286-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify cannabis aphid, Phorodon cannabis, from life stage, colony pattern, honeydew, host association, and specimen characters while separating aphid presence from virus diagnosis or an automatic treatment decision.",
+            "Use the lesson mechanism or workflow: Cannabis aphid is directly documented as a damaging aphid of Cannabis sativa. Colonies can occur on leaves, stems, and especially developing inflorescences, and feeding removes phloem resources while honeydew can contaminate plant surfaces and support sooty mold.",
+            "Select a discriminating observation or measurement: Aphid abundance: Record live nymphs and adults per defined leaf, shoot, flower, or plant sample and note winged versus wingless forms.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-286-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All aphids on cannabis are Phorodon cannabis: Multiple aphid species can occur on a host, and host association alone does not establish taxonomic identity.",
+            "Correct it using controlled lesson science: Cannabis aphids occur as wingless and winged adults with multiple nymphal stages. Color varies from pale yellow-green through darker green, so color alone is unreliable. Species confirmation is stronger when host association is paired with microscopic characters such as body setae, antennal proportions, and siphunculus form.",
+            "Apply the stated transfer limit: Cannabis aphid is well documented on Cannabis, but abundance, cultivar susceptibility, virus risk, natural-enemy activity, and economic injury vary across environments. Controlled virus-transmission and cultivar-response studies establish biological capability, not a universal field-level disease probability or treatment threshold.",
+            "Name a measurement that could distinguish the explanations: Colony location: Record leaf surface, stem, growing point, flower, canopy position, propagation lot, and plant-to-plant spread."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-286-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect leaf undersides, stems, growing points, and flowers and distinguish live aphids from shed white exuviae.",
+            "Record a baseline and the intervention with the same method: Aphid abundance: Record live nymphs and adults per defined leaf, shoot, flower, or plant sample and note winged versus wingless forms. | Colony location: Record leaf surface, stem, growing point, flower, canopy position, propagation lot, and plant-to-plant spread. | Supporting signs: Record honeydew, sooty mold, exuviae, ants, predators, parasitoid mummies, yellowing, wilting, and growth response.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis aphid is well documented on Cannabis, but abundance, cultivar susceptibility, virus risk, natural-enemy activity, and economic injury vary across environments. Controlled virus-transmission and cultivar-response studies establish biological capability, not a universal field-level disease probability or treatment threshold."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Life table analyses and feeding behaviors of cannabis aphid, cotton aphid, and green peach aphid on industrial hemp (2025). PubMed PMID 39826128. Direct comparative host-suitability and feeding study on hemp. https://pubmed.ncbi.nlm.nih.gov/39826128/",
+        "Nachappa et al. (2023), Assessing the adaptive role of cannabidiol in Cannabis sativa defense against cannabis aphids, Frontiers in Plant Science. Direct Cannabis aphid performance and plant-response study. https://pmc.ncbi.nlm.nih.gov/articles/PMC10616793/",
+        "Virus Infection and Host Plant Suitability Affect Feeding Behaviors of Cannabis Aphid, Environmental Entomology 51(2):322–331 (2022). Demonstrates controlled PVY transmission by Phorodon cannabis and supports the vector-not-diagnosis boundary. https://pubmed.ncbi.nlm.nih.gov/35243512/",
+        "Cranshaw et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States, Journal of Integrated Pest Management 10(1):26. Establishes Cannabis aphid as a major U.S. hemp pest. https://academic.oup.com/jipm/article/10/1/26/5555744"
+      ],
+      "evidenceLimits": [
+        "Cannabis aphid is well documented on Cannabis, but abundance, cultivar susceptibility, virus risk, natural-enemy activity, and economic injury vary across environments. Controlled virus-transmission and cultivar-response studies establish biological capability, not a universal field-level disease probability or treatment threshold."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-286-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-286-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-286-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-287",
+      "title": "Other Aphid Species on Hemp and Cannabis",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-287.json",
+      "prompts": [
+        "For \"Other Aphid Species on Hemp and Cannabis\", explain the mechanism behind this objective: Distinguish cannabis aphid from other aphids that may probe, colonize, or be recovered from hemp and cannabis, and document host suitability, colony persistence, and identification confidence before assigning pest significance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All aphids collected from cannabis are cannabis aphids\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Collect representative specimens instead of assuming every aphid is cannabis aphid, especially when colony color, location, host response, or growth pattern differs from the expected profile. Build a verification plan using the lesson's record set (Species evidence, Colony persistence, Feeding zone). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-287-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish cannabis aphid from other aphids that may probe, colonize, or be recovered from hemp and cannabis, and document host suitability, colony persistence, and identification confidence before assigning pest significance.",
+            "Use the lesson mechanism or workflow: Not every aphid found on Cannabis is Phorodon cannabis. Green peach aphid, cotton aphid, rice root aphid, and other aphids have been reported in Cannabis-associated systems, but their biology, preferred tissues, and ability to sustain colonies differ.",
+            "Select a discriminating observation or measurement: Species evidence: Record specimen morphology, magnification, identifier confidence, and whether molecular or specialist confirmation was used.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-287-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All aphids collected from cannabis are cannabis aphids: Host association is not sufficient evidence to assign every collected individual to one species.",
+            "Correct it using controlled lesson science: A recent industrial-hemp study compared P. cannabis, Myzus persicae, and Aphis gossypii and found strong host suitability for cannabis aphid while the tested hemp cultivar did not support sustained population growth of cotton aphid or green peach aphid. This is cultivar- and study-specific evidence, not proof that those species can never occur or transmit virus in other contexts.",
+            "Apply the stated transfer limit: The diversity of aphids encountered in cannabis systems is broader than the set of species with well-characterized Cannabis-specific life tables. Host suitability can vary by cultivar and environment, so results from one hemp genotype should not be universalized. Species-level identification may require expert morphology or molecular confirmation.",
+            "Name a measurement that could distinguish the explanations: Colony persistence: Record nymph production, repeated counts, winged/wingless forms, and whether abundance increases on the crop over time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-287-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Collect representative specimens instead of assuming every aphid is cannabis aphid, especially when colony color, location, host response, or growth pattern differs from the expected profile.",
+            "Record a baseline and the intervention with the same method: Species evidence: Record specimen morphology, magnification, identifier confidence, and whether molecular or specialist confirmation was used. | Colony persistence: Record nymph production, repeated counts, winged/wingless forms, and whether abundance increases on the crop over time. | Feeding zone: Record leaf, stem, flower, crown, root, media interface, or nearby weed/alternate-host location.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The diversity of aphids encountered in cannabis systems is broader than the set of species with well-characterized Cannabis-specific life tables. Host suitability can vary by cultivar and environment, so results from one hemp genotype should not be universalized. Species-level identification may require expert morphology or molecular confirmation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Life table analyses and feeding behaviors of cannabis aphid, cotton aphid, and green peach aphid on industrial hemp (2025), PubMed PMID 39826128. Direct comparative host-suitability evidence. https://pubmed.ncbi.nlm.nih.gov/39826128/",
+        "Ong et al. (2025), Rice root aphids and cannabis aphids are parasitised by Aphelinus varipes, The Canadian Entomologist 157:e39. Documents rice root aphid and cannabis aphid in commercial cannabis context. https://www.cambridge.org/core/journals/canadian-entomologist/article/rice-root-aphids-rhopalosiphum-rufiabdominale-and-cannabis-aphids-phorodon-cannabis-hemiptera-aphididae-are-parasitised-by-aphelinus-varipes-hymenoptera-aphelinidae/021F39B65C66F7CAE01D2DC9D3824B44",
+        "Cranshaw et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States. https://academic.oup.com/jipm/article/10/1/26/5555744"
+      ],
+      "evidenceLimits": [
+        "The diversity of aphids encountered in cannabis systems is broader than the set of species with well-characterized Cannabis-specific life tables. Host suitability can vary by cultivar and environment, so results from one hemp genotype should not be universalized. Species-level identification may require expert morphology or molecular confirmation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-287-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-287-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-287-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-288",
+      "title": "Whiteflies",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-288.json",
+      "prompts": [
+        "For \"Whiteflies\", explain the mechanism behind this objective: Identify whiteflies on hemp or cannabis from adults, immature stages, honeydew, and leaf-location evidence while distinguishing feeding injury from whitefly-transmitted disease and avoiding unsupported universal thresholds. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All tiny white flying insects on cannabis are whiteflies\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect lower-leaf undersides for eggs and immature stages as well as adults; sticky cards are useful for adult detection but do not measure attached nymph density directly. Build a verification plan using the lesson's record set (Adult activity, Immature stages, Leaf signs). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-288-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify whiteflies on hemp or cannabis from adults, immature stages, honeydew, and leaf-location evidence while distinguishing feeding injury from whitefly-transmitted disease and avoiding unsupported universal thresholds.",
+            "Use the lesson mechanism or workflow: Whiteflies are documented pests of greenhouse-grown hemp and cannabis. Adults are small, bright white-winged insects typically found on leaf undersides, while eggs and flat, pale immature stages remain attached to leaves and can be overlooked without close inspection.",
+            "Select a discriminating observation or measurement: Adult activity: Record adults per sticky card interval or per standardized leaf-disturbance inspection and map hotspot location.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-288-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All tiny white flying insects on cannabis are whiteflies: Several small flying insects can appear similar without examination of diagnostic anatomical features.",
+            "Correct it using controlled lesson science: Both adults and nymphs feed from phloem and produce honeydew. Heavy infestations can be associated with yellowing, leaf decline, sticky foliage, and sooty mold, but these symptoms overlap with aphids and other stressors and should not substitute for direct organism evidence.",
+            "Apply the stated transfer limit: Whiteflies are documented on greenhouse hemp and cannabis, and Bemisia tabaci has experimentally transmitted lettuce chlorosis virus to cannabis. However, whitefly species composition, cultivar susceptibility, disease prevalence, and economic thresholds vary among systems. Regional extension thresholds should not be presented as universal cannabis action levels.",
+            "Name a measurement that could distinguish the explanations: Immature stages: Record eggs, crawlers, settled nymphs, and puparia per defined leaf area or leaf sample."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-288-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect lower-leaf undersides for eggs and immature stages as well as adults; sticky cards are useful for adult detection but do not measure attached nymph density directly.",
+            "Record a baseline and the intervention with the same method: Adult activity: Record adults per sticky card interval or per standardized leaf-disturbance inspection and map hotspot location. | Immature stages: Record eggs, crawlers, settled nymphs, and puparia per defined leaf area or leaf sample. | Leaf signs: Record honeydew, sooty mold, yellowing, leaf drop, underside colony distribution, and matched unaffected leaves.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Whiteflies are documented on greenhouse hemp and cannabis, and Bemisia tabaci has experimentally transmitted lettuce chlorosis virus to cannabis. However, whitefly species composition, cultivar susceptibility, disease prevalence, and economic thresholds vary among systems. Regional extension thresholds should not be presented as universal cannabis action levels."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Utah State University Extension, Whiteflies — Hemp. Documents greenhouse hemp hosts, life stages, honeydew, scouting, and regional threshold context. https://extension.usu.edu/planthealth/ipm/notes_ag/hemp-whiteflies",
+        "Cranshaw et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States. Documents serious whitefly problems in indoor Cannabis production. https://academic.oup.com/jipm/article/10/1/26/5555744",
+        "Hadad et al. (2019), Lettuce Chlorosis Virus Disease: A New Threat to Cannabis Production, Viruses 11(9):802. Demonstrates Bemisia tabaci transmission of lettuce chlorosis virus to cannabis. https://pmc.ncbi.nlm.nih.gov/articles/PMC6784094/",
+        "Panthi et al. (2024), Arthropod and mollusk pests of hemp, Cannabis sativa, and their indoor management plan in Florida. https://academic.oup.com/jipm/article/15/1/1/7499162"
+      ],
+      "evidenceLimits": [
+        "Whiteflies are documented on greenhouse hemp and cannabis, and Bemisia tabaci has experimentally transmitted lettuce chlorosis virus to cannabis. However, whitefly species composition, cultivar susceptibility, disease prevalence, and economic thresholds vary among systems. Regional extension thresholds should not be presented as universal cannabis action levels."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-288-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-288-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-288-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-289",
+      "title": "Fungus Gnats",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-289.json",
+      "prompts": [
+        "For \"Fungus Gnats\", explain the mechanism behind this objective: Identify dark-winged fungus gnats by adult and larval morphology, separate nuisance adult activity from root-zone larval risk, and use moisture, media, and direct larval evidence to interpret plant injury. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Adult fungus gnats are the main root-feeding stage\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use sticky cards for adult trend detection and direct media or bait sampling for larvae; do not substitute one for the other. Build a verification plan using the lesson's record set (Adult activity, Larval evidence, Media context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-289-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify dark-winged fungus gnats by adult and larval morphology, separate nuisance adult activity from root-zone larval risk, and use moisture, media, and direct larval evidence to interpret plant injury.",
+            "Use the lesson mechanism or workflow: Fungus gnats are small, delicate, mosquito-like flies commonly associated with moist greenhouse or indoor growing media. Adults are mainly nuisance insects, while larvae live in media and feed on fungi, algae, decaying organic matter, and sometimes tender roots or root hairs.",
+            "Select a discriminating observation or measurement: Adult activity: Record adults per sticky card and interval, card position, date, and hotspot distribution.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-289-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Adult fungus gnats are the main root-feeding stage: Larvae are the principal stage associated with feeding in substrates; adults primarily represent the mobile reproductive stage.",
+            "Correct it using controlled lesson science: Adult fungus gnats have long legs and antennae and can show a Y-shaped wing vein. Larvae are translucent to whitish and have a distinct black head capsule. These features help separate fungus gnats from shore flies, which are more robust as adults and whose larvae lack the same distinct black head capsule.",
+            "Apply the stated transfer limit: Fungus-gnat biology is well established in greenhouse and container crops, but Cannabis-specific injury thresholds and pathogen-transmission probabilities are not standardized. General greenhouse mechanisms should therefore guide diagnosis without being converted into universal cannabis action thresholds.",
+            "Name a measurement that could distinguish the explanations: Larval evidence: Record larvae per defined media sample or bait, black head capsule confirmation, depth/location, and date."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-289-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use sticky cards for adult trend detection and direct media or bait sampling for larvae; do not substitute one for the other.",
+            "Record a baseline and the intervention with the same method: Adult activity: Record adults per sticky card and interval, card position, date, and hotspot distribution. | Larval evidence: Record larvae per defined media sample or bait, black head capsule confirmation, depth/location, and date. | Media context: Record moisture, drainage, algae, organic residue, media age, irrigation pattern, and root-zone oxygen concerns.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Fungus-gnat biology is well established in greenhouse and container crops, but Cannabis-specific injury thresholds and pathogen-transmission probabilities are not standardized. General greenhouse mechanisms should therefore guide diagnosis without being converted into universal cannabis action thresholds."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Colorado State University Extension, Fungus Gnats as Houseplant and Indoor Pests, reviewed August 2025. Adult and larval morphology, root-zone feeding, and moisture relationship. https://extension.colostate.edu/resource/fungus-gnats-as-houseplant-and-indoor-pests/",
+        "Colorado State University Agricultural Biology, Fungus gnats. Greenhouse monitoring and larval-detection guidance. https://agsci.colostate.edu/agbio/ipm-pests/fungus-gnats/",
+        "University of Connecticut Extension, Managing Fungus Gnats and Shore Flies in Commercial Greenhouse Vegetable Transplant Production. Direct fungus-gnat/shore-fly differential and young-root injury context. https://extension.uconn.edu/publication/managing-fungus-gnats-and-shore-flies-in-commercial-greenhouse-vegetable-transplant-production/",
+        "University of New Hampshire Extension, Fungus Gnats. Greenhouse life cycle, root feeding, and pathogen association context. https://extension.unh.edu/resource/fungus-gnats-fact-sheet"
+      ],
+      "evidenceLimits": [
+        "Fungus-gnat biology is well established in greenhouse and container crops, but Cannabis-specific injury thresholds and pathogen-transmission probabilities are not standardized. General greenhouse mechanisms should therefore guide diagnosis without being converted into universal cannabis action thresholds."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-289-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-289-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-289-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-290",
+      "title": "Shore Flies",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-290.json",
+      "prompts": [
+        "For \"Shore Flies\", explain the mechanism behind this objective: Identify shore flies and separate their algae-associated nuisance biology from fungus-gnat root feeding, while documenting moisture, algae, fecal spotting, and possible pathogen-association evidence without assuming direct plant feeding. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Shore flies and fungus gnats are the same insect\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Differentiate shore flies from fungus gnats before assigning root-feeding risk; shore flies themselves are primarily algae feeders. Build a verification plan using the lesson's record set (Adult morphology, Larval evidence, Habitat). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-290-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify shore flies and separate their algae-associated nuisance biology from fungus-gnat root feeding, while documenting moisture, algae, fecal spotting, and possible pathogen-association evidence without assuming direct plant feeding.",
+            "Use the lesson mechanism or workflow: Shore flies are robust, dark greenhouse flies associated with algae, prolonged wet surfaces, and organic residues. Adults have short antennae and legs and dark wings with pale spots, a useful contrast with the delicate long-legged fungus-gnat adult.",
+            "Select a discriminating observation or measurement: Adult morphology: Record robust body form, short antennae/legs, pale wing spots, magnification, and distinction from fungus gnats.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-290-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Shore flies and fungus gnats are the same insect: Shore flies and fungus gnats belong to distinct taxonomic groups and have different biological characteristics.",
+            "Correct it using controlled lesson science: Shore-fly adults and larvae feed primarily on algae and decaying organic matter rather than directly on crop tissue. Their presence therefore signals a wet, algae-supporting environment more reliably than it signals direct plant herbivory.",
+            "Apply the stated transfer limit: Shore-fly biology and greenhouse pathogen-association research come mainly from ornamental and vegetable production rather than Cannabis-specific trials. Those mechanisms are appropriate for identification and environmental diagnosis, but should not be converted into a Cannabis-specific disease-risk percentage or treatment threshold.",
+            "Name a measurement that could distinguish the explanations: Larval evidence: Record larvae near algae, absence of a distinct black head capsule, posterior breathing-tube features when visible, and sample location."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-290-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Differentiate shore flies from fungus gnats before assigning root-feeding risk; shore flies themselves are primarily algae feeders.",
+            "Record a baseline and the intervention with the same method: Adult morphology: Record robust body form, short antennae/legs, pale wing spots, magnification, and distinction from fungus gnats. | Larval evidence: Record larvae near algae, absence of a distinct black head capsule, posterior breathing-tube features when visible, and sample location. | Habitat: Map algae, puddling, irrigation runoff, wet media surfaces, drains, benches, and other persistent-moisture sites.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Shore-fly biology and greenhouse pathogen-association research come mainly from ornamental and vegetable production rather than Cannabis-specific trials. Those mechanisms are appropriate for identification and environmental diagnosis, but should not be converted into a Cannabis-specific disease-risk percentage or treatment threshold."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cornell Greenhouse Horticulture, Supplemental information for insect management guidelines — Shore Flies. Distinguishes shore flies from fungus gnats and documents algae-associated feeding and greenhouse scouting. https://greenhouse.cornell.edu/pests-diseases/guidelines/cornell-pesticide-guidelines-supplemental-information-insects/",
+        "UC Statewide IPM Program, Shore Fly. Morphology, algae/wet-surface habitat, and larval identification. https://ipm.ucanr.edu/agriculture/floriculture-and-ornamental-nurseries/shore-fly/",
+        "UConn IPM, Managing Shore Flies in the Greenhouse, updated 2026. Current greenhouse sanitation, moisture, algae, and monitoring context. https://ipm.cahnr.uconn.edu/managing-shore-flies-in-the-greenhouse/",
+        "UConn Extension, Managing Fungus Gnats and Shore Flies in Commercial Greenhouse Vegetable Transplant Production. Direct differential between shore-fly and fungus-gnat adults and larvae. https://extension.uconn.edu/publication/managing-fungus-gnats-and-shore-flies-in-commercial-greenhouse-vegetable-transplant-production/"
+      ],
+      "evidenceLimits": [
+        "Shore-fly biology and greenhouse pathogen-association research come mainly from ornamental and vegetable production rather than Cannabis-specific trials. Those mechanisms are appropriate for identification and environmental diagnosis, but should not be converted into a Cannabis-specific disease-risk percentage or treatment threshold."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-290-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-290-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-290-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-291",
+      "title": "Leafminers",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-291.json",
+      "prompts": [
+        "For \"Leafminers\", explain the mechanism behind this objective: Recognize leaf-mining injury on hemp or cannabis, distinguish agromyzid fly mines from caterpillar or beetle mines and early skeletonization, and document the organism responsible before assigning pest significance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every leaf mine on cannabis is caused by the same species\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Mark newly active mines and revisit them so expanding mines can be separated from old injury. Build a verification plan using the lesson's record set (Mine pattern, Organism evidence, Distribution). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-291-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize leaf-mining injury on hemp or cannabis, distinguish agromyzid fly mines from caterpillar or beetle mines and early skeletonization, and document the organism responsible before assigning pest significance.",
+            "Use the lesson mechanism or workflow: Leaf mining is an injury pattern rather than a species diagnosis. Larvae of flies, moths, and beetles can feed within leaves, producing winding or blotch-like translucent mines while leaving outer epidermal tissue largely intact.",
+            "Select a discriminating observation or measurement: Mine pattern: Record serpentine versus blotch form, leaf surface, vein association, frass pattern, mine length/area, and whether the mine is actively expanding.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-291-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every leaf mine on cannabis is caused by the same species: Several insect taxa produce internal feeding tunnels, so host identity alone cannot establish the responsible species.",
+            "Correct it using controlled lesson science: Agromyzid leafminers have been documented developing in hemp leaves in North America, but published U.S. surveys historically found them at low abundance and causing little injury. The species complex on hemp remains incompletely characterized.",
+            "Apply the stated transfer limit: North American hemp literature confirms agromyzid leafminers but reports limited injury and incomplete species characterization. Broader leafminer biology is useful for diagnosis, while crop-loss relationships and action thresholds remain insufficiently standardized for cannabis.",
+            "Name a measurement that could distinguish the explanations: Organism evidence: Record larva, pupa, adult emergence, body form, magnification, and taxonomic confidence."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-291-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Mark newly active mines and revisit them so expanding mines can be separated from old injury.",
+            "Record a baseline and the intervention with the same method: Mine pattern: Record serpentine versus blotch form, leaf surface, vein association, frass pattern, mine length/area, and whether the mine is actively expanding. | Organism evidence: Record larva, pupa, adult emergence, body form, magnification, and taxonomic confidence. | Distribution: Record mined leaves per plant or defined sample, canopy position, plant group, and hotspot map.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: North American hemp literature confirms agromyzid leafminers but reports limited injury and incomplete species characterization. Broader leafminer biology is useful for diagnosis, while crop-loss relationships and action thresholds remain insufficiently standardized for cannabis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cranshaw et al. (2019), Developing Insect Pest Management Systems for Hemp in the United States, Journal of Integrated Pest Management 10(1):26. Reports agromyzid leafminers developing in hemp leaves at generally low abundance/injury and notes incomplete North American species characterization. https://academic.oup.com/jipm/article/10/1/26/5555744",
+        "Panthi et al. (2024), Arthropod and mollusk pests of hemp, Cannabis sativa, and their indoor management plan in Florida. Explains the need to distinguish maggot, caterpillar, and beetle leafminers and early skeletonization. https://academic.oup.com/jipm/article/15/1/1/7499162",
+        "Florida Department of Agriculture and Consumer Services, Arthropods on Hemp circular (2023). Records Liriomyza trifolii adults on hemp and larval leaf-mining biology. https://ccmedia.fdacs.gov/content/download/114776/file/FDACS-P-02203_2023-11%28Arthropods-on-Hemp-Circular%29.pdf"
+      ],
+      "evidenceLimits": [
+        "North American hemp literature confirms agromyzid leafminers but reports limited injury and incomplete species characterization. Broader leafminer biology is useful for diagnosis, while crop-loss relationships and action thresholds remain insufficiently standardized for cannabis.",
+        "Morphological similarity alone does not establish taxonomic identity."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-291-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-291-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-291-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-292",
+      "title": "Caterpillars and Bud-Feeding Larvae",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-292.json",
+      "prompts": [
+        "For \"Caterpillars and Bud-Feeding Larvae\", explain the mechanism behind this objective: Identify important lepidopteran larval injury on hemp or cannabis by larval morphology, feeding site, frass, boring pattern, and adult-monitoring evidence while distinguishing defoliators, stem borers, and flower-feeding larvae. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All caterpillars on hemp cause the same type of damage\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Scout foliage, stems, and developing flowers because different caterpillar species and life stages occupy different tissues. Build a verification plan using the lesson's record set (Larval evidence, Injury, Adult monitoring). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-292-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify important lepidopteran larval injury on hemp or cannabis by larval morphology, feeding site, frass, boring pattern, and adult-monitoring evidence while distinguishing defoliators, stem borers, and flower-feeding larvae.",
+            "Use the lesson mechanism or workflow: Hemp supports a diverse complex of caterpillars. Some primarily defoliate leaves, while others feed in flowers, seeds, or stems. Corn earworm, armyworms, European corn borer, and Eurasian hemp borer are among the documented taxa of concern in U.S. hemp systems.",
+            "Select a discriminating observation or measurement: Larval evidence: Record larvae per defined plant/flower sample, approximate instar or size, morphology, feeding site, and identification confidence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-292-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All caterpillars on hemp cause the same type of damage: Larval taxa differ in feeding behavior and the anatomical structures they damage.",
+            "Correct it using controlled lesson science: Corn earworm larvae can enter developing flower buds and feed on reproductive tissue and seeds. Larval color is highly variable, so identification should combine head and body markings, setal/tubercle characters where possible, feeding site, and regional adult-trap information rather than color alone.",
+            "Apply the stated transfer limit: Multiple caterpillar pests are documented on hemp, but species composition and economic importance vary strongly by region, production goal, and crop stage. Regional extension guidance is useful for identification and scouting, while universal cannabis thresholds and treatment schedules are not established.",
+            "Name a measurement that could distinguish the explanations: Injury: Record defoliation, bud/seed feeding, frass, entry holes, tunneling, stem swelling, wilting, breakage, and progression."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-292-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Scout foliage, stems, and developing flowers because different caterpillar species and life stages occupy different tissues.",
+            "Record a baseline and the intervention with the same method: Larval evidence: Record larvae per defined plant/flower sample, approximate instar or size, morphology, feeding site, and identification confidence. | Injury: Record defoliation, bud/seed feeding, frass, entry holes, tunneling, stem swelling, wilting, breakage, and progression. | Adult monitoring: Record pheromone-trap type, lure, location, interval, adult catch, and the lag between adult activity and larval observations.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Multiple caterpillar pests are documented on hemp, but species composition and economic importance vary strongly by region, production goal, and crop stage. Regional extension guidance is useful for identification and scouting, while universal cannabis thresholds and treatment schedules are not established."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Utah State University Extension, Corn Earworm — Hemp. Documents Helicoverpa zea larvae feeding on hemp flower buds/seeds and states there is no trap threshold for treatment in hemp. https://extension.usu.edu/planthealth/ipm/notes_ag/hemp-corn-earworm",
+        "Utah State University Extension, Eurasian Hemp Borer — Hemp. Documents Grapholita delineana leaf, stem, bud, and seed injury and larval life stage. https://extension.usu.edu/planthealth/ipm/notes_ag/hemp-eurasian-hemp-borer",
+        "Utah State University Extension, European Corn Borer — Hemp. Documents Ostrinia nubilalis egg masses, young leaf feeding, stem boring, wilting and dieback. https://extension.usu.edu/planthealth/ipm/notes_ag/hemp-european-corn-borer",
+        "Missouri Extension, Insect Pests of Industrial Hemp in Missouri. Current field guide covering armyworms and other hemp caterpillars, larval injury, and beneficial look-alikes. https://extension.missouri.edu/publications/mx83"
+      ],
+      "evidenceLimits": [
+        "Multiple caterpillar pests are documented on hemp, but species composition and economic importance vary strongly by region, production goal, and crop stage. Regional extension guidance is useful for identification and scouting, while universal cannabis thresholds and treatment schedules are not established."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-292-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-292-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-292-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-293",
+      "title": "Beet Leafhoppers and Virus Vectoring",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-293.json",
+      "prompts": [
+        "For \"Beet Leafhoppers and Virus Vectoring\", explain the mechanism behind this objective: Identify beet leafhopper risk in hemp by separating vector detection, host use, and Beet curly top virus confirmation, and use current hemp research to interpret vector presence without equating insect capture with disease. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every beet leafhopper found near hemp carries BCTV\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use sticky cards or field sampling to track leafhopper movement while recording surrounding weeds/crops, wind events, field edges, and symptom onset separately. Build a verification plan using the lesson's record set (Vector monitoring, Plant symptoms, Disease confirmation). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-293-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify beet leafhopper risk in hemp by separating vector detection, host use, and Beet curly top virus confirmation, and use current hemp research to interpret vector presence without equating insect capture with disease.",
+            "Use the lesson mechanism or workflow: Beet leafhopper is the recognized vector of Beet curly top virus, an important disease of hemp in parts of the western United States. Field research in New Mexico detected beet leafhoppers in and around hemp and confirmed BCTV infection in CBD, fiber, and grain hemp types under field conditions.",
+            "Select a discriminating observation or measurement: Vector monitoring: Record beet leafhopper counts by trap/sweep method, interval, location, field edge/interior, and identification confidence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-293-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every beet leafhopper found near hemp carries BCTV: Individual insects may differ in infection status, which cannot be established from species identity alone.",
+            "Correct it using controlled lesson science: Vector detection and disease diagnosis are separate observations. A sticky-card or sweep-net capture confirms that a leafhopper was present, but does not show that the individual carried BCTV, fed long enough to inoculate a plant, or caused observed symptoms.",
+            "Apply the stated transfer limit: BCTV and beet leafhopper are directly documented in hemp, including multistate 2026 evidence, but infection risk depends on vector infection status, movement, feeding, virus strain, hemp genotype, plant age, and landscape context. Vector abundance should not be converted into a universal disease probability or treatment threshold.",
+            "Name a measurement that could distinguish the explanations: Plant symptoms: Record leaf curl, vein changes, stunting, chlorosis, enations or other compatible signs, onset date, and affected growth stage."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-293-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use sticky cards or field sampling to track leafhopper movement while recording surrounding weeds/crops, wind events, field edges, and symptom onset separately.",
+            "Record a baseline and the intervention with the same method: Vector monitoring: Record beet leafhopper counts by trap/sweep method, interval, location, field edge/interior, and identification confidence. | Plant symptoms: Record leaf curl, vein changes, stunting, chlorosis, enations or other compatible signs, onset date, and affected growth stage. | Disease confirmation: Record BCTV diagnostic method, laboratory result, sample date, and whether strain information was obtained.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: BCTV and beet leafhopper are directly documented in hemp, including multistate 2026 evidence, but infection risk depends on vector infection status, movement, feeding, virus strain, hemp genotype, plant age, and landscape context. Vector abundance should not be converted into a universal disease probability or treatment threshold."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Creamer et al. (2023), Interactions of beet leafhopper, vector of beet curly top virus, and hemp in New Mexico, Environmental Entomology. Direct field and choice-test evidence in hemp. https://pubmed.ncbi.nlm.nih.gov/37478402/",
+        "Han et al. (2026), Beet Curly Top Virus Genetic Diversity, Impact on Cannabinoids, Potential Seed Transmission, and Vector Biology in Hemp, Phytopathology 116(5). Multistate hemp evidence; leafhoppers did not survive on hemp beyond seven days in the study. https://pubmed.ncbi.nlm.nih.gov/41563377/",
+        "University of Arizona Cooperative Extension, Beet Curly Top Virus in Industrial Hemp. Hemp symptom, susceptibility, and vector context. https://extension.arizona.edu/publication/beet-curly-top-virus-industrial-hemp"
+      ],
+      "evidenceLimits": [
+        "BCTV and beet leafhopper are directly documented in hemp, including multistate 2026 evidence, but infection risk depends on vector infection status, movement, feeding, virus strain, hemp genotype, plant age, and landscape context. Vector abundance should not be converted into a universal disease probability or treatment threshold."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-293-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-293-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-293-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-294",
+      "title": "Root Aphids and Soil-Dwelling Pests",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-294.json",
+      "prompts": [
+        "For \"Root Aphids and Soil-Dwelling Pests\", explain the mechanism behind this objective: Recognize root-associated aphids and other soil-dwelling invertebrates on hemp or cannabis by sampling the root/media zone, distinguish them from canopy aphids and non-pest soil organisms, and separate pest evidence from root-disease diagnosis. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Root aphids must form obvious colonies on leaves before they can affect cannabis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect roots, crowns, drainage zones, media interfaces, and container edges when unexplained decline occurs even if foliage scouting is clean. Build a verification plan using the lesson's record set (Root-zone organisms, Root condition, Aboveground clues). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-294-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize root-associated aphids and other soil-dwelling invertebrates on hemp or cannabis by sampling the root/media zone, distinguish them from canopy aphids and non-pest soil organisms, and separate pest evidence from root-disease diagnosis.",
+            "Use the lesson mechanism or workflow: Rice root aphid is directly documented as a common root-associated insect of indoor-grown Cannabis sativa in the United States and Canada. Published observations report colonies across soil, coir, rockwool, and aeroponic systems, making the plant rather than one substrate type the key host association.",
+            "Select a discriminating observation or measurement: Root-zone organisms: Record aphids or other invertebrates per defined root/media sample, life stage, location, magnification, and identification confidence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-294-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Root aphids must form obvious colonies on leaves before they can affect cannabis: Belowground colonies can occur without conspicuous aboveground colonies.",
+            "Correct it using controlled lesson science: Most rice root aphids on cannabis occur at roots and the stem base. Winged females can emerge from the media and may become trapped on sticky plant hairs or monitoring cards; those winged adults can be the first visible clue to a largely hidden root-zone colony.",
+            "Apply the stated transfer limit: Rice root aphid is directly documented on indoor Cannabis, but quantitative crop-loss relationships and universal action thresholds remain limited. Evidence for other soil-dwelling pests varies widely by taxon and production system, so organisms should be identified individually rather than grouped into a single root-pest diagnosis.",
+            "Name a measurement that could distinguish the explanations: Root condition: Record root color, branching, lesions, sloughing, odor, crown condition, and matched unaffected roots."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-294-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect roots, crowns, drainage zones, media interfaces, and container edges when unexplained decline occurs even if foliage scouting is clean.",
+            "Record a baseline and the intervention with the same method: Root-zone organisms: Record aphids or other invertebrates per defined root/media sample, life stage, location, magnification, and identification confidence. | Root condition: Record root color, branching, lesions, sloughing, odor, crown condition, and matched unaffected roots. | Aboveground clues: Record alates, sticky-card captures, trapped insects on leaves, wilting, chlorosis, stunting, and temporal relationship to root findings.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Rice root aphid is directly documented on indoor Cannabis, but quantitative crop-loss relationships and universal action thresholds remain limited. Evidence for other soil-dwelling pests varies widely by taxon and production system, so organisms should be identified individually rather than grouped into a single root-pest diagnosis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cranshaw & Wainwright-Evans (2020), Cannabis sativa as a Host of Rice Root Aphid in North America, Journal of Integrated Pest Management 11(1):15. Direct Cannabis host, production-system, root-location, and alate-dispersal evidence. https://academic.oup.com/jipm/article/11/1/15/5873259",
+        "Ong et al. (2025), Rice root aphids and cannabis aphids are parasitised by Aphelinus varipes, The Canadian Entomologist 157:e39. Confirms rice root aphid in commercial cannabis biological-control context. https://www.cambridge.org/core/journals/canadian-entomologist/article/rice-root-aphids-rhopalosiphum-rufiabdominale-and-cannabis-aphids-phorodon-cannabis-hemiptera-aphididae-are-parasitised-by-aphelinus-varipes-hymenoptera-aphelinidae/021F39B65C66F7CAE01D2DC9D3824B44",
+        "Florida Department of Agriculture and Consumer Services, Arthropods on Hemp circular. Distinguishes documented pests, predators, decomposers, and incidental arthropods recovered from hemp systems. https://ccmedia.fdacs.gov/content/download/114776/file/FDACS-P-02203_2023-11%28Arthropods-on-Hemp-Circular%29.pdf"
+      ],
+      "evidenceLimits": [
+        "Rice root aphid is directly documented on indoor Cannabis, but quantitative crop-loss relationships and universal action thresholds remain limited. Evidence for other soil-dwelling pests varies widely by taxon and production system, so organisms should be identified individually rather than grouped into a single root-pest diagnosis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-294-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-294-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-294-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-295",
+      "title": "Slugs, Snails, and Outdoor Seedling Injury",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-295.json",
+      "prompts": [
+        "For \"Slugs, Snails, and Outdoor Seedling Injury\", explain the mechanism behind this objective: Recognize slug and snail feeding as one cause of outdoor seedling injury by combining chewing pattern, slime trails, shelter/moisture conditions, and direct nocturnal evidence while separating mollusk injury from caterpillars, earwigs, beetles, damping-off, and mechanical damage. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Any irregular hole in a seedling proves slug or snail feeding\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect outdoor seedlings and transplant zones after wet periods, especially near residue, mulch, boards, stones, weeds, and other shelter. Build a verification plan using the lesson's record set (Injury pattern, Mollusk evidence, Environmental context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-295-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize slug and snail feeding as one cause of outdoor seedling injury by combining chewing pattern, slime trails, shelter/moisture conditions, and direct nocturnal evidence while separating mollusk injury from caterpillars, earwigs, beetles, damping-off, and mechanical damage.",
+            "Use the lesson mechanism or workflow: Slugs and snails are moisture-associated terrestrial gastropods that feed on a broad range of plants. Young seedlings are particularly vulnerable because irregular chewing can remove a large fraction of their photosynthetic or stem tissue before the plant has substantial reserves.",
+            "Select a discriminating observation or measurement: Injury pattern: Record irregular holes, edge feeding, severed/collapsed seedlings, affected tissue, plant age, and progression.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-295-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Any irregular hole in a seedling proves slug or snail feeding: Irregular holes can result from several types of feeding or physical injury.",
+            "Correct it using controlled lesson science: Typical injury includes irregular holes or missing tissue with relatively smooth chewed edges. Shiny mucus trails near plants, containers, residue, or soil surfaces provide useful supporting evidence but should be paired with direct organism observations where possible.",
+            "Apply the stated transfer limit: General slug/snail feeding and seedling vulnerability are well established across horticultural crops, but cannabis-specific abundance thresholds and management trials are limited. This lesson therefore uses cross-crop diagnostic mechanisms explicitly and does not claim a Cannabis-specific treatment threshold.",
+            "Name a measurement that could distinguish the explanations: Mollusk evidence: Record live slugs/snails, slime trails, eggs if found, size, time of observation, and nearby shelter sites."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-295-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect outdoor seedlings and transplant zones after wet periods, especially near residue, mulch, boards, stones, weeds, and other shelter.",
+            "Record a baseline and the intervention with the same method: Injury pattern: Record irregular holes, edge feeding, severed/collapsed seedlings, affected tissue, plant age, and progression. | Mollusk evidence: Record live slugs/snails, slime trails, eggs if found, size, time of observation, and nearby shelter sites. | Environmental context: Record rainfall/irrigation, surface moisture, mulch/residue, shade, temperature, and shelter distribution.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: General slug/snail feeding and seedling vulnerability are well established across horticultural crops, but cannabis-specific abundance thresholds and management trials are limited. This lesson therefore uses cross-crop diagnostic mechanisms explicitly and does not claim a Cannabis-specific treatment threshold."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Utah State University Extension, Slugs and Snails. Documents moisture association, irregular smooth-edged chewing, slime trails, shelter, and high vulnerability of new seedlings. https://extension.usu.edu/vegetableguide/leafy-greens/slugs-snails",
+        "Panthi et al. (2024), Arthropod and mollusk pests of hemp, Cannabis sativa, and their indoor management plan in Florida. Establishes mollusks within the broader hemp pest diagnostic framework and emphasizes differential diagnosis among chewing injuries. https://academic.oup.com/jipm/article/15/1/1/7499162",
+        "Controlled Master Content Map v1.0 fixes THC-ENC-295 as Slugs, Snails, and Outdoor Seedling Injury; cross-crop evidence is explicitly bounded where Cannabis-specific data are sparse."
+      ],
+      "evidenceLimits": [
+        "General slug/snail feeding and seedling vulnerability are well established across horticultural crops, but cannabis-specific abundance thresholds and management trials are limited. This lesson therefore uses cross-crop diagnostic mechanisms explicitly and does not claim a Cannabis-specific treatment threshold."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-295-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-295-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-295-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-296",
+      "title": "Ants, Wasps, and Secondary Pest Indicators",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-296.json",
+      "prompts": [
+        "For \"Ants, Wasps, and Secondary Pest Indicators\", explain the mechanism behind this objective: Interpret ants, wasps, and other conspicuous insects in hemp or cannabis as possible pests, natural enemies, scavengers, or indirect indicators, and confirm their ecological role before assigning damage or control significance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every ant on a cannabis plant is feeding on the plant\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When ants are abundant, inspect plants for honeydew, aphids, whiteflies, scales, crown injury, nesting sites, and food sources before deciding whether ants are a pest or an indicator. Build a verification plan using the lesson's record set (Organism identity, Associated pests, Plant injury). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-296-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret ants, wasps, and other conspicuous insects in hemp or cannabis as possible pests, natural enemies, scavengers, or indirect indicators, and confirm their ecological role before assigning damage or control significance.",
+            "Use the lesson mechanism or workflow: Ants and wasps are ecologically diverse, so their presence in a hemp or cannabis crop does not have one meaning. Some ants may directly damage plant crowns or seeds, some are attracted to honeydew-producing pests, and many wasps are predators or parasitoids that contribute to biological control.",
+            "Select a discriminating observation or measurement: Organism identity: Record ant/wasp taxon when possible, morphology, magnification, behavior, and identification confidence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-296-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every ant on a cannabis plant is feeding on the plant: Ants may be present for reasons unrelated to consumption of living plant tissue.",
+            "Correct it using controlled lesson science: Pavement ants have been documented damaging hemp at the crown in Utah extension observations. This is species- and context-specific evidence and should not be generalized to every ant found on a plant.",
+            "Apply the stated transfer limit: Hemp-specific evidence exists for pavement-ant injury and for aphid-associated natural enemies, but the broader ecological roles of ants and wasps vary by species and system. General natural-enemy biology is appropriate for interpretation while species-level crop significance requires direct identification and observation.",
+            "Name a measurement that could distinguish the explanations: Associated pests: Record honeydew, aphids, whiteflies, scales, caterpillars, parasitoid mummies, prey capture, and other associations."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-296-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When ants are abundant, inspect plants for honeydew, aphids, whiteflies, scales, crown injury, nesting sites, and food sources before deciding whether ants are a pest or an indicator.",
+            "Record a baseline and the intervention with the same method: Organism identity: Record ant/wasp taxon when possible, morphology, magnification, behavior, and identification confidence. | Associated pests: Record honeydew, aphids, whiteflies, scales, caterpillars, parasitoid mummies, prey capture, and other associations. | Plant injury: Record direct crown, root, leaf, seed, or flower injury separately from mere organism presence.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Hemp-specific evidence exists for pavement-ant injury and for aphid-associated natural enemies, but the broader ecological roles of ants and wasps vary by species and system. General natural-enemy biology is appropriate for interpretation while species-level crop significance requires direct identification and observation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Utah State University Extension, Pavement Ants — Hemp. Documents Tetramorium caespitum crown feeding and associated hemp injury in a regional context. https://extension.usu.edu/planthealth/ipm/notes_ag/hemp-pavement-ants",
+        "NC State Extension, Cannabis Aphid in Industrial Hemp. Notes aphid honeydew can attract ants and documents parasitoid wasps and predators as aphid natural enemies. https://content.ces.ncsu.edu/cannabis-aphid-in-industrial-hemp",
+        "Colorado State University, Pest Management of Hemp in Enclosed Production — Cannabis Aphid. Warns that winged aphids can be confused with fungus gnats and tiny aphid parasitoid wasps on sticky traps. https://webdoc.agsci.colostate.edu/hempinsects/PDFs/Cannabis%20Aphid%20Management_.pdf",
+        "Missouri Extension, Biological control: Natural enemies can help manage pests (2026). Current extension overview of predators and parasitoids in IPM. https://extension.missouri.edu/news/biological-control-natural-enemies-can-help-manage-pests"
+      ],
+      "evidenceLimits": [
+        "Hemp-specific evidence exists for pavement-ant injury and for aphid-associated natural enemies, but the broader ecological roles of ants and wasps vary by species and system. General natural-enemy biology is appropriate for interpretation while species-level crop significance requires direct identification and observation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-296-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-296-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-296-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-297",
+      "title": "Sticky Cards, Tap Tests, and Leaf Sampling",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-297.json",
+      "prompts": [
+        "For \"Sticky Cards, Tap Tests, and Leaf Sampling\", explain the mechanism behind this objective: Use complementary pest-monitoring methods correctly by defining what sticky cards, tap or beat samples, direct leaf inspection, and root/media samples can and cannot measure, and standardize observations so trends are comparable over time. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Sticky cards measure the total pest population in a crop\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Choose the sampling method based on the pest's biology and the life stage you need to detect rather than using one favorite method for every problem. Build a verification plan using the lesson's record set (Sticky cards, Tap/beat samples, Direct leaf/flower inspection). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-297-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use complementary pest-monitoring methods correctly by defining what sticky cards, tap or beat samples, direct leaf inspection, and root/media samples can and cannot measure, and standardize observations so trends are comparable over time.",
+            "Use the lesson mechanism or workflow: No single scouting method measures every pest or life stage. Sticky cards are useful for flying adults such as whiteflies, fungus gnats, shore flies, thrips, and winged aphids, while spider mites, russet mites, eggs, attached whitefly nymphs, and root aphids require direct tissue or root-zone sampling.",
+            "Select a discriminating observation or measurement: Sticky cards: Record card color/size, exact placement, canopy height, exposure dates, pest counts by taxon, beneficial/unknown captures, and card replacement interval.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-297-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Sticky cards measure the total pest population in a crop: Capture counts reflect the interaction between organism behavior and the observation method rather than a complete population census.",
+            "Correct it using controlled lesson science: Tap or beat sampling can dislodge mobile aphids, thrips, mites, beetles, leafhoppers, and small predators, but results depend on how much plant tissue is struck, the force used, the surface beneath the plant, and the time of day. A method becomes useful for trend analysis only when it is repeated consistently.",
+            "Apply the stated transfer limit: Greenhouse and hemp extension literature strongly supports multimethod scouting, but sampling efficiency differs among species, life stages, canopy structures, and environments. Monitoring methods should therefore be calibrated to the local system and used for consistent trend detection rather than treated as direct whole-crop population censuses.",
+            "Name a measurement that could distinguish the explanations: Tap/beat samples: Record plant tissue sampled, number of taps/shakes, collection surface, organisms counted, life stages, plant count, and time/date."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-297-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Choose the sampling method based on the pest's biology and the life stage you need to detect rather than using one favorite method for every problem.",
+            "Record a baseline and the intervention with the same method: Sticky cards: Record card color/size, exact placement, canopy height, exposure dates, pest counts by taxon, beneficial/unknown captures, and card replacement interval. | Tap/beat samples: Record plant tissue sampled, number of taps/shakes, collection surface, organisms counted, life stages, plant count, and time/date. | Direct leaf/flower inspection: Record number of leaves/flowers, canopy position, upper/lower surface, magnification, organisms, eggs, and injury signs.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Greenhouse and hemp extension literature strongly supports multimethod scouting, but sampling efficiency differs among species, life stages, canopy structures, and environments. Monitoring methods should therefore be calibrated to the local system and used for consistent trend detection rather than treated as direct whole-crop population censuses."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Missouri Extension, Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. Recommends colored sticky cards, visual inspection, life-stage recording, and routine scouting. https://extension.missouri.edu/publications/ipm1026",
+        "UConn IPM Greenhouse Publications. Current greenhouse scouting resources include sticky-card count forms, monitoring forms, and IPM scouting/decision resources. https://ipm.cahnr.uconn.edu/greenhouse-publications/",
+        "Colorado State University Agricultural Biology, Cannabis Aphid. Recommends shaking plants over trays or containers, direct leaf inspection, preserved specimens, and yellow sticky traps for winged adults. https://agsci.colostate.edu/agbio/ipm-pests/cannabis-aphid/",
+        "UC Statewide IPM, Establishing Action Thresholds. Defines quantitative monitoring examples including pests per trap, percent plants infested, and beat/shake samples. https://ipm.ucanr.edu/agriculture/floriculture-and-ornamental-nurseries/establishing-treatment-thresholds/"
+      ],
+      "evidenceLimits": [
+        "Greenhouse and hemp extension literature strongly supports multimethod scouting, but sampling efficiency differs among species, life stages, canopy structures, and environments. Monitoring methods should therefore be calibrated to the local system and used for consistent trend detection rather than treated as direct whole-crop population censuses."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-297-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-297-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-297-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-298",
+      "title": "Action Thresholds and Crop-Value Context",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-298.json",
+      "prompts": [
+        "For \"Action Thresholds and Crop-Value Context\", explain the mechanism behind this objective: Use action thresholds as evidence-based decision tools rather than universal pest numbers by linking monitoring data to crop stage, market, injury tolerance, pest biology, natural enemies, and local historical outcomes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The first pest found automatically means treatment is required\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use the same monitoring method and sampling effort when comparing a population to a locally defined threshold. Build a verification plan using the lesson's record set (Threshold metric, Crop context, Population context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-298-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use action thresholds as evidence-based decision tools rather than universal pest numbers by linking monitoring data to crop stage, market, injury tolerance, pest biology, natural enemies, and local historical outcomes.",
+            "Use the lesson mechanism or workflow: An action threshold is not simply the first detection of a pest. It links a measured pest or injury level to the point at which intervention is justified by the expected consequences of allowing the population to continue.",
+            "Select a discriminating observation or measurement: Threshold metric: Define pests per trap/week, pests per leaf, percent plants infested, damaged tissue percentage, beat-sample count, or other exact metric.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-298-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The first pest found automatically means treatment is required: Occurrence alone does not establish that the costs or consequences of intervention are justified.",
+            "Correct it using controlled lesson science: Thresholds are context-dependent. UC IPM recommends developing numerical thresholds from consistent monitoring and comparing crop acceptability, management history, and price received. The same trap count can have different significance in early propagation, vegetative biomass production, flowering material, or a low-value border plant.",
+            "Apply the stated transfer limit: General IPM threshold theory is well established, but Cannabis/hemp-specific economic injury relationships remain incomplete for many pests and production goals. Local thresholds can be useful when built from standardized records, but they should be identified as local decision rules rather than universal biological constants.",
+            "Name a measurement that could distinguish the explanations: Crop context: Record crop stage, production goal, market/quality requirement, affected tissue, plant value, and time remaining in the crop cycle."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-298-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use the same monitoring method and sampling effort when comparing a population to a locally defined threshold.",
+            "Record a baseline and the intervention with the same method: Threshold metric: Define pests per trap/week, pests per leaf, percent plants infested, damaged tissue percentage, beat-sample count, or other exact metric. | Crop context: Record crop stage, production goal, market/quality requirement, affected tissue, plant value, and time remaining in the crop cycle. | Population context: Record trend direction, pest life stages, hotspot distribution, natural enemies, and environmental conditions favoring increase or decline.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: General IPM threshold theory is well established, but Cannabis/hemp-specific economic injury relationships remain incomplete for many pests and production goals. Local thresholds can be useful when built from standardized records, but they should be identified as local decision rules rather than universal biological constants."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "UC Statewide IPM Program, Establishing Action Thresholds. Recommends quantitative thresholds based on consistent monitoring, crop acceptability, records, market conditions, and locally appropriate adjustment. https://ipm.ucanr.edu/agriculture/floriculture-and-ornamental-nurseries/establishing-treatment-thresholds/",
+        "Missouri Extension, Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. Connects routine scouting and population monitoring to action when pests can cause plant damage. https://extension.missouri.edu/publications/ipm1026",
+        "Utah State University Extension hemp pest guides and NC State hemp pest publications document absent or incomplete hemp-specific thresholds for multiple pests, supporting explicit uncertainty rather than borrowed universal numbers. https://extension.usu.edu/planthealth/ipm/notes_ag/faf-list-hemp and https://content.ces.ncsu.edu/twospotted-spider-mite-in-industrial-hemp"
+      ],
+      "evidenceLimits": [
+        "General IPM threshold theory is well established, but Cannabis/hemp-specific economic injury relationships remain incomplete for many pests and production goals. Local thresholds can be useful when built from standardized records, but they should be identified as local decision rules rather than universal biological constants."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-298-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-298-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-298-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-299",
+      "title": "Biological Control Compatibility",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-299.json",
+      "prompts": [
+        "For \"Biological Control Compatibility\", explain the mechanism behind this objective: Evaluate whether pest-management actions, prior residues, environmental conditions, and scouting tools are compatible with predators, parasitoids, and microbial biological-control agents without assuming that any product or beneficial organism is universally compatible. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A pesticide labeled 'biological' is automatically safe for every beneficial organism\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Identify the pest and beneficial species before designing a biological-control program; many agents are host- or stage-specific. Build a verification plan using the lesson's record set (Beneficial organism, Pesticide/residue history, Establishment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-299-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate whether pest-management actions, prior residues, environmental conditions, and scouting tools are compatible with predators, parasitoids, and microbial biological-control agents without assuming that any product or beneficial organism is universally compatible.",
+            "Use the lesson mechanism or workflow: Biological control succeeds only when the natural enemy is matched to the target pest and life stage and can survive the production environment. Predatory mites, parasitoid wasps, and generalist predators differ in prey range, temperature/humidity performance, establishment, and sensitivity to residues.",
+            "Select a discriminating observation or measurement: Beneficial organism: Record species or functional group, release or natural-occurrence date, target pest/life stage, lot/source if purchased, and expected environmental range.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-299-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A pesticide labeled 'biological' is automatically safe for every beneficial organism: Biological origin does not establish the absence of adverse effects on nontarget organisms.",
+            "Correct it using controlled lesson science: Pesticide compatibility is not a simple product-wide yes/no property. UConn Extension emphasizes that direct toxicity, persistent residues, loss of prey, repellency, impaired reproduction, altered sex ratio, reduced emergence, and shortened longevity can all disrupt beneficial organisms.",
+            "Apply the stated transfer limit: Greenhouse biological-control compatibility is well studied, but effects are species-, formulation-, rate-, residue-, environment-, and application-specific. Compatibility statements should therefore be tied to current authoritative information and should not be generalized into permanent product recommendations for cannabis.",
+            "Name a measurement that could distinguish the explanations: Pesticide/residue history: Record active ingredient/product if known, application date, method, treated area, incoming plant history, and residual-compatibility source consulted."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-299-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Identify the pest and beneficial species before designing a biological-control program; many agents are host- or stage-specific.",
+            "Record a baseline and the intervention with the same method: Beneficial organism: Record species or functional group, release or natural-occurrence date, target pest/life stage, lot/source if purchased, and expected environmental range. | Pesticide/residue history: Record active ingredient/product if known, application date, method, treated area, incoming plant history, and residual-compatibility source consulted. | Establishment: Record beneficial adults/immatures, parasitoid mummies, predation signs, prey abundance, and repeated observations over time.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Greenhouse biological-control compatibility is well studied, but effects are species-, formulation-, rate-, residue-, environment-, and application-specific. Compatibility statements should therefore be tied to current authoritative information and should not be generalized into permanent product recommendations for cannabis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "UConn Extension, Starting a Biological Control Program for Greenhouse Insect and Mite Pests, revised July 2024. Covers target matching, residue history, environmental planning, and compatibility review. https://ipm.cahnr.uconn.edu/ipm-starting-a-biological-control-program-for-greenhouse-insect-and-mite-pests/",
+        "UConn Extension, Some Factors Concerning Pesticide Compatibility with Biological Control Agents, latest revision 2024. Details direct and sublethal effects, residues, prey loss, and species-specific compatibility. https://ipm.cahnr.uconn.edu/ipm-some-factors-concerning-pesticide-compatibility-with-biological-control-agents/",
+        "Penn State Extension, Planning for Biological Control in Greenhouses (2026). Current guidance on matching natural enemies to pests/life stages, environmental performance, monitoring, and selective compatibility. https://extension.psu.edu/planning-for-biological-control-in-greenhouses",
+        "UC Statewide IPM, Biological Control and Natural Enemies of Invertebrates. Supports conserving natural enemies and recognizing pesticide-driven secondary pest outbreaks. https://ipm.ucanr.edu/home-and-landscape/biological-control-and-natural-enemies-of-invertebrates/"
+      ],
+      "evidenceLimits": [
+        "Greenhouse biological-control compatibility is well studied, but effects are species-, formulation-, rate-, residue-, environment-, and application-specific. Compatibility statements should therefore be tied to current authoritative information and should not be generalized into permanent product recommendations for cannabis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-299-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-299-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-299-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-300",
+      "title": "Pest Records, Mapping, and Trend Analysis",
+      "canonicalFile": "content/encyclopedia/volume-15/lessons/thc-enc-300.json",
+      "prompts": [
+        "For \"Pest Records, Mapping, and Trend Analysis\", explain the mechanism behind this objective: Turn scouting observations into comparable records, spatial maps, and time-series trends that distinguish hotspots, spread, treatment response, and sampling artifacts while preserving uncertainty and diagnostic traceability. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A pest list without dates and locations is enough for trend analysis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use stable location names or IDs for rooms, benches, rows, zones, mother plants, propagation lots, and field sectors so observations can be mapped consistently. Build a verification plan using the lesson's record set (Observation metadata, Pest data, Natural enemies). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-300-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Turn scouting observations into comparable records, spatial maps, and time-series trends that distinguish hotspots, spread, treatment response, and sampling artifacts while preserving uncertainty and diagnostic traceability.",
+            "Use the lesson mechanism or workflow: Pest records are useful only when observations can be compared. A count without date, location, sampling method, effort, and crop stage cannot reliably show whether a population increased or whether the observer simply sampled differently.",
+            "Select a discriminating observation or measurement: Observation metadata: Record date/time, observer, crop stage, cultivar/lot where relevant, exact location, sampling method, effort, and magnification.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-300-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A pest list without dates and locations is enough for trend analysis: Temporal and spatial identifiers are necessary to interpret changes in occurrence across repeated observations.",
+            "Correct it using controlled lesson science: Spatial mapping helps distinguish introduction points, propagation-lot problems, doorway or vent associations, irrigation/moisture hotspots, field-edge pressure, and spread through handling or plant movement. It also supports targeted resampling of the same locations.",
+            "Apply the stated transfer limit: Recordkeeping and spatial/time-series principles are broadly transferable from greenhouse IPM, but specific sampling frequencies, thresholds, and mapping resolution should be adapted to pest biology, facility or field layout, crop stage, and production goals. Records improve inference but do not replace specimen identification or diagnostic testing.",
+            "Name a measurement that could distinguish the explanations: Pest data: Record taxon, life stage, count or defined ordinal score, injury, specimen/photo reference, and identification confidence."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-300-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use stable location names or IDs for rooms, benches, rows, zones, mother plants, propagation lots, and field sectors so observations can be mapped consistently.",
+            "Record a baseline and the intervention with the same method: Observation metadata: Record date/time, observer, crop stage, cultivar/lot where relevant, exact location, sampling method, effort, and magnification. | Pest data: Record taxon, life stage, count or defined ordinal score, injury, specimen/photo reference, and identification confidence. | Natural enemies: Record predators, parasitoids, mummies, beneficial releases, and establishment observations separately from pest counts.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Recordkeeping and spatial/time-series principles are broadly transferable from greenhouse IPM, but specific sampling frequencies, thresholds, and mapping resolution should be adapted to pest biology, facility or field layout, crop stage, and production goals. Records improve inference but do not replace specimen identification or diagnostic testing."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Missouri Extension, Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. Recommends routine scouting and recording pest abundance and life stages using sticky cards and visual inspection. https://extension.missouri.edu/publications/ipm1026",
+        "UConn IPM Greenhouse Publications. Provides greenhouse sticky-card count forms, scouting summary reports, monitoring forms, and scouting/decision resources. https://ipm.cahnr.uconn.edu/greenhouse-publications/",
+        "UC Statewide IPM, Establishing Action Thresholds. Explicitly connects systematic monitoring and good records with crop acceptability, management actions, market outcome, and development of locally appropriate thresholds. https://ipm.ucanr.edu/agriculture/floriculture-and-ornamental-nurseries/establishing-treatment-thresholds/",
+        "Missouri Extension, Insect Pests of Industrial Hemp in Missouri. Current hemp IPM guidance includes monitoring tools, recordkeeping of pest populations and crop stages, thresholds, and conservation of beneficials. https://extension.missouri.edu/publications/mx83"
+      ],
+      "evidenceLimits": [
+        "Recordkeeping and spatial/time-series principles are broadly transferable from greenhouse IPM, but specific sampling frequencies, thresholds, and mapping resolution should be adapted to pest biology, facility or field layout, crop stage, and production goals. Records improve inference but do not replace specimen identification or diagnostic testing."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-300-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-300-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-300-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}
