@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,mkdtemp,cp,writeFile,rm} from 'node:fs/promises';
+import {readFile,mkdtemp,cp,writeFile,rm,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {loadDirectoryPresentation,renderDirectorySection,renderDirectoryGrid,renderDirectoryHeader,directoryCSS} from '../lib/directory-presentation.mjs';
+import {loadDirectoryPresentation,renderDirectorySection,renderDirectoryGrid,renderDirectoryHeader,directoryCSS,rebaseWordPressDirectoryArtwork} from '../lib/directory-presentation.mjs';
 const registry=JSON.parse(await readFile(new URL('../../data/public-navigation.json',import.meta.url),'utf8'));
 test('home has six distinct public destinations and no commerce',()=>{
  const tiles=registry.directoryPresentation.home;
@@ -82,3 +82,28 @@ test('missing or malformed staged artwork fails closed instead of silently dropp
   assert.match(directoryCSS, /@media\(min-width:360px\) and \(max-width:700px\)\{[^{}]+\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(directoryCSS, /overflow-wrap:anywhere/);
  });
+
+test('WordPress directory media reuses exact canonical art while static routes retain their asset paths', async () => {
+ const {directory, artwork} = await loadDirectoryPresentation();
+ const tiles = [...directory.home,...directory.thcLab.groups.flatMap(g=>g.tiles),...directory.community.tiles];
+ const staticHtml = renderDirectoryGrid(tiles,artwork);
+ const wordpressHtml = await rebaseWordPressDirectoryArtwork(staticHtml);
+ assert.match(staticHtml, /src="\/directory-artwork\//);
+ assert.doesNotMatch(wordpressHtml, /src="\/directory-artwork\//);
+ assert.equal((wordpressHtml.match(/src="\/wp-content\/uploads\//g)||[]).length, tiles.filter(t=>t.artwork).length);
+ assert.deepEqual([...wordpressHtml.matchAll(/href="([^"]+)"/g)].map(m=>m[1]), [...staticHtml.matchAll(/href="([^"]+)"/g)].map(m=>m[1]));
+ assert.equal(await rebaseWordPressDirectoryArtwork(wordpressHtml), wordpressHtml);
+ await assert.rejects(rebaseWordPressDirectoryArtwork('<img src="/directory-artwork/missing.webp">'), /Missing or invalid WordPress directory media/);
+});
+
+test('WordPress mapping rejects differences between uploaded and canonical artwork', async () => {
+ const root=await mkdtemp(join(tmpdir(),'dtf-wp-artwork-test-'));
+ try {
+  await mkdir(join(root,'data'),{recursive:true});
+  await cp(new URL('../../data/directory-wordpress-media.json',import.meta.url),join(root,'data/directory-wordpress-media.json'));
+  await cp(new URL('../../site/public-route-patch/directory-artwork/',import.meta.url),join(root,'site/public-route-patch/directory-artwork'),{recursive:true});
+  const file=join(root,'site/public-route-patch/directory-artwork/academy.webp');
+  await writeFile(file,'incorrect image');
+  await assert.rejects(rebaseWordPressDirectoryArtwork('<img src="/directory-artwork/academy.webp">',{root}), /does not match canonical artwork/);
+ } finally { await rm(root,{recursive:true,force:true}); }
+});

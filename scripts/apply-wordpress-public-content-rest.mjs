@@ -1,4 +1,4 @@
-import {loadDirectoryPresentation,renderDirectorySection} from './lib/directory-presentation.mjs';
+import {loadDirectoryPresentation,renderDirectorySection,rebaseWordPressDirectoryArtwork} from './lib/directory-presentation.mjs';
 import dns from 'node:dns';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -257,6 +257,7 @@ for (const [slug, title] of pageDefinitions) {
   const sourcePath = join(contentDir, `${slug}.html`);
   let content = await readFile(sourcePath, 'utf8');
   if (slug === 'community') content = renderDirectorySection(content, 'community', presentation);
+  content = await rebaseWordPressDirectoryArtwork(content);
   if (!content.trim()) throw new Error(`Missing or empty content file: ${sourcePath}`);
   for (const phrase of forbiddenPhrases) {
     if (content.toLowerCase().includes(phrase.toLowerCase())) {
