@@ -110,7 +110,7 @@ jobs:
           NODE
           )"
           [[ "$actual" == "$expected" ]] || { echo "Unexpected Learn V6 nav: $actual" >&2; exit 1; }
-                    echo 'outcome=success' >> "$GITHUB_OUTPUT"
+          echo 'outcome=success' >> "$GITHUB_OUTPUT"
       - name: Publish V3 Learn finalization summary
         if: always()
         shell: bash

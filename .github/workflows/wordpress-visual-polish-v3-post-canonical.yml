@@ -94,7 +94,7 @@ jobs:
           NODE
           )"
           [[ "$actual" == "$expected" ]] || { echo "Unexpected Home V6 nav: $actual" >&2; exit 1; }
-                - name: Upload V3 rollback package
+      - name: Upload V3 rollback package
         if: always()
         uses: actions/upload-artifact@v4
         with:
