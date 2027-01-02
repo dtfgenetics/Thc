@@ -16,7 +16,7 @@ The current controlled catalog contains **24 public-route games**. A public rout
 4. **Grow Room Confessions** — `grower-conversations` — /games/grower-conversations/ — `public-unverified`
 5. **Grow Room Defense** — `grow-room-defense` — /games/grow-room-defense/ — `public-unverified`
 6. **Harvest Hustle** — `harvest-hustle` — /games/harvest-hustle/ — `public-unverified`
-7. **High IQ — Test Higher Cognition** — `high-iq` — /games/high-iq/ — `public-unverified`
+7. **High IQ — Test Higher Cognition** — `high-iq` — /games/high-iq/ — `public-verified`
 8. **High Land: The Sweet Escape** — `high-land` — /games/high-land/ — `public-unverified`
 9. **High Life: From Bagseed to Legacy** — `high-life` — /games/high-life/ — `public-unverified`
 10. **High Lines** — `high-lines` — /games/high-lines/ — `public-unverified`
