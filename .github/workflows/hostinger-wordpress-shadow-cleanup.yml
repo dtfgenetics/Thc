@@ -20,7 +20,7 @@ permissions:
 # conflicted with the approved-visual-only policy. Both cleanup entry points now
 # use the same proven, token-protected WordPress bridge and serialization lock.
 concurrency:
-  group: dtf-wordpress-temporary-code-snippets-bridge
+  group: dtfseeds-wordpress-route-repair
   cancel-in-progress: false
 
 jobs:

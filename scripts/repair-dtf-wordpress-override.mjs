@@ -112,7 +112,11 @@ async function flushHostingerCache() {
       await sleep(attempt * 2500);
     }
   }
-  throw last || new Error('Hostinger cache purge failed.');
+  // Optional: the disable/restore endpoints already call wp_cache_flush() and
+  // litespeed_purge_all, and the affected routes are served uncached by PHP.
+  // A missing or failing Hostinger MCP purge tool must not fail or roll back the repair.
+  console.warn(`Hostinger LiteSpeed cache purge unavailable; continuing with warning only: ${last?.message || 'unknown error'}`);
+  return false;
 }
 
 let plugin = await queryPlugin();
@@ -252,10 +256,16 @@ async function ensureSnippetBridge() {
 
 function contains(text, value) { return String(text).toLowerCase().includes(value.toLowerCase()); }
 
+// Stable post-repair signals. The legacy MU renderer prints a bare <body> and loads
+// /assets/dtf-home/; WordPress theme output carries the theme body class.
+const themeBodyClass = /<body\b[^>]*\bwp-theme-hostinger-ai-theme\b/i;
+const legacyAssetPath = '/assets/dtf-home/';
+function markerList(value) { return Array.isArray(value) ? value : [value]; }
+
 async function verifyWordPressOrigin() {
   const checks = [
-    [`/index.php?dtf_origin_check=${encodeURIComponent(token)}`, 'Genetics, cultivation education, practical tools, and original cannabis games.', 'THC Grow Doc, genetics, cultivation education, and games in one home.'],
-    [`/index.php?pagename=learn&dtf_origin_check=${encodeURIComponent(token)}`, 'Understand the plant. Build the environment. Make better decisions.', 'Grow education belongs in a clean, readable library.'],
+    [`/index.php?dtf_origin_check=${encodeURIComponent(token)}`, ['<h1>DTF Seeds</h1>'], ['THC Grow Doc, genetics, cultivation education, and games in one home.']],
+    [`/index.php?pagename=learn&dtf_origin_check=${encodeURIComponent(token)}`, ['<h1>THC Lab</h1>', 'Learn the plant as one connected system.', 'Learn the plant as a connected system.'], ['Grow education belongs in a clean, readable library.']],
   ];
   for (const [path, currentMarker, oldMarker] of checks) {
     let ok = false;
@@ -264,7 +274,13 @@ async function verifyWordPressOrigin() {
       try {
         const r = await wpRequest(`${path}&attempt=${attempt}`, { headers: { 'Cache-Control': 'no-cache, no-store, max-age=0', Pragma: 'no-cache' } });
         excerpt = r.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 700);
-        if (r.ok && contains(r.text, currentMarker) && !contains(r.text, oldMarker)) { ok = true; break; }
+        const headingFound = markerList(currentMarker).some(marker => contains(r.text, marker));
+        const staleFound = markerList(oldMarker).some(marker => marker && contains(r.text, marker));
+        // Static suite routes (/games/, /tools/, /learn/atlas/) are not rendered by the
+        // WordPress theme, so the theme body class is required only on WordPress routes.
+        const staticSuiteRoute = /^\/(games|tools|learn\/atlas)\//.test(path);
+        const themeOk = staticSuiteRoute || themeBodyClass.test(r.text);
+        if (r.ok && headingFound && themeOk && !contains(r.text, legacyAssetPath) && !staleFound) { ok = true; break; }
       } catch {}
       await sleep(1800 + attempt * 700);
     }

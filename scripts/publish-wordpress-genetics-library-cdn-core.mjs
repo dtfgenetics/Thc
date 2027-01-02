@@ -140,6 +140,8 @@ function imageInfo(bytes) {
 
 async function getPage(slug, parentId = null) {
   const params = new URLSearchParams({ slug, context: 'edit', per_page: '20' });
+  // The Seeds root may be draft or private while still owning /seeds/.
+  if (slug === 'seeds' && !parentId) params.set('status', 'any');
   if (parentId) params.set('parent', String(parentId));
   const rows = await wpRequest(`/wp-json/wp/v2/pages?${params}`);
   if (!Array.isArray(rows)) throw new Error(`Unexpected WordPress page response for ${slug}`);
@@ -303,8 +305,25 @@ await writeFile(join(backupDir, 'cdn-preflight.json'), `${JSON.stringify({
   })))
 }, null, 2)}\n`);
 
-const seedsPage = await getPage('seeds');
-if (!seedsPage?.id) throw new Error('Canonical /seeds/ page was not found.');
+let seedsPage = await getPage('seeds');
+if (seedsPage && seedsPage.status === 'trash') seedsPage = null;
+if (!seedsPage?.id) {
+  const seedsSource = await readFile(join(process.cwd(), 'site/wordpress/pages/seeds.html'), 'utf8');
+  if (!/Seed sales are temporarily on hold\./i.test(seedsSource) || /href\s*=\s*["']\/(?:product|cart|checkout)(?:\/|\?|["'])/i.test(seedsSource)) {
+    throw new Error('Canonical /seeds/ page was not found and seeds.html is not an informational sales-hold page.');
+  }
+  if (!apply) {
+    console.warn('Canonical /seeds/ page was not found; dry run would create the informational sales-hold Seeds page.');
+    seedsPage = { id: null, slug: 'seeds', status: 'missing' };
+  } else {
+    seedsPage = await wpRequest('/wp-json/wp/v2/pages', {
+      method: 'POST',
+      body: JSON.stringify({ slug: 'seeds', title: 'Seeds / Genetics', content: seedsSource, status: 'publish' })
+    });
+    if (!seedsPage?.id || seedsPage?.slug !== 'seeds') throw new Error(`Created Seeds page did not keep the seeds slug (id=${seedsPage?.id}, slug=${seedsPage?.slug}).`);
+    console.log(`Created informational sales-hold Seeds page ${seedsPage.id}.`);
+  }
+}
 await writeFile(join(backupDir, 'seeds-before.json'), `${JSON.stringify(seedsPage, null, 2)}\n`);
 
 const prepared = [];
