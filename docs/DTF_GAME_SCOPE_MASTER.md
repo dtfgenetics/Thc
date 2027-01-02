@@ -8,37 +8,37 @@
 
 ## Public playable catalog
 
-The current controlled catalog contains **24 public-route games**. A public route is not the same as exact live verification; use each entry’s release state and verification evidence.
+The current controlled catalog contains **25 public-route games**. A public route is not the same as exact live verification; use each entry’s release state and verification evidence.
 
 1. **Bud or Bluff** — `bud-or-bluff` — /games/bud-or-bluff/ — `public-unverified`
 2. **Burn Buds** — `protect-the-plants` — /games/protect-the-plants/ — `public-unverified`
-3. **Grow Room Bingo / Bongwater Bingo** — `grow-room-bingo` — /games/grow-room-bingo/ — `public-unverified`
-4. **Grow Room Confessions** — `grower-conversations` — /games/grower-conversations/ — `public-unverified`
-5. **Grow Room Defense** — `grow-room-defense` — /games/grow-room-defense/ — `public-unverified`
-6. **Harvest Hustle** — `harvest-hustle` — /games/harvest-hustle/ — `public-unverified`
-7. **High IQ — Test Higher Cognition** — `high-iq` — /games/high-iq/ — `public-unverified`
-8. **High Land: The Sweet Escape** — `high-land` — /games/high-land/ — `public-unverified`
-9. **High Life: From Bagseed to Legacy** — `high-life` — /games/high-life/ — `public-unverified`
-10. **High Lines** — `high-lines` — /games/high-lines/ — `public-unverified`
-11. **Lost in the Terps** — `lost-in-the-terps` — /games/lost-in-the-terps/ — `public-unverified`
-12. **Mystery Strain** — `mystery-strain` — /games/mystery-strain/ — `public-unverified`
-13. **Pheno Draft** — `pheno-draft` — /games/pheno-draft/ — `public-unverified`
-14. **Pheno Hunter** — `pheno-hunter` — /games/pheno-hunter/ — `public-unverified`
-15. **PhenoQuest: The Living Seed Vault** — `phenoquest` — /games/phenoquest/ — `public-unverified`
-16. **Seed Man: Grow. Fight. Restore.** — `seed-man-platformer` — /games/seed-man-platformer/ — `public-unverified`
-17. **Spin the Strain** — `spin-the-strain` — /games/spin-the-strain/ — `public-unverified`
-18. **Strain Match** — `strain-match` — /games/strain-match/ — `public-unverified`
-19. **Strain Showdown** — `strain-showdown` — /games/strain-showdown/ — `public-unverified`
-20. **Terpocalypse: Grow Room From Hell** — `terpocalypse` — /games/terpocalypse/ — `public-unverified`
-21. **THC Daily Crossword** — `crossword` — /games/crossword/ — `public-unverified`
-22. **Trichome Trials** — `trichome-trials` — /games/trichome-trials/ — `public-unverified`
-23. **Weedopolis: Strain City Edition** — `weedopolis` — /games/weedopolis/ — `public-unverified`
-24. **Who Took It?** — `who-took-it` — /games/who-took-it/ — `public-unverified`
+3. **Ganjumanji: The Lost Grower's Temple** — `ganjumanji` — /games/ganjumanji/ — `public-unverified`
+4. **Grow Room Bingo / Bongwater Bingo** — `grow-room-bingo` — /games/grow-room-bingo/ — `public-unverified`
+5. **Grow Room Confessions** — `grower-conversations` — /games/grower-conversations/ — `public-unverified`
+6. **Grow Room Defense** — `grow-room-defense` — /games/grow-room-defense/ — `public-unverified`
+7. **Harvest Hustle** — `harvest-hustle` — /games/harvest-hustle/ — `public-unverified`
+8. **High IQ — Test Higher Cognition** — `high-iq` — /games/high-iq/ — `public-unverified`
+9. **High Land: The Sweet Escape** — `high-land` — /games/high-land/ — `public-unverified`
+10. **High Life: From Bagseed to Legacy** — `high-life` — /games/high-life/ — `public-unverified`
+11. **High Lines** — `high-lines` — /games/high-lines/ — `public-unverified`
+12. **Lost in the Terps** — `lost-in-the-terps` — /games/lost-in-the-terps/ — `public-unverified`
+13. **Mystery Strain** — `mystery-strain` — /games/mystery-strain/ — `public-unverified`
+14. **Pheno Draft** — `pheno-draft` — /games/pheno-draft/ — `public-unverified`
+15. **Pheno Hunter** — `pheno-hunter` — /games/pheno-hunter/ — `public-unverified`
+16. **PhenoQuest: The Living Seed Vault** — `phenoquest` — /games/phenoquest/ — `public-unverified`
+17. **Seed Man: Grow. Fight. Restore.** — `seed-man-platformer` — /games/seed-man-platformer/ — `public-unverified`
+18. **Spin the Strain** — `spin-the-strain` — /games/spin-the-strain/ — `public-unverified`
+19. **Strain Match** — `strain-match` — /games/strain-match/ — `public-unverified`
+20. **Strain Showdown** — `strain-showdown` — /games/strain-showdown/ — `public-unverified`
+21. **Terpocalypse: Grow Room From Hell** — `terpocalypse` — /games/terpocalypse/ — `public-unverified`
+22. **THC Daily Crossword** — `crossword` — /games/crossword/ — `public-unverified`
+23. **Trichome Trials** — `trichome-trials` — /games/trichome-trials/ — `public-unverified`
+24. **Weedopolis: Strain City Edition** — `weedopolis` — /games/weedopolis/ — `public-unverified`
+25. **Who Took It?** — `who-took-it` — /games/who-took-it/ — `public-unverified`
 
 ## Built prototype not yet promoted
 
 - **Chess & Checkers** — `packaged` — Publish /games/chess-checkers/ through the public-suite packager and verify the live route.
-- **Ganjumanji: The Lost Grower's Temple** — `packaged` — Publish the qualified package to the DTFSeeds public suite, then verify /games/ganjumanji/ against exact revision 257c5a60c8ec0e7f6a87170f232c37e047458b22.
 - **Kush Kings Chess** — `playable-local` — Configure the five Kush Kings production secrets, run the exact-SHA deploy, pass frontend/API/Socket.IO live verification, then complete two-browser/mobile multiplayer acceptance.
 - **Quack & Bake: Stoner Duck Race** — `playable-local` — Complete multiplayer/browser presentation QA, lock production ownership/public route, then package through the DTFSeeds release pipeline.
 - **Root Cause** — `vertical-slice` — Reconcile public-hub intent, run full route QA, and promote only after exact live verification.

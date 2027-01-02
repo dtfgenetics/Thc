@@ -536,19 +536,19 @@
         "liveCheck": "Verify exact visitor route https://dtfseeds.com/games/ganjumanji/"
       },
       "release": {
-        "status": "packaged",
+        "status": "public-unverified",
         "lastVerifiedRevision": null,
         "lastVerifiedAt": null,
         "lastVerifiedUrl": null,
         "blockers": [
-          "Production publish and exact live-route verification remain required before public-verified promotion."
+          "Exact live-route verification remains required before public-verified promotion."
         ],
-        "nextMilestone": "Publish the qualified package to the DTFSeeds public suite, then verify /games/ganjumanji/ against exact revision 257c5a60c8ec0e7f6a87170f232c37e047458b22.",
-        "candidateRevision": "257c5a60c8ec0e7f6a87170f232c37e047458b22",
-        "candidateVerifiedAt": "2026-09-26T05:11:29Z",
+        "nextMilestone": "Deploy the pinned Ganjumanji package and verify https://dtfseeds.com/games/ganjumanji/ against exact revision b1e4f37e5fba3f803623fd70afac3ad7c12b4aea.",
+        "candidateRevision": "b1e4f37e5fba3f803623fd70afac3ad7c12b4aea",
+        "candidateVerifiedAt": "2027-01-02T01:51:00Z",
         "packageQualifiedAt": "2026-09-29T01:31:21Z",
         "packageQualificationRun": 36508302081,
-        "packageArtifact": "ganjumanji-dtfseeds-route-257c5a60c8ec0e7f6a87170f232c37e047458b22"
+        "packageArtifact": "ganjumanji-dtfseeds-route-b1e4f37e5fba3f803623fd70afac3ad7c12b4aea"
       },
       "developmentLocations": [],
       "deprecatedLocations": [],
@@ -565,7 +565,7 @@
         ]
       },
       "notes": [
-        "Canonical code remains in the standalone Ganjumanji repository. Revision b1cbf9b9627586b7277813b6a7c6f85a98830d58 is the green 0.4.1 five-region production candidate with 10 relic seeds, save v5, separate autosave/safe-checkpoint recovery, deterministic campaign/content/input/storage/solvability tests, shipped UI-contract validation, TypeScript/Vite build, release validation, current GitHub Actions CI, and production artifact generation. DTFSeeds packaging must rebuild this exact pinned revision and run validate:ui before promotion. Exact post-deploy live-route verification remains required before production-ready status."
+        "Canonical code remains in the standalone Ganjumanji repository. Revision b1e4f37e5fba3f803623fd70afac3ad7c12b4aea is the green 0.4.1 five-region playable campaign with illustrated temple art, start briefing, save v5, separate autosave/safe-checkpoint recovery, deterministic campaign/content/input/storage/solvability tests, shipped UI-contract validation, TypeScript/Vite build, release validation, current GitHub Actions CI, and production artifact generation. DTFSeeds packaging must rebuild this exact pinned revision and run validate:ui. Exact post-deploy live-route verification remains required before public-verified status."
       ]
     },
     {
