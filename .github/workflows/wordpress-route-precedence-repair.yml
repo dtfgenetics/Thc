@@ -53,8 +53,8 @@ jobs:
           grep -Fq 'data-dtf-layout="learn-v3"' scripts/run-route-precedence-repair-current-markers.sh
           grep -Fq 'data-dtf-genetics-library="2026"' scripts/run-route-precedence-repair-current-markers.sh
           grep -Fq 'data-dtf-layout="community-visual-v2"' scripts/run-route-precedence-repair-current-markers.sh
-          grep -Fq '23 playable browser games' scripts/run-route-precedence-repair-current-markers.sh
-          grep -Fq 'Grow with records. Diagnose with evidence.' scripts/run-route-precedence-repair-current-markers.sh
+          grep -Fq '24 playable browser games' scripts/run-route-precedence-repair-current-markers.sh
+          grep -Fq 'Record first. Investigate second. Verify over time.' scripts/run-route-precedence-repair-current-markers.sh
           grep -Fq "get_param('dtf_repair_token')" scripts/run-route-precedence-repair-current-markers.sh
           grep -Fq 'wordpress-ipv4-fetch-bootstrap.mjs' scripts/run-route-precedence-repair-current-markers.sh
 
@@ -151,8 +151,8 @@ jobs:
           verify '/gallery/' 'data-dtf-layout="gallery-visual-v3"' wordpress
           verify '/about/' 'data-dtf-layout="about-visual-v2"' wordpress
           verify '/contact/' 'data-dtf-layout="contact-visual-v2"' wordpress
-          verify '/games/' '23 playable browser games' preserved
-          verify '/tools/' 'Grow with records. Diagnose with evidence.' preserved
+          verify '/games/' '24 playable browser games' preserved
+          verify '/tools/' 'Record first. Investigate second. Verify over time.' preserved
 
       - name: Record route-precedence repair
         if: always()

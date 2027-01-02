@@ -14,6 +14,7 @@ s = p.read_text()
 replacements = {
     "['/', 'Genetics. Plant science. Tools. Games. Community.']": "['/', 'data-dtf-layout=\"home-v3\"']",
     "['/learn/', 'Explore by subject']": "['/learn/', 'data-dtf-layout=\"learn-v3\"']",
+    "['/learn/infographics/', 'Visual plant science and cultivation library.']": "['/learn/infographics/', 'data-dtf-approved-visual-library=\"v1\"']",
     "$supplied = (string) $request->get_header('x-dtf-repair-token');": "$supplied = (string) $request->get_param('dtf_repair_token');",
     "return current_user_can('manage_options') && $supplied !== '' && hash_equals($token, $supplied);": "return $supplied !== '' && hash_equals($token, $supplied);",
     "register_rest_route('dtf-repair/v1', '/route-precedence-state', [\n        'methods' => 'GET',": "register_rest_route('dtf-repair/v1', '/route-precedence-state', [\n        'methods' => 'POST',",
@@ -41,8 +42,8 @@ checks_new = '''  const checks = [
     ['/gallery/', 'data-dtf-layout="gallery-visual-v3"'],
     ['/about/', 'data-dtf-layout="about-visual-v2"'],
     ['/contact/', 'data-dtf-layout="contact-visual-v2"'],
-    ['/games/', '23 playable browser games'],
-    ['/tools/', 'Grow with records. Diagnose with evidence.'],
+    ['/games/', '24 playable browser games'],
+    ['/tools/', 'Record first. Investigate second. Verify over time.'],
   ];'''
 if checks_old not in s:
     raise SystemExit('Expected route-repair verification array was not found after marker normalization')
@@ -71,8 +72,8 @@ grep -Fq 'data-dtf-layout="learn-v3"' "$script"
 grep -Fq 'data-dtf-genetics-library="2026"' "$script"
 grep -Fq 'data-dtf-layout="community-visual-v2"' "$script"
 grep -Fq 'data-dtf-layout="contact-visual-v2"' "$script"
-grep -Fq '23 playable browser games' "$script"
-grep -Fq 'Grow with records. Diagnose with evidence.' "$script"
+grep -Fq '24 playable browser games' "$script"
+grep -Fq 'Record first. Investigate second. Verify over time.' "$script"
 grep -Fq 'json: { dtf_repair_token: repairToken }' "$script"
 ! grep -Fq 'X-DTF-Repair-Token' "$script"
 node --import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs "$script"
