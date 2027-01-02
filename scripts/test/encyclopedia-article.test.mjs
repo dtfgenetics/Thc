@@ -10,7 +10,7 @@ test('article lessons are complete and every figure file exists',()=>{
   assert.ok(articles.length);
   for(const l of articles){
     assert.deepEqual(validateArticle(l,ids),[],l.id);
-    for(const f of l.article.figures) assert.ok(existsSync(`site/wordpress/assets/${f.file}`),f.file);
+    for(const f of l.article.figures) assert.ok(existsSync(`content/encyclopedia/${f.file}`),f.file);
   }
 });
 test('validation catches missing references, figures and links',()=>{

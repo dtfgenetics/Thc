@@ -11,7 +11,7 @@ import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 import { encyclopediaArticleHtml, hasArticle, validateArticle } from './lib/encyclopedia-article.mjs';
 import { preserveExistingLessonVisual } from './lib/encyclopedia-visual-preservation.mjs';
 
-const articleAssetBase=process.env.ENCYCLOPEDIA_ASSET_BASE||'https://raw.githubusercontent.com/dtfgenetics/Thc/main/site/wordpress/assets/';
+const articleAssetBase=process.env.ENCYCLOPEDIA_ASSET_BASE||'https://raw.githubusercontent.com/dtfgenetics/Thc/main/content/encyclopedia/';
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const user=process.env.WP_API_USERNAME;
 const pass=process.env.WP_API_PASSWORD;
