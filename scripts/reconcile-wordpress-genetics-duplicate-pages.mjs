@@ -104,12 +104,29 @@ export async function reconcileDuplicateGeneticsPages(){
     throw last;
   }
 
-  const seedsRows=await request('/wp-json/wp/v2/pages?slug=seeds&context=edit&per_page=20');
-  if(!Array.isArray(seedsRows)||seedsRows.length!==1) throw new Error(`Expected exactly one canonical Seeds page; found ${Array.isArray(seedsRows)?seedsRows.length:'invalid response'}.`);
-  const seedsPage=seedsRows[0];
+  // Include draft/private/pending owners: an unpublished Seeds page still owns /seeds/.
+  const seedsRows=await request('/wp-json/wp/v2/pages?slug=seeds&context=edit&status=any&per_page=20');
+  if(!Array.isArray(seedsRows)) throw new Error('Expected exactly one canonical Seeds page; found invalid response.');
+  const seedsCandidates=seedsRows.filter(row=>String(row?.slug||'')==='seeds'&&row?.status!=='trash');
+  if(seedsCandidates.length>1) throw new Error(`Expected exactly one canonical Seeds page; found ${seedsCandidates.length}.`);
+  let seedsPage=seedsCandidates[0]||null;
+  if(!seedsPage){
+    const seedsSource=await readFile('site/wordpress/pages/seeds.html','utf8');
+    if(!/Seed sales are temporarily on hold\./i.test(seedsSource)||/href\s*=\s*["']\/(?:product|cart|checkout)(?:\/|\?|["'])/i.test(seedsSource)){
+      throw new Error('Canonical /seeds/ page is missing and seeds.html is not an informational sales-hold page; refusing to create it.');
+    }
+    if(!apply){
+      console.warn('Canonical /seeds/ page is missing; dry run would create the informational sales-hold Seeds page.');
+      seedsPage={id:null,slug:'seeds',status:'missing'};
+    }else{
+      seedsPage=await request('/wp-json/wp/v2/pages',{method:'POST',body:JSON.stringify({slug:'seeds',title:'Seeds / Genetics',content:seedsSource,status:'publish'})});
+      if(!seedsPage?.id||seedsPage?.slug!=='seeds') throw new Error(`Created Seeds page did not keep the seeds slug (id=${seedsPage?.id}, slug=${seedsPage?.slug}).`);
+      console.log(`Created informational sales-hold Seeds page ${seedsPage.id}.`);
+    }
+  }
   const results=[];
 
-  for(const line of catalog.lines){
+  for(const line of (seedsPage?.id ? catalog.lines : [])){
     const params=new URLSearchParams({slug:line.slug,context:'edit',per_page:'20',parent:String(seedsPage.id)});
     const rows=await request(`/wp-json/wp/v2/pages?${params}`);
     if(!Array.isArray(rows)) throw new Error(`${line.slug}: unexpected WordPress page response.`);

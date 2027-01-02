@@ -118,11 +118,34 @@ async function ensurePage(slug, title, parent = 0) {
 }
 
 async function updatePage(page, content, title) {
+  // WordPress stores plain-text titles and HTML text with equivalent entity spellings
+  // (for example "Plant Biology & Anatomy" can come back as "Plant Biology &amp; Anatomy"
+  // or "Plant Biology &#038; Anatomy"). Exact byte comparison then fails even though the
+  // stored page is the content that was written. Compare after canonicalizing only those
+  // equivalent spellings, and report the first difference when verification still fails.
+  function canonicalStoredText(value) {
+    return String(value ?? '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/&#0*38;|&#x0*26;|&amp;/gi, '&')
+      .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+      .replace(/&#0*34;|&#x0*22;|&quot;/gi, '"');
+  }
+  function storedTextMatches(stored, expected) {
+    return stored === expected || canonicalStoredText(stored) === canonicalStoredText(expected);
+  }
+  function firstStoredDifference(stored, expected) {
+    const a = canonicalStoredText(stored);
+    const b = canonicalStoredText(expected);
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
+    return `first difference at ${i}: stored=${JSON.stringify(a.slice(Math.max(0, i - 40), i + 80))} expected=${JSON.stringify(b.slice(Math.max(0, i - 40), i + 80))} (stored length ${a.length}, expected length ${b.length})`;
+  }
+
   if (!page?.id || !apply) return;
   if (typeof page?.content?.raw !== 'string' || typeof page?.title?.raw !== 'string') {
     throw new Error(`Learning V3 page ${page.id} lacks authoritative edit-context content/title; refusing to mutate.`);
   }
-  if (page.content.raw === content && page.title.raw === title && page.status === 'publish') {
+  if (storedTextMatches(page.content.raw, content) && storedTextMatches(page.title.raw, title) && page.status === 'publish') {
     console.log(`Learning V3 page ${page.id} (${page.slug}) already matches desired stored state; skipping redundant WordPress mutation.`);
     return;
   }
@@ -143,8 +166,11 @@ async function updatePage(page, content, title) {
   });
   const {body:stored} = await request(`/wp-json/wp/v2/pages/${pageId}?context=edit`);
   if (Number(stored?.id) !== pageId || stored?.status !== 'publish' ||
-      stored?.content?.raw !== content || stored?.title?.raw !== title) {
-    throw new Error(`Learning V3 page ${page.id} failed exact stored-content verification; stop publication and retain recovery snapshot.`);
+      !storedTextMatches(stored?.content?.raw, content) || !storedTextMatches(stored?.title?.raw, title)) {
+    const detail = !storedTextMatches(stored?.title?.raw, title)
+      ? `title ${firstStoredDifference(stored?.title?.raw, title)}`
+      : `content ${firstStoredDifference(stored?.content?.raw, content)}`;
+    throw new Error(`Learning V3 page ${page.id} failed exact stored-content verification (${detail}); stop publication and retain recovery snapshot.`);
   }
 }
 

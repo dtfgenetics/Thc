@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: dtfseeds-wordpress-override-diagnostic
-  cancel-in-progress: true
+  group: dtfseeds-wordpress-route-repair
+  cancel-in-progress: false
 
 jobs:
   diagnose:
