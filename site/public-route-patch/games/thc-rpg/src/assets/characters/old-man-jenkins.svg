@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Old Man Jenkins, Master Grower">
+  <defs>
+    <radialGradient id="portBg" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#284f34"/>
+      <stop offset="65%" stop-color="#112b1b"/>
+      <stop offset="100%" stop-color="#07170f"/>
+    </radialGradient>
+    <linearGradient id="rimGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6e3a1"/>
+      <stop offset="50%" stop-color="#d5b15a"/>
+      <stop offset="100%" stop-color="#8b651c"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0.4" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#f0c79e"/>
+      <stop offset="100%" stop-color="#cf9b6e"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d8448"/>
+      <stop offset="100%" stop-color="#2f4d28"/>
+    </linearGradient>
+    <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c6b43"/>
+      <stop offset="100%" stop-color="#1d3b24"/>
+    </linearGradient>
+    <linearGradient id="beard" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#f4efe4"/>
+      <stop offset="100%" stop-color="#c9c2b2"/>
+    </linearGradient>
+    <clipPath id="medallion">
+      <circle cx="80" cy="80" r="71"/>
+    </clipPath>
+  </defs>
+  <!-- Medallion frame -->
+  <circle cx="80" cy="80" r="76" fill="#0b1f14" stroke="url(#rimGold)" stroke-width="3.5"/>
+  <g clip-path="url(#medallion)">
+    <rect x="0" y="0" width="160" height="160" fill="url(#portBg)"/>
+    <!-- Soft greenhouse light glow behind head -->
+    <circle cx="80" cy="64" r="46" fill="#f0d887" opacity="0.1"/>
+    <!-- Botanical silhouette leaves in backdrop -->
+    <path d="M18 118C12 96 22 76 38 66C34 86 29 102 18 118Z" fill="#2c5c39" opacity="0.45"/>
+    <path d="M142 118C148 96 138 76 122 66C126 86 131 102 142 118Z" fill="#2c5c39" opacity="0.45"/>
+    <!-- Shoulders & flannel shirt -->
+    <path d="M22 158C26 122 48 110 80 110C112 110 134 122 138 158Z" fill="#6b4428"/>
+    <path d="M40 158L45 117H115L120 158Z" fill="url(#apron)"/>
+    <!-- Apron straps & brass buckles -->
+    <rect x="52" y="112" width="8" height="22" rx="3" fill="#2a5232"/>
+    <rect x="100" y="112" width="8" height="22" rx="3" fill="#2a5232"/>
+    <circle cx="56" cy="128" r="2.6" fill="url(#rimGold)"/>
+    <circle cx="104" cy="128" r="2.6" fill="url(#rimGold)"/>
+    <!-- Golden leaf lapel pin -->
+    <path d="M98 140C94 139 91 136 91 132C95 132 98 135 98 140Z" fill="#f0d887"/>
+    <path d="M98 140C102 139 105 136 105 132C101 132 98 135 98 140Z" fill="#d5b15a"/>
+    <path d="M98 140C96.5 136 96.5 132 98 129C99.5 132 99.5 136 98 140Z" fill="#f6e3a1"/>
+    <!-- Collar / Shirt V -->
+    <path d="M64 110L80 124L96 110Z" fill="#d7c9ab"/>
+    <!-- Ears -->
+    <ellipse cx="47" cy="76" rx="6.5" ry="9" fill="#d9a87e"/>
+    <ellipse cx="113" cy="76" rx="6.5" ry="9" fill="#d9a87e"/>
+    <!-- Neck -->
+    <rect x="69" y="98" width="22" height="18" rx="6" fill="#c99368"/>
+    <!-- Head -->
+    <ellipse cx="80" cy="72" rx="31" ry="35" fill="url(#skin)"/>
+    <!-- White hair side tufts -->
+    <path d="M49 62C47 72 49 82 54 88C54 78 55 68 57 60Z" fill="url(#beard)"/>
+    <path d="M111 62C113 72 111 82 106 88C106 78 105 68 103 60Z" fill="url(#beard)"/>
+    <!-- Flat cap -->
+    <path d="M43 56C44 37 59 26 80 26C101 26 116 37 117 56Z" fill="url(#cap)"/>
+    <path d="M41 55C54 48 106 48 119 55C116 61 102 62 80 61C58 62 44 61 41 55Z" fill="#21381d"/>
+    <path d="M51 44C62 34 96 34 108 42" stroke="#8ec162" stroke-width="1.3" fill="none" opacity="0.45" stroke-linecap="round"/>
+    <!-- Eyebrows -->
+    <path d="M60 64C64 60.5 70 60.5 73 63" stroke="#e9e2d4" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M87 63C90 60.5 96 60.5 100 64" stroke="#e9e2d4" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Warm smile wrinkles & cheeks -->
+    <circle cx="62" cy="81" r="6" fill="#d97b62" opacity="0.22"/>
+    <circle cx="98" cy="81" r="6" fill="#d97b62" opacity="0.22"/>
+    <!-- Brass spectacles -->
+    <circle cx="67" cy="73" r="9.5" fill="rgba(246,244,234,0.14)" stroke="url(#rimGold)" stroke-width="2.1"/>
+    <circle cx="93" cy="73" r="9.5" fill="rgba(246,244,234,0.14)" stroke="url(#rimGold)" stroke-width="2.1"/>
+    <path d="M76.5 73H83.5" stroke="url(#rimGold)" stroke-width="2"/>
+    <path d="M57.5 72L50 69M102.5 72L110 69" stroke="url(#rimGold)" stroke-width="1.6"/>
+    <!-- Kind eyes -->
+    <circle cx="67" cy="73.5" r="2.6" fill="#1c2a1f"/>
+    <circle cx="93" cy="73.5" r="2.6" fill="#1c2a1f"/>
+    <circle cx="68" cy="72.5" r="0.9" fill="#fff"/>
+    <circle cx="94" cy="72.5" r="0.9" fill="#fff"/>
+    <!-- Nose -->
+    <path d="M80 73C77 80 75 84 80 86C85 84 83 80 80 73Z" fill="#d39c70" stroke="#bc8156" stroke-width="0.8"/>
+    <!-- Full mustache and beard -->
+    <path d="M52 84C51 104 64 118 80 120C96 118 109 104 108 84C102 91 93 93 80 93C67 93 58 91 52 84Z" fill="url(#beard)"/>
+    <path d="M60 88C68 83 76 84 80 88C84 84 92 83 100 88C94 94 86 94 80 91C74 94 66 94 60 88Z" fill="#fdfaf2"/>
+    <!-- Warm smile peeking beneath mustache -->
+    <path d="M74 93C77 95.5 83 95.5 86 93" stroke="#8a5a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- Beard contour strokes -->
+    <path d="M67 98C68 105 71 110 74 114M80 99V116M93 98C92 105 89 110 86 114" stroke="#b9b19f" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <circle cx="80" cy="80" r="71" fill="none" stroke="#f0d887" stroke-width="1" opacity="0.55"/>
+</svg>

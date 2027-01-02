@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Grow Room indoor cultivation chamber">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2015"/>
+      <stop offset="68%" stop-color="#11301f"/>
+      <stop offset="100%" stop-color="#08160e"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#153523"/>
+      <stop offset="100%" stop-color="#07150d"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#f6e3a1" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#b8dc82" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0d2819" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d5b15a" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#f0d887" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#d5b15a" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4b32"/>
+      <stop offset="100%" stop-color="#0a2014"/>
+    </linearGradient>
+  </defs>
+  <!-- Backdrop wall -->
+  <rect width="640" height="180" fill="url(#wall)"/>
+  <!-- Subtle botanical blueprint grid -->
+  <g stroke="#d5b15a" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 30H640M0 60H640M0 90H640M0 120H640"/>
+    <path d="M80 0V140M160 0V140M240 0V140M320 0V140M400 0V140M480 0V140M560 0V140"/>
+  </g>
+  <!-- Side acoustic / reflective panels -->
+  <rect x="26" y="20" width="128" height="114" rx="6" fill="#0d2417" stroke="#2c5c3d" stroke-width="1.2"/>
+  <rect x="486" y="20" width="128" height="114" rx="6" fill="#0d2417" stroke="#2c5c3d" stroke-width="1.2"/>
+  <!-- Left shelving unit with jars & supplies -->
+  <line x1="36" y1="62" x2="144" y2="62" stroke="#5b4931" stroke-width="3"/>
+  <line x1="36" y1="100" x2="144" y2="100" stroke="#5b4931" stroke-width="3"/>
+  <rect x="46" y="42" width="16" height="19" rx="3" fill="#2c6340" stroke="#d5b15a" stroke-width="0.9" stroke-opacity="0.5"/>
+  <rect x="68" y="46" width="14" height="15" rx="3" fill="#8b6232" stroke="#f0d887" stroke-width="0.8" stroke-opacity="0.5"/>
+  <rect x="88" y="38" width="18" height="23" rx="3" fill="#1e492f" stroke="#6f9847" stroke-width="0.9"/>
+  <rect x="114" y="48" width="20" height="13" rx="2" fill="#3a5f3b"/>
+  <!-- Lower left canisters -->
+  <rect x="48" y="78" width="24" height="21" rx="3" fill="#6d472b"/>
+  <rect x="80" y="74" width="20" height="25" rx="3" fill="#2b5d3b"/>
+  <rect x="108" y="82" width="26" height="17" rx="2" fill="#20442d" stroke="#d5b15a" stroke-opacity="0.35"/>
+  <!-- Right climate monitor & ducting -->
+  <rect x="506" y="38" width="88" height="48" rx="5" fill="#07160e" stroke="#d5b15a" stroke-width="1.2" stroke-opacity="0.55"/>
+  <path d="M518 68L532 58L546 63L562 49L580 55" fill="none" stroke="#8ec162" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="518" cy="68" r="2.5" fill="#f0d887"/>
+  <circle cx="562" cy="49" r="2.5" fill="#f0d887"/>
+  <line x1="518" y1="77" x2="578" y2="77" stroke="#2c593c" stroke-width="2"/>
+  <line x1="518" y1="77" x2="556" y2="77" stroke="#d5b15a" stroke-width="2"/>
+  <!-- Ventilation louver -->
+  <rect x="514" y="96" width="72" height="28" rx="3" fill="#0c2015" stroke="#315e40" stroke-width="1"/>
+  <path d="M522 103H578M522 110H578M522 117H578" stroke="#477a57" stroke-width="1.5"/>
+  <!-- Center glass cultivation chamber frame -->
+  <rect x="184" y="14" width="272" height="122" rx="8" fill="url(#glass)" stroke="url(#goldTrim)" stroke-width="1.6"/>
+  <!-- Grow light cones -->
+  <path d="M242 28L192 136H448L398 28Z" fill="url(#beam)"/>
+  <!-- Suspended LED grow fixture -->
+  <line x1="254" y1="0" x2="254" y2="24" stroke="#8b9d8f" stroke-width="1.4"/>
+  <line x1="386" y1="0" x2="386" y2="24" stroke="#8b9d8f" stroke-width="1.4"/>
+  <rect x="234" y="22" width="172" height="10" rx="4" fill="#173824" stroke="#d5b15a" stroke-width="1.2"/>
+  <rect x="246" y="29" width="148" height="3.5" rx="1.5" fill="#f6e3a1" opacity="0.92"/>
+  <!-- Background botanical silhouettes inside chamber -->
+  <g fill="#265436" opacity="0.72">
+    <path d="M246 136V96M246 116C232 114 224 106 220 96C234 95 242 103 246 116ZM246 116C260 114 268 106 272 96C258 95 250 103 246 116Z"/>
+    <path d="M394 136V92M394 112C380 110 371 102 367 92C381 91 390 99 394 112ZM394 112C408 110 417 102 421 92C407 91 398 99 394 112Z"/>
+  </g>
+  <!-- Center hero silhouette planter -->
+  <path d="M300 136L306 118H334L340 136Z" fill="#6f462a" stroke="#d5b15a" stroke-opacity="0.45" stroke-width="0.9"/>
+  <path d="M320 118V76" stroke="#7cb95a" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M320 104C302 104 289 94 283 80C300 79 313 88 320 104Z" fill="#5da14a"/>
+  <path d="M320 104C338 104 351 94 357 80C340 79 327 88 320 104Z" fill="#5da14a"/>
+  <path d="M320 88C310 74 311 62 320 52C329 62 330 74 320 88Z" fill="#a8d876"/>
+  <!-- Chamber shelf trim & floor -->
+  <rect x="0" y="136" width="640" height="44" fill="url(#floor)"/>
+  <rect x="0" y="135" width="640" height="2" fill="url(#goldTrim)"/>
+  <!-- Floor perspective lines -->
+  <g stroke="#d5b15a" stroke-opacity="0.12" stroke-width="1">
+    <path d="M220 136L110 180M320 136V180M420 136L530 180"/>
+  </g>
+  <!-- Soft vignette edge -->
+  <rect width="640" height="180" fill="none" stroke="#07170f" stroke-width="6" opacity="0.5"/>
+</svg>

@@ -47,6 +47,6 @@ assert.match(css,/main \.quicknav\{display:grid;grid-template-columns:repeat\(2,
 assert.match(css,/min-height:44px/);
 assert.match(css,/min-height:48px/);
 assert.match(css,/main :is\(a,summary\):focus-visible/);
-assert.match(html,/dtf-release-fingerprint: projects-public-games-24-ux-v6/);
+assert.match(html,/dtf-release-fingerprint: projects-public-games-25-ux-v6/);
 assert.match(html,/This roadmap follows the same release records used by DTFSeeds deployment\./);
 console.log('Projects usability: '+publicGames.length+' unique registry routes, '+multiplayer.length+' multiplayer, '+candidates.length+' nonpublic candidates; native disclosure and sales-hold contract passed.');

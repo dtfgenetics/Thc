@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Main Street cultivation district at twilight">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07170f"/>
+      <stop offset="55%" stop-color="#143624"/>
+      <stop offset="100%" stop-color="#284c31"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6e3a1" stop-opacity="0.6"/>
+      <stop offset="45%" stop-color="#d5b15a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d5b15a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2c22"/>
+      <stop offset="100%" stop-color="#0a1610"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="180" fill="url(#sky)"/>
+  <!-- Stars / twilight dust -->
+  <g fill="#f6e3a1" opacity="0.65">
+    <circle cx="96" cy="24" r="1.3"/>
+    <circle cx="178" cy="18" r="1"/>
+    <circle cx="290" cy="30" r="1.4"/>
+    <circle cx="418" cy="16" r="1.2"/>
+    <circle cx="536" cy="26" r="1.1"/>
+    <circle cx="602" cy="40" r="1"/>
+  </g>
+  <!-- Crescent moon -->
+  <path d="M510 34A14 14 0 1 0 524 52A11 11 0 1 1 510 34Z" fill="#f0d887" opacity="0.82"/>
+  <!-- Distant rolling hills -->
+  <path d="M0 112Q120 74 260 100T520 88Q590 78 640 98V140H0Z" fill="#0e2618"/>
+  <!-- Conservatory glass dome in center distance -->
+  <path d="M242 126C242 74 398 74 398 126Z" fill="#173d28" stroke="#d5b15a" stroke-opacity="0.45" stroke-width="1.3"/>
+  <path d="M320 75V126M282 82V126M358 82V126M252 104H388" stroke="#d5b15a" stroke-opacity="0.22" stroke-width="1"/>
+  <ellipse cx="320" cy="112" rx="48" ry="18" fill="#8ec162" opacity="0.1"/>
+  <!-- Left shop facade (Mentor Shop) -->
+  <rect x="26" y="64" width="152" height="76" rx="4" fill="#122c1d" stroke="#2d5b3e" stroke-width="1.2"/>
+  <path d="M18 66L36 48H168L186 66Z" fill="#1f412b" stroke="#d5b15a" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="44" y="84" width="44" height="32" rx="3" fill="#3a2f18" stroke="#d5b15a" stroke-width="1"/>
+  <rect x="46" y="86" width="40" height="28" rx="2" fill="#d5b15a" opacity="0.24"/>
+  <rect x="106" y="86" width="32" height="54" rx="2" fill="#2c2214" stroke="#8b6b32" stroke-width="1"/>
+  <rect x="148" y="84" width="18" height="26" rx="2" fill="#f0d887" opacity="0.28"/>
+  <!-- Green & gold striped awning -->
+  <path d="M36 78H162L168 88H30Z" fill="#2e6b3f"/>
+  <path d="M58 78H78L80 88H56ZM100 78H120L122 88H98ZM142 78H158L162 88H140Z" fill="#d5b15a" opacity="0.45"/>
+  <!-- Right storefront / supply hall -->
+  <rect x="462" y="58" width="152" height="82" rx="4" fill="#122c1d" stroke="#2d5b3e" stroke-width="1.2"/>
+  <rect x="454" y="52" width="168" height="10" rx="3" fill="#234830" stroke="#d5b15a" stroke-opacity="0.4" stroke-width="1"/>
+  <rect x="484" y="82" width="36" height="30" rx="3" fill="#f0d887" opacity="0.2"/>
+  <rect x="534" y="82" width="36" height="30" rx="3" fill="#6f9847" opacity="0.22"/>
+  <rect x="580" y="92" width="22" height="48" rx="2" fill="#261f14"/>
+  <!-- Botanical archway sign over walkway -->
+  <path d="M266 138V86C266 64 374 64 374 86V138" fill="none" stroke="#d5b15a" stroke-width="2" stroke-opacity="0.55"/>
+  <!-- Cobblestone street -->
+  <rect x="0" y="138" width="640" height="42" fill="url(#road)"/>
+  <line x1="0" y1="138" x2="640" y2="138" stroke="#d5b15a" stroke-opacity="0.32" stroke-width="1.4"/>
+  <!-- Cobblestones -->
+  <g fill="#223b2c" opacity="0.7">
+    <rect x="120" y="148" width="34" height="7" rx="3"/>
+    <rect x="180" y="158" width="42" height="8" rx="3"/>
+    <rect x="260" y="149" width="38" height="7" rx="3"/>
+    <rect x="330" y="160" width="48" height="8" rx="3"/>
+    <rect x="415" y="150" width="36" height="7" rx="3"/>
+    <rect x="480" y="162" width="44" height="7" rx="3"/>
+  </g>
+  <!-- Streetlamps with warm amber glow -->
+  <g>
+    <circle cx="206" cy="78" r="34" fill="url(#lampGlow)"/>
+    <rect x="204" y="82" width="4" height="58" fill="#1e3124"/>
+    <circle cx="206" cy="78" r="5" fill="#f6e3a1"/>
+    <circle cx="434" cy="78" r="34" fill="url(#lampGlow)"/>
+    <rect x="432" y="82" width="4" height="58" fill="#1e3124"/>
+    <circle cx="434" cy="78" r="5" fill="#f6e3a1"/>
+  </g>
+</svg>

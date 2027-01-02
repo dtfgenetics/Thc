@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Flowering botanical stage">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f0d887" stop-opacity="0.32"/>
+      <stop offset="48%" stop-color="#6f9847" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#07170f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d4329"/>
+      <stop offset="35%" stop-color="#9e643e"/>
+      <stop offset="75%" stop-color="#7c4b2c"/>
+      <stop offset="100%" stop-color="#4e2f1b"/>
+    </linearGradient>
+    <linearGradient id="potRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#875434"/>
+      <stop offset="40%" stop-color="#bc7d51"/>
+      <stop offset="100%" stop-color="#5d3820"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#7ec05a"/>
+      <stop offset="100%" stop-color="#1e4b2a"/>
+    </linearGradient>
+    <linearGradient id="cola" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#d5efb1"/>
+      <stop offset="50%" stop-color="#699f51"/>
+      <stop offset="100%" stop-color="#35663a"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="110" cy="96" rx="104" ry="92" fill="url(#glow)"/>
+  <ellipse cx="110" cy="196" rx="64" ry="10" fill="#030a06" opacity="0.65"/>
+  <path d="M62 146L72 192C73 196 89 199 110 199C131 199 147 196 148 192L158 146Z" fill="url(#pot)" stroke="#d5b15a" stroke-width="1" stroke-opacity="0.45"/>
+  <ellipse cx="110" cy="146" rx="50" ry="12" fill="url(#potRim)" stroke="#d5b15a" stroke-width="1" stroke-opacity="0.6"/>
+  <ellipse cx="110" cy="146" rx="42" ry="8.5" fill="#322113"/>
+  <path d="M66.5 166C81 171 139 171 153.5 166" fill="none" stroke="#d5b15a" stroke-width="1.6" opacity="0.7"/>
+  <!-- Main stalk & branches -->
+  <path d="M110 146V52" stroke="#4f823d" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M110 120L68 88M110 120L152 88M110 92L74 58M110 92L146 58" stroke="#447335" stroke-width="3.8" stroke-linecap="round"/>
+  <!-- Fan leaves framing the canopy -->
+  <g fill="url(#leaf)" stroke="#183a20" stroke-width="1">
+    <path d="M110 128C78 132 52 120 40 100C66 96 92 106 110 128Z"/>
+    <path d="M110 128C142 132 168 120 180 100C154 96 128 106 110 128Z"/>
+    <path d="M74 96C50 92 34 78 28 60C49 62 66 74 74 96Z"/>
+    <path d="M146 96C170 92 186 78 192 60C171 62 154 74 146 96Z"/>
+    <path d="M108 100C82 96 63 82 54 64C76 66 96 78 108 100Z"/>
+    <path d="M112 100C138 96 157 82 166 64C144 66 124 78 112 100Z"/>
+  </g>
+  <!-- Left & right side flowering colas -->
+  <g>
+    <ellipse cx="70" cy="70" rx="14" ry="22" transform="rotate(-24 70 70)" fill="url(#cola)" stroke="#234e2a" stroke-width="1"/>
+    <ellipse cx="150" cy="70" rx="14" ry="22" transform="rotate(24 150 70)" fill="url(#cola)" stroke="#234e2a" stroke-width="1"/>
+    <!-- Lower satellite buds -->
+    <ellipse cx="66" cy="100" rx="10" ry="13" transform="rotate(-32 66 100)" fill="#77ad57" stroke="#244f2a" stroke-width="0.9"/>
+    <ellipse cx="154" cy="100" rx="10" ry="13" transform="rotate(32 154 100)" fill="#77ad57" stroke="#244f2a" stroke-width="0.9"/>
+  </g>
+  <!-- Main crown cola -->
+  <g>
+    <path d="M110 18C123 28 130 48 127 72C125 84 118 92 110 94C102 92 95 84 93 72C90 48 97 28 110 18Z" fill="url(#cola)" stroke="#234d28" stroke-width="1.2"/>
+    <!-- Sugar leaves peeking from cola -->
+    <path d="M96 64L80 56L95 52Z" fill="#90c869"/>
+    <path d="M124 64L140 56L125 52Z" fill="#90c869"/>
+    <path d="M98 44L84 36L99 34Z" fill="#a9da7f"/>
+    <path d="M122 44L136 36L121 34Z" fill="#a9da7f"/>
+  </g>
+  <!-- Amber-gold pistils -->
+  <g stroke="#e89a3c" stroke-width="1.5" stroke-linecap="round" fill="none">
+    <path d="M104 30C98 25 99 20 103 18"/>
+    <path d="M116 32C122 27 123 22 119 19"/>
+    <path d="M102 52C95 49 93 45 97 42"/>
+    <path d="M118 54C125 50 127 45 123 43"/>
+    <path d="M62 60C57 54 60 49 65 50"/>
+    <path d="M158 60C163 54 160 49 155 50"/>
+  </g>
+  <!-- Frosty trichome sparkles -->
+  <g fill="#f9f2d8">
+    <circle cx="108" cy="34" r="1.8" opacity="0.9"/>
+    <circle cx="115" cy="46" r="1.5" opacity="0.85"/>
+    <circle cx="103" cy="60" r="1.7" opacity="0.8"/>
+    <circle cx="116" cy="70" r="1.4" opacity="0.85"/>
+    <circle cx="71" cy="66" r="1.5" opacity="0.8"/>
+    <circle cx="149" cy="67" r="1.5" opacity="0.8"/>
+    <circle cx="110" cy="24" r="1.6" opacity="0.9"/>
+  </g>
+</svg>

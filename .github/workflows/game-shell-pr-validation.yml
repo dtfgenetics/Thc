@@ -49,7 +49,7 @@ jobs:
           test -s site/public-route-patch/games/dtf-route.css
           test -s site/public-route-patch/games/dtf-shell.css
           test -s site/public-route-patch/games/index.html
-          grep -Fq '24 playable browser games' site/public-route-patch/games/index.html
+          grep -Fq '25 playable browser games' site/public-route-patch/games/index.html
           grep -Fq 'New public game surfaces must use /games/dtf-route.css.' site/public-route-patch/games/dtf-shell.css
 
           legacy_refs="$(grep -RFl 'dtf-shell.css' site/public-route-patch/games --include='*.html' | sort || true)"
@@ -60,7 +60,7 @@ jobs:
             exit 1
           fi
           grep -Fq '.route-placeholder-card' site/public-route-patch/games/dtf-route.css
-          for slug in weedopolis crossword who-took-it ganjumanji thc-rpg; do
+          for slug in weedopolis crossword who-took-it ganjumanji; do
             page="site/public-route-patch/games/$slug/index.html"
             test -s "$page"
             grep -Fq 'href="/games/dtf-route.css"' "$page"

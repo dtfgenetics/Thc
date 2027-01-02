@@ -28,12 +28,14 @@ async function get(path, label) {
   }
 }
 
-const [html, releaseText, main, styles, revisionText] = await Promise.all([
+const [html, releaseText, main, styles, revisionText, uiAssets, emblem] = await Promise.all([
   get('./', 'THC RPG route'),
   get('./game-release.json', 'THC RPG release manifest'),
   get('./src/main.js', 'THC RPG main runtime'),
   get('./src/styles.css', 'THC RPG styles'),
-  get('./source-revision.txt', 'THC RPG source revision')
+  get('./source-revision.txt', 'THC RPG source revision'),
+  get('./src/ui-assets.js', 'THC RPG UI assets runtime'),
+  get('./src/assets/brand/thc-rpg-emblem.svg', 'THC RPG emblem')
 ]);
 
 const release = JSON.parse(releaseText);
@@ -51,16 +53,22 @@ for (const marker of [
   'SIX-CHAPTER CAMPAIGN',
   './src/main.js',
   './src/styles.css',
-  './src/grow-journal-v1.css'
+  './src/grow-journal-v1.css',
+  './src/assets/brand/thc-rpg-emblem.svg'
 ]) {
   if (!html.includes(marker)) throw new Error(`THC RPG HTML missing marker: ${marker}`);
+}
+if (html.includes('#0a0a1a') || html.includes('class="route-placeholder"')) {
+  throw new Error('THC RPG route is serving a stale or placeholder build.');
 }
 
 for (const marker of [
   "const SAVE_KEY = 'thc-rpg-save'",
   "prefers-reduced-motion: reduce",
   'document.hidden',
-  'startUpdateLoop'
+  'startUpdateLoop',
+  'syncProductionShell',
+  "from './ui-assets.js'"
 ]) {
   if (!main.includes(marker)) throw new Error(`THC RPG runtime missing marker: ${marker}`);
 }
@@ -70,10 +78,14 @@ for (const marker of [
   'min-height: 44px',
   '@media (prefers-reduced-motion: reduce)',
   '@media (forced-colors: active)',
-  'env(safe-area-inset-bottom)'
+  'env(safe-area-inset-bottom)',
+  '--thc-shell-header',
+  '--dtf-bg: #07170f'
 ]) {
   if (!styles.includes(marker)) throw new Error(`THC RPG styles missing production marker: ${marker}`);
 }
+if (!uiAssets.includes('ASSET_PATHS')) throw new Error('THC RPG UI asset runtime is missing.');
+if (!emblem.includes('<svg')) throw new Error('THC RPG emblem asset is missing.');
 
 if (!revisionText.includes(`commit=${expectedRevision}`)) {
   throw new Error(`Live THC RPG source revision does not match pinned revision ${expectedRevision}`);

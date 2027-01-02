@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Planted heirloom seed stage">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#f0d887" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#6f9847" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#07170f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d4329"/>
+      <stop offset="35%" stop-color="#9e643e"/>
+      <stop offset="75%" stop-color="#7c4b2c"/>
+      <stop offset="100%" stop-color="#4e2f1b"/>
+    </linearGradient>
+    <linearGradient id="potRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#875434"/>
+      <stop offset="40%" stop-color="#bc7d51"/>
+      <stop offset="100%" stop-color="#5d3820"/>
+    </linearGradient>
+    <linearGradient id="seedShell" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#e3c278"/>
+      <stop offset="55%" stop-color="#8f6333"/>
+      <stop offset="100%" stop-color="#4b2f15"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="110" cy="118" rx="95" ry="90" fill="url(#glow)"/>
+  <circle cx="110" cy="108" r="46" fill="none" stroke="#d5b15a" stroke-width="1" stroke-dasharray="3 6" opacity="0.5"/>
+  <!-- Pot & soil -->
+  <ellipse cx="110" cy="196" rx="64" ry="10" fill="#030a06" opacity="0.65"/>
+  <path d="M62 146L72 192C73 196 89 199 110 199C131 199 147 196 148 192L158 146Z" fill="url(#pot)" stroke="#d5b15a" stroke-width="1" stroke-opacity="0.35"/>
+  <ellipse cx="110" cy="146" rx="50" ry="12" fill="url(#potRim)" stroke="#d5b15a" stroke-width="1" stroke-opacity="0.5"/>
+  <ellipse cx="110" cy="146" rx="42" ry="8.5" fill="#322113"/>
+  <path d="M66.5 166C81 171 139 171 153.5 166" fill="none" stroke="#d5b15a" stroke-width="1.4" opacity="0.55"/>
+  <!-- Mound of rich soil -->
+  <path d="M84 147C94 137 126 137 136 147Z" fill="#463120"/>
+  <!-- Emerging taproot hint -->
+  <path d="M110 128C110 136 113 139 110 144" stroke="#e9f2c9" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <!-- Hero tiger-striped heirloom seed -->
+  <path d="M110 74C126 83 133 98 128 115C124 126 110 132 110 132C110 132 96 126 92 115C87 98 94 83 110 74Z" fill="url(#seedShell)" stroke="#f0d887" stroke-width="2"/>
+  <!-- Natural tiger-striping -->
+  <path d="M100 88C98 100 100 112 106 124" stroke="#3f2610" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.72"/>
+  <path d="M114 82C118 96 117 110 113 126" stroke="#3f2610" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.62"/>
+  <path d="M123 94C124 103 122 112 118 120" stroke="#3f2610" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <!-- Specular highlight -->
+  <path d="M103 83C98 91 98 100 101 107" stroke="#f8e8b0" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.55"/>
+  <!-- Golden dew sparkles -->
+  <circle cx="80" cy="86" r="2.2" fill="#f0d887" opacity="0.8"/>
+  <circle cx="141" cy="96" r="1.8" fill="#a8d876" opacity="0.85"/>
+  <circle cx="110" cy="58" r="2.5" fill="#f6e3a1" opacity="0.75"/>
+</svg>

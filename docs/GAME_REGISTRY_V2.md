@@ -38,7 +38,7 @@ Concept bank: **18**
 | Strain Showdown | `strain-showdown` | dtfgenetics/Thc | /games/strain-showdown/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Terpocalypse: Grow Room From Hell | `terpocalypse` | dtfgenetics/Terpocalapse | /games/terpocalypse/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | THC Daily Crossword | `crossword` | dtfgenetics/Thc-crossword- | /games/crossword/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
-| THC RPG — The First Seed | `thc-rpg` | dtfgenetics/Thc-rpg | /games/thc-rpg/ | `packaged` | dtfgenetics/Thc | Publish the qualified package to the DTFSeeds public suite, then verify /games/thc-rpg/ against exact revision de6c26d9073d9154bbcade43b64768cf6a7ba2a0. |
+| THC RPG — The First Seed | `thc-rpg` | dtfgenetics/Thc-rpg | /games/thc-rpg/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | THC U Know | `thc-u-know` | dtfgenetics/thc-u-know-card-game- | /games/thc-u-know/ | `playable-local` | dtfgenetics/Thc | Configure the THC U Know Node host/origin settings, let deploy-node-runtime.yml deploy the exact green revision, then pass live smoke and two-browser multiplayer acceptance. |
 | Trichome Trials | `trichome-trials` | dtfgenetics/Thc | /games/trichome-trials/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Weedopolis: Strain City Edition | `weedopolis` | dtfgenetics/Weedopolis-strain-Edition | /games/weedopolis/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
