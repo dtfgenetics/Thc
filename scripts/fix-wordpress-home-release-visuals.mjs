@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import process from 'node:process';
 import { verifyHomeSalesHold } from './verify-home-release-artwork.mjs';
@@ -13,14 +14,17 @@ const siteUrl = (() => {
 const username = process.env.WP_API_USERNAME || '';
 const password = process.env.WP_API_PASSWORD || '';
 const apply = String(process.env.APPLY_HOME_RELEASE_VISUALS || '').toLowerCase() === 'true';
-const backupRoot = process.env.BACKUP_ROOT || '/tmp/dtf-home-release-visuals';
+const backupRoot = process.env.BACKUP_ROOT || '';
 
 if (!username || !password) throw new Error('WP_API_USERNAME and WP_API_PASSWORD are required');
 
 const auth = `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
 const stamp = new Date().toISOString().replace(/[-:.]/g, '');
-const backupDir = join(backupRoot, stamp);
-await mkdir(backupDir, { recursive: true });
+// Unpredictable, owner-only directory (mkdtemp, 0700) avoids insecure shared-/tmp writes.
+const backupDir = backupRoot
+  ? join(backupRoot, stamp)
+  : await mkdtemp(join(tmpdir(), 'dtf-home-release-visuals-'));
+if (backupRoot) await mkdir(backupDir, { recursive: true, mode: 0o700 });
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const rendered = (value) => typeof value === 'string' ? value : (value?.raw || value?.rendered || '');
