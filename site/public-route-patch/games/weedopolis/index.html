@@ -1,24 +1,178 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Weedopolis: Strain City Edition | DTF Game Hub</title>
-<meta name="description" content="Buy strains, build grow rooms, corner the market, and bankrupt your friends across the Strain City board. Cannabis-themed Monopoly from DTF Genetics — ready to package; public route promotion is still pending.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://dtfseeds.com/games/weedopolis/">
-<meta property="og:title" content="Weedopolis: Strain City Edition | DTF Game Hub">
-<meta property="og:description" content="Buy strains, build grow rooms, corner the market, and bankrupt your friends across the Strain City board. Cannabis-themed Monopoly from DTF Genetics — in final development.">
-<meta property="og:url" content="https://dtfseeds.com/games/weedopolis/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/games/dtf-route.css">
-</head><body class="route-placeholder" data-route-state="candidate" style="--route-accent:#d9bc73">
-<main class="route-placeholder-card">
-  <div class="route-placeholder-icon">🏙️</div>
-  <span class="route-placeholder-badge">Release Candidate</span>
-  <h1>Weedopolis: Strain City Edition</h1>
-  <p class="route-placeholder-tagline">The cannabis property trading game</p>
-  <p class="route-placeholder-copy">Buy strains, build grow rooms, corner the market, and bankrupt your friends across the Strain City board. Cannabis-themed Monopoly from DTF Genetics — in final development.</p>
-  <div class="route-placeholder-actions">
-    <a class="route-placeholder-button back" href="/games/">← Game Hub</a>
-    <a class="route-placeholder-button learn" href="/learn/">THC Learn</a>
-  </div>
-  <p class="route-placeholder-note">Check the Game Hub for live status updates</p>
-</main>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weedopolis: Strain City Edition | DTF Genetics</title>
+  <meta name="description" content="Play Weedopolis: Strain City Edition, an original adult cannabis-themed property-trading game from DTF Genetics." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="theme-color" content="#102d20" />
+  <link rel="canonical" href="https://dtfseeds.com/games/weedopolis/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DTF Genetics" />
+  <meta property="og:title" content="Weedopolis: Strain City Edition" />
+  <meta property="og:description" content="An original adult cannabis-themed property-trading game from DTF Genetics." />
+  <meta property="og:url" content="https://dtfseeds.com/games/weedopolis/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Weedopolis: Strain City Edition" />
+  <meta name="twitter:description" content="Play the adult cannabis-themed property-trading game from DTF Genetics." />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Weedopolis: Strain City Edition",
+      "url": "https://dtfseeds.com/games/weedopolis/",
+      "description": "An original adult cannabis-themed property-trading browser game from DTF Genetics.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Modern web browser",
+      "isAccessibleForFree": true,
+      "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 8},
+      "audience": {"@type": "PeopleAudience", "suggestedMinAge": 18},
+      "publisher": {"@type": "Organization", "name": "DTF Genetics", "url": "https://dtfseeds.com/"}
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="approved-assets.css" />
+  <link rel="stylesheet" href="runtime-assets.css" />
+  <link rel="stylesheet" href="master-board-overlay.css" />
+  <link rel="stylesheet" href="trading.css" />
+  <link rel="stylesheet" href="production-interactions.css" />
+  <link rel="stylesheet" href="city.css" />
+  <link rel="stylesheet" href="online.css" />
+  <meta name="weedopolis-multiplayer-endpoint" content="" />
+</head>
+<body id="top">
+  <header class="game-command-bar" aria-label="Weedopolis game controls">
+    <div class="command-left">
+      <a class="icon-button" href="https://dtfseeds.com/games/" aria-label="Return to DTF Game Hub">☰</a>
+      <div class="game-identity">
+        <span class="brand-kicker">DTF Genetics</span>
+        <strong>Weedopolis</strong>
+        <span>Strain City Edition</span>
+      </div>
+    </div>
+
+    <div class="command-right">
+      <div class="bud-bucks-display" aria-label="Current Bud Bucks balance">
+        <span class="bud-icon" aria-hidden="true">❧</span>
+        <span><small>Bud Bucks</small><strong id="currentBalance">1,500</strong></span>
+      </div>
+      <button id="soundToggleBtn" type="button" class="utility-button" aria-pressed="false">Sound off</button>
+      <button id="audioSettingsBtn" type="button" class="utility-button" aria-label="Audio settings">Audio</button>
+      <button id="matchResultsBtn" type="button" class="utility-button" hidden>Match results</button>
+      <button id="loadGameBtn" type="button" class="utility-button">Load</button>
+      <button id="newGameTopBtn" type="button" class="utility-button">New Game</button>
+    </div>
+  </header>
+
+  <dialog id="audioSettings" aria-labelledby="audioSettingsTitle"><h2 id="audioSettingsTitle">Audio settings</h2><label for="effectsVolume">Sound effects volume</label><input id="effectsVolume" type="range" min="0" max="100" value="70"><label for="musicVolume">Background music volume</label><input id="musicVolume" type="range" min="0" max="100" value="25"><p>Use the Sound button to enable audio. Music is an original synthesized Strain City score.</p><button id="audioSettingsClose" type="button">Done</button></dialog>
+  <dialog id="matchResults" aria-labelledby="matchResultsTitle"><h2 id="matchResultsTitle">Match results</h2><div id="matchResultsContent"></div><p id="matchOnlineNotice" hidden>Online rematches require every room member to vote. You can withdraw your vote from the lobby before everyone agrees.</p><button id="matchRematch" type="button">Play rematch</button><button id="matchResultsClose" type="button">Close</button></dialog>
+  <main class="game-shell" data-ui-standard="premium-responsive-shell-v1" data-art-standard="weedopolis-v1-master">
+    <section id="setupPanel" class="panel setup-panel parchment-panel">
+      <p class="section-kicker">New Session</p>
+      <h1>Start Weedopolis</h1>
+      <p>Play locally with 2–8 people or challenge up to seven computer opponents. Each player begins with 1,500 Bud Bucks.</p>
+      <details class="session-guide">
+        <summary>How to play</summary>
+        <ol>
+          <li>Roll the dice and follow the landing instructions.</li>
+          <li>Buy available ownership spaces or send them to auction.</li>
+          <li>Collect complete color groups and develop them evenly with Grow Tents and Dispensaries.</li>
+          <li>Collect rent, trade with opponents and manage mortgages to stay solvent.</li>
+          <li>End your turn after resolving required actions. The last solvent player wins.</li>
+        </ol>
+        <p>Your local game saves automatically. Use Load to resume.</p>
+      </details>
+      <div class="player-name-grid" id="playerNameGrid"></div>
+      <details class="character-selection"><summary>Choose playable characters (local games)</summary><div id="characterChoices"></div></details>
+      <button id="startGameBtn" type="button" class="primary">Start Session</button>
+    </section>
+
+    <section id="onlineLobby" class="panel parchment-panel online-lobby" hidden aria-label="Online multiplayer">
+      <h2>Online multiplayer</h2><p id="onlineStatus" role="status" aria-live="polite"></p>
+      <div id="onlineEntry"><label>Player name <input id="onlineName" maxlength="120" value="Player" /></label><label>Room capacity <select id="onlineCapacity"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label><button id="onlineCreate" type="button">Create room</button><label>Invitation code <input id="onlineCode" maxlength="12" autocomplete="off" /></label><button id="onlineJoin" type="button">Join room</button><button id="onlineResume" type="button">Resume online match</button></div>
+      <div id="onlineControls" hidden><p>Room: <strong id="onlineInvite"></strong></p><ul id="onlineRoster"></ul><button id="onlineCopy" type="button">Copy invitation</button><label id="onlineCharacterLabel">Your character <select id="onlineCharacter" aria-label="Online character"></select></label><details><summary>Match settings</summary><p id="onlineSettingsSummary"></p><form id="onlineSettingsForm" hidden><label>Turn seconds <input id="onlineTurnSeconds" type="number" min="30" max="300" step="1" required></label><label>Auction seconds <input id="onlineAuctionSeconds" type="number" min="15" max="180" step="1" required></label><label>Trade seconds <input id="onlineTradeSeconds" type="number" min="15" max="180" step="1" required></label><p>Changing settings resets everyone’s ready status.</p><button type="submit">Save match settings</button></form></details><p id="onlineRematchStatus" role="status"></p><details><summary>Room match history and achievements</summary><div id="onlineHistory"></div></details><button id="onlineRematchVote" type="button" hidden>Vote for rematch</button><button id="onlineReady" type="button">Ready</button><button id="onlineStart" type="button">Start online game</button><button id="onlineLeave" type="button">Disconnect</button></div>
+    </section>
+    <section class="play-stage" aria-labelledby="weedopolis-board-title">
+      <h2 id="weedopolis-board-title" class="visually-hidden">Weedopolis game board</h2>
+
+      <button id="cityToggle" type="button" aria-pressed="false">3D City</button>
+      <section id="cityViewport" hidden aria-label="3D Strain City"><div id="cityLabels"></div><div class="city-hud"><strong id="cityLocation">Strain City</strong><button id="cityOverview" type="button">Full board</button><button id="cityFollow" type="button">Follow player</button><button id="cityLighting" type="button">Lighting: day</button><button id="cityQuality" type="button">Graphics: auto</button><button id="cityWeather" type="button">Weather: clear</button><button id="cityResults" type="button" hidden>Results</button><button id="cityExit" type="button">Exit 3D</button></div><div id="cityBalances" class="city-balances" aria-label="Player balances"></div><div id="cityTransaction" class="city-transaction" role="status" aria-live="polite"></div><section class="city-action-panel" aria-label="Current gameplay actions"><select id="cityLocationPicker" aria-label="Explore city location"><option value="">Explore all 40 locations</option></select><div id="cityPropertyInfo"></div><div id="cityTurnActions"></div><button id="cityDetails" type="button">Property details</button><button id="cityTradeToggle" type="button" aria-expanded="false" aria-controls="cityTradeDesk">Trade</button><div id="cityTradeDesk" hidden></div></section></section>
+      <div class="board-frame" data-art-status="v1-master-loaded">
+        <div class="board-art-slot" role="img" aria-label="Weedopolis game board artwork"></div>
+        <div id="board" class="board" aria-label="Interactive Weedopolis board"></div>
+      </div>
+
+      <p class="asset-status-note">
+        Board artwork, interactive spaces, player tokens, and property actions stay synchronized throughout the match.
+      </p>
+    </section>
+
+    <aside class="game-rail" aria-label="Game information and controls">
+      <section id="turnSection" class="panel parchment-panel turn-card" tabindex="-1">
+        <div class="panel-heading">
+          <span class="section-kicker">Current Turn</span>
+          <span class="panel-ornament" aria-hidden="true">❧</span>
+        </div>
+        <div id="turnPanel"></div>
+      </section>
+
+      <section id="playersSection" class="panel dark-panel players-card">
+        <div class="panel-heading">
+          <h2>Players</h2>
+          <span class="panel-ornament" aria-hidden="true">❧</span>
+        </div>
+        <div id="playersPanel"></div>
+      </section>
+
+      <section id="propertySection" class="panel parchment-panel property-management-card">
+        <div class="panel-heading">
+          <h2>Property Manager</h2>
+          <span class="asset-chip" id="propertyAssetChip">Property card</span>
+        </div>
+        <div class="property-art-slot" id="propertyArtSlot" data-art-status="verified-master-mapped" role="img" aria-label="Selected Weedopolis deed artwork">
+          <span id="propertyArtFallback">Select a property</span>
+        </div>
+        <div id="managePanel"></div>
+      </section>
+
+      <section id="logSection" class="panel dark-panel game-log-card">
+        <div class="panel-heading">
+          <h2>Game Log</h2>
+          <span class="panel-ornament" aria-hidden="true">❧</span>
+        </div>
+        <ol id="logPanel" class="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <nav class="mobile-game-dock" aria-label="Mobile game navigation">
+    <a href="#weedopolis-board-title">Board</a>
+    <a href="#propertySection">Property</a>
+    <button id="mobileRollBtn" type="button" disabled>Roll Dice</button>
+    <a href="#logSection">Log</a>
+    <a href="#playersSection">Players</a>
+  </nav>
+
+  <noscript><p>Weedopolis requires JavaScript to run. Enable JavaScript and reload the page.</p></noscript>
+
+  <script src="js/weedopolis-edition.js"></script>
+  <script src="js/weedopolis-master-overrides.js"></script>
+  <script src="js/weedopolis-assets.js"></script>
+  <script src="js/weedopolis-engine.js"></script>
+  <script src="js/weedopolis-solvency.js"></script>
+  <script src="js/weedopolis-trading.js"></script>
+  <script src="js/weedopolis-approved-decks.js"></script>
+  <script src="js/weedopolis-ui.js"></script>
+  <script type="module" src="js/weedopolis-audio.js"></script>
+  <script src="js/weedopolis-mobile-turn-dock.js"></script>
+  <script src="js/weedopolis-trade-ui.js"></script>
+  <script type="module" src="js/weedopolis-city.js"></script>
+  <script type="module" src="js/weedopolis-online-ui.js"></script>
+  <script type="module" src="js/weedopolis-results-ui.js"></script>
+</body>
+</html>
