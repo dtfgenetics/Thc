@@ -80,8 +80,8 @@
     }
   ],
   "summary": {
-    "gameCount": 31,
-    "compliantCount": 25,
+    "gameCount": 32,
+    "compliantCount": 26,
     "debtCount": 6,
     "gamesWithDebt": 6
   },
@@ -703,6 +703,25 @@
         "persistenceProfile": "progress",
         "networkProfile": "local",
         "contentProfile": "versioned-balance",
+        "performanceProfile": "tiny-ui",
+        "securityProfile": "local",
+        "accessibilityProfile": "text-ui",
+        "autonomousPlaytestProfile": "planned"
+      },
+      "compliant": true,
+      "debt": []
+    },
+    {
+      "id": "chess-checkers",
+      "title": "Chess & Checkers",
+      "releaseStatus": "packaged",
+      "profile": {
+        "gameplayProfile": "board-simulation",
+        "rendererProfile": "dom",
+        "sessionProfile": "medium",
+        "persistenceProfile": "progress",
+        "networkProfile": "local",
+        "contentProfile": "static",
         "performanceProfile": "tiny-ui",
         "securityProfile": "local",
         "accessibilityProfile": "text-ui",

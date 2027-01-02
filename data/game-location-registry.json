@@ -44,6 +44,9 @@
     "bagseed to legacy": "high-life",
     "high-lines": "high-lines",
     "high lines": "high-lines",
+    "chess-checkers": "chess-checkers",
+    "chess & checkers": "chess-checkers",
+    "chess and checkers": "chess-checkers",
     "kush-kings": "kush-kings",
     "kush kings chess": "kush-kings",
     "thc chess": "kush-kings",
@@ -1403,6 +1406,36 @@
       },
       "notes": [
         "Local deterministic game candidate; live production acceptance remains outstanding."
+      ]
+    },
+    {
+      "id": "chess-checkers",
+      "title": "Chess & Checkers",
+      "aliases": [
+        "chess-checkers",
+        "chess & checkers",
+        "chess and checkers"
+      ],
+      "publicRoute": "/games/chess-checkers/",
+      "production": {
+        "repository": "dtfgenetics/Thc",
+        "sourcePaths": [
+          "site/public-route-patch/games/chess-checkers"
+        ],
+        "sourceOfTruth": "site/public-route-patch/games/chess-checkers/index.html",
+        "integrationRepository": "dtfgenetics/Thc",
+        "integrationPath": "site/public-route-patch/games/chess-checkers",
+        "integrationMode": "local-static",
+        "runtimePath": "site/public-route-patch/games/chess-checkers",
+        "deploymentStatus": "ready-to-package",
+        "build": "node scripts/test-chess-checkers.mjs && node --check site/public-route-patch/games/chess-checkers/chess-checkers.js && test -s site/public-route-patch/games/chess-checkers/index.html && test -s site/public-route-patch/games/chess-checkers/chess-checkers.css",
+        "defaultBranch": "main",
+        "locationVerifiedAt": "2027-01-02"
+      },
+      "developmentLocations": [],
+      "assets": null,
+      "notes": [
+        "Runtime lives in the public-route patch. Packaging requires the public-apps ready-to-package registration so the suite allowlist copies /games/chess-checkers/."
       ]
     }
   ],
