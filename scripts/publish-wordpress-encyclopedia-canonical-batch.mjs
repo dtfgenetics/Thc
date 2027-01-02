@@ -8,8 +8,10 @@ import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
 import { learnerFacingWorkedExampleFor } from './lib/encyclopedia-worked-examples.mjs';
 import { encyclopediaStructuredDataHtml } from './lib/encyclopedia-structured-data.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
+import { encyclopediaArticleHtml, hasArticle, validateArticle } from './lib/encyclopedia-article.mjs';
 import { preserveExistingLessonVisual } from './lib/encyclopedia-visual-preservation.mjs';
 
+const articleAssetBase=process.env.ENCYCLOPEDIA_ASSET_BASE||'https://raw.githubusercontent.com/dtfgenetics/Thc/main/site/wordpress/assets/';
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const user=process.env.WP_API_USERNAME;
 const pass=process.env.WP_API_PASSWORD;
@@ -81,6 +83,10 @@ for(const file of batch.lessonFiles){
     throw new Error(`${lesson.id} is blocked from publication by reviewControl.publicationAuthorized=false`);
   }
   assertPublicationCopyClean(lesson);
+  if(hasArticle(lesson)){
+    const errors=validateArticle(lesson,new Set(registryById.keys()));
+    if(errors.length) throw new Error(`${lesson.id} article is invalid: ${errors.join('; ')}`);
+  }
   await loadSourceRegisterForLessonFile(file);
   lessons.push({...lesson,_sourceFile:file});
 }
@@ -329,7 +335,7 @@ const published=[];
 // Serialize lesson mutations; on failure no later lesson starts.
 for(const [index,lesson] of lessons.entries()){
   const slug=stableSlug(lesson.id);
-  const page=await upsertPage({slug,title:`${lesson.id} — ${lesson.title}`,parent:encyclopedia.id,content:articleHtml(lesson),excerpt:lesson.objective});
+  const page=await upsertPage({slug,title:`${lesson.id} — ${lesson.title}`,parent:encyclopedia.id,content:lessonHtml(lesson),excerpt:lesson.objective});
   published[index]={id:lesson.id,title:lesson.title,slug,pageId:page.id,link:page.link,sourceFile:lesson._sourceFile,sourceFingerprint:fingerprintOf(lesson)};
 }
 const children=await allChildren(encyclopedia.id);
@@ -338,3 +344,9 @@ const report={batch:batch.batch,source:batch.source,index:{pageId:encyclopedia.i
 await writeFile(path.join(backupDir,'encyclopedia-publication-report.json'),JSON.stringify(report,null,2));
 await writeFile(path.join(backupRoot,'latest-backup-path.txt'),backupDir+'\n');
 console.log(JSON.stringify(report,null,2));
+
+// Lessons with an encyclopedia article use the reference layout; the rest keep the lesson layout.
+function lessonHtml(a){
+  if(!hasArticle(a)) return articleHtml(a);
+  return encyclopediaArticleHtml(a,{titleOf:id=>registryTitleById.get(id)||id,assetBase:articleAssetBase,fingerprint:fingerprintOf(a),structuredData:encyclopediaStructuredDataHtml(a,{site}),navHtml:lessonNav(a).replace('thc-lesson-nav','enc-nav')});
+}

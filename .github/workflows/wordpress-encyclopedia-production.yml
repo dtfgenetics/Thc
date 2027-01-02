@@ -284,7 +284,7 @@ jobs:
                 --header 'Pragma: no-cache' \
                 "$WP_SITE_URL${route}?dtf_encyclopedia=${GITHUB_RUN_ID}-${attempt}" \
                 --output "$body"
-              if grep -Fqi -- "$id" "$body" && grep -Fqi -- 'Educational reference' "$body" && grep -Fqi -- 'Terms to know' "$body" && grep -Fqi -- 'Related tools' "$body"; then found=1; break; fi
+              if grep -Fqi -- "$id" "$body" && { { grep -Fq -- 'data-thc-lesson-layout="encyclopedia-article-v1"' "$body" && grep -Fq -- 'id="references"' "$body"; } || { grep -Fqi -- 'Educational reference' "$body" && grep -Fqi -- 'Terms to know' "$body" && grep -Fqi -- 'Related tools' "$body"; }; }; then found=1; break; fi
               sleep 8
             done
             [[ "$found" -eq 1 ]] || { echo "Visitor verification failed for $route" >&2; head -c 4000 "$body" >&2 || true; exit 1; }

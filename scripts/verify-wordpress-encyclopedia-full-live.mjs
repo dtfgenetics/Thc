@@ -104,7 +104,9 @@ async function verify(id){
       if(contentType!=='text/html') throw new Error(`expected HTML lesson, received ${contentType||'no content type'}`);
       const html=await res.text();
       if(!html.includes(`data-thc-encyclopedia-id="${id}"`)) throw new Error('missing canonical lesson marker');
-      if(!html.includes('Key concepts · Terms to know')) throw new Error('missing key concepts / terms section');
+      const isArticle=html.includes('data-thc-lesson-layout="encyclopedia-article-v1"');
+      if(isArticle&&!html.includes('id="references"')) throw new Error('missing article references');
+      if(!isArticle&&!html.includes('Key concepts · Terms to know')) throw new Error('missing key concepts / terms section');
       const observed=html.match(/data-thc-source-fingerprint=["']([0-9a-f]{24})["']/i)?.[1]||null;
       if(observed!==expectedFingerprints.get(id)) throw new Error(`canonical source fingerprint mismatch: expected ${expectedFingerprints.get(id)}, observed ${observed||'missing'}`);
       if(!hasLessonStructuredData(html,id,canonical.href)) throw new Error('canonical structured-data identity missing or invalid');

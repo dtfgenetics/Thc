@@ -10,6 +10,7 @@ export function fingerprintOf(a){
     coreScience:a.coreScience,cultivationRelevance:a.cultivationRelevance,
     measureAndRecord:a.measureAndRecord,misconceptions:a.misconceptions,
     evidenceLimits:a.evidenceLimits,crossLinks:a.crossLinks,
-    sourceNotes:a.sourceNotes,assessment:effectiveLessonAssessment(a).prompts
+    sourceNotes:a.sourceNotes,assessment:effectiveLessonAssessment(a).prompts,
+    article:a.article // omitted by JSON.stringify when a lesson has no article
   })).digest('hex').slice(0,24);
 }
