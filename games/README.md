@@ -44,4 +44,6 @@ Existing games remain supported regardless of older manifest schema shape. The s
 
 High Land is implemented in `apps/high-land-web` in this repository. Weedopolis, THC U Know, THC Weekly Crossword, Kush Kings Chess, Who Took It?, Terpocalypse, PhenoQuest, and other assigned projects use their own repositories as recorded in `data/project-registry.json` and `site/deployment/public-apps.json`.
 
+Genetic Wars is maintained in [dtfgenetics/Thc-tcg](https://github.com/dtfgenetics/Thc-tcg).
+
 A project directory appearing here does not mean it is production-ready. Read each `game.json`/README status and release gates before deployment.
