@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Seedling growth stage">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#a8d876" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#3d7a49" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#07170f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d4329"/>
+      <stop offset="35%" stop-color="#9e643e"/>
+      <stop offset="75%" stop-color="#7c4b2c"/>
+      <stop offset="100%" stop-color="#4e2f1b"/>
+    </linearGradient>
+    <linearGradient id="potRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#875434"/>
+      <stop offset="40%" stop-color="#bc7d51"/>
+      <stop offset="100%" stop-color="#5d3820"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b4e27b"/>
+      <stop offset="60%" stop-color="#5fa14b"/>
+      <stop offset="100%" stop-color="#2f6c3c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="110" cy="108" rx="95" ry="90" fill="url(#glow)"/>
+  <ellipse cx="110" cy="196" rx="64" ry="10" fill="#030a06" opacity="0.65"/>
+  <path d="M62 146L72 192C73 196 89 199 110 199C131 199 147 196 148 192L158 146Z" fill="url(#pot)" stroke="#d5b15a" stroke-width="1" stroke-opacity="0.35"/>
+  <ellipse cx="110" cy="146" rx="50" ry="12" fill="url(#potRim)" stroke="#d5b15a" stroke-width="1" stroke-opacity="0.5"/>
+  <ellipse cx="110" cy="146" rx="42" ry="8.5" fill="#322113"/>
+  <path d="M66.5 166C81 171 139 171 153.5 166" fill="none" stroke="#d5b15a" stroke-width="1.4" opacity="0.55"/>
+  <path d="M84 147C94 139 126 139 136 147Z" fill="#463120"/>
+  <!-- Tender stem -->
+  <path d="M110 143C109 124 111 108 110 88" stroke="#8ec162" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M108.5 140C108 124 109.5 109 109 92" stroke="#c8ec96" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <!-- Cotyledons (round baby leaves) -->
+  <path d="M109 112C95 113 84 106 80 96C92 94 103 99 109 112Z" fill="#6cad52" stroke="#2c6134" stroke-width="1"/>
+  <path d="M111 112C125 113 136 106 140 96C128 94 117 99 111 112Z" fill="#6cad52" stroke="#2c6134" stroke-width="1"/>
+  <!-- First true serrated leaves -->
+  <path d="M110 92C90 91 71 78 65 60C83 60 101 70 110 92Z" fill="url(#leaf)" stroke="#234e2a" stroke-width="1.1"/>
+  <path d="M110 92C130 91 149 78 155 60C137 60 119 70 110 92Z" fill="url(#leaf)" stroke="#234e2a" stroke-width="1.1"/>
+  <!-- Veins -->
+  <path d="M108 90L72 64M112 90L148 64" stroke="#e5f8c8" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+  <!-- Tiny crown shoot -->
+  <path d="M110 88C104 75 105 63 110 53C115 63 116 75 110 88Z" fill="#c3eb88" stroke="#356e3b" stroke-width="1"/>
+  <!-- Dewdrop -->
+  <circle cx="84" cy="70" r="2.6" fill="#dff6ff" opacity="0.85"/>
+  <circle cx="136" cy="72" r="2" fill="#f0d887" opacity="0.75"/>
+</svg>

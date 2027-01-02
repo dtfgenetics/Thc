@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "thc-rpg",
+  "basePath": "./src/assets",
+  "brand": {
+    "favicon": {
+      "path": "./src/assets/brand/favicon.svg",
+      "type": "image/svg+xml",
+      "dimensions": "32x32",
+      "role": "Browser tab favicon"
+    },
+    "emblem": {
+      "path": "./src/assets/brand/thc-rpg-emblem.svg",
+      "type": "image/svg+xml",
+      "dimensions": "128x128",
+      "role": "Title screen and loading emblem"
+    }
+  },
+  "environment": {
+    "grow_room": {
+      "path": "./src/assets/environment/scene-grow-room.svg",
+      "type": "image/svg+xml",
+      "dimensions": "640x180",
+      "role": "Grow Room atmospheric banner"
+    },
+    "main_street": {
+      "path": "./src/assets/environment/scene-main-street.svg",
+      "type": "image/svg+xml",
+      "dimensions": "640x180",
+      "role": "Main Street cultivation district banner"
+    },
+    "mentor_shop": {
+      "path": "./src/assets/environment/scene-mentor-shop.svg",
+      "type": "image/svg+xml",
+      "dimensions": "640x180",
+      "role": "Mentor Shop apothecary counter banner"
+    }
+  },
+  "characters": {
+    "old_man_jenkins": {
+      "path": "./src/assets/characters/old-man-jenkins.svg",
+      "type": "image/svg+xml",
+      "dimensions": "160x160",
+      "role": "Old Man Jenkins master grower portrait"
+    }
+  },
+  "plants": {
+    "empty": {
+      "path": "./src/assets/plants/stage-empty.svg",
+      "type": "image/svg+xml",
+      "dimensions": "220x220",
+      "role": "Empty grow space planter"
+    },
+    "seed": {
+      "path": "./src/assets/plants/stage-seed.svg",
+      "type": "image/svg+xml",
+      "dimensions": "220x220",
+      "role": "Heirloom seed stage artwork"
+    },
+    "seedling": {
+      "path": "./src/assets/plants/stage-seedling.svg",
+      "type": "image/svg+xml",
+      "dimensions": "220x220",
+      "role": "Seedling stage artwork"
+    },
+    "vegetative": {
+      "path": "./src/assets/plants/stage-vegetative.svg",
+      "type": "image/svg+xml",
+      "dimensions": "220x220",
+      "role": "Vegetative canopy stage artwork"
+    },
+    "flowering": {
+      "path": "./src/assets/plants/stage-flowering.svg",
+      "type": "image/svg+xml",
+      "dimensions": "220x220",
+      "role": "Flowering stage artwork"
+    },
+    "harvest_ready": {
+      "path": "./src/assets/plants/stage-harvest-ready.svg",
+      "type": "image/svg+xml",
+      "dimensions": "220x220",
+      "role": "Harvest-ready peak maturity artwork"
+    }
+  },
+  "ui": {
+    "icons": {
+      "path": "./src/assets/ui/icons.svg",
+      "type": "image/svg+xml",
+      "dimensions": "24x24 symbol sprite",
+      "role": "Unified HUD, action bar, stat, and dialog vector icon sprite"
+    }
+  }
+}

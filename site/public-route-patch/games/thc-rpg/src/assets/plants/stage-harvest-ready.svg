@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Harvest-ready peak maturity stage">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#f6e3a1" stop-opacity="0.48"/>
+      <stop offset="45%" stop-color="#d5b15a" stop-opacity="0.2"/>
+      <stop offset="75%" stop-color="#6f9847" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#07170f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d4329"/>
+      <stop offset="35%" stop-color="#b17449"/>
+      <stop offset="75%" stop-color="#845130"/>
+      <stop offset="100%" stop-color="#4e2f1b"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b88d32"/>
+      <stop offset="50%" stop-color="#f6e3a1"/>
+      <stop offset="100%" stop-color="#9e7625"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#98cf67"/>
+      <stop offset="55%" stop-color="#3e7d44"/>
+      <stop offset="100%" stop-color="#1b4326"/>
+    </linearGradient>
+    <linearGradient id="cola" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#f5f1cc"/>
+      <stop offset="32%" stop-color="#b4dd85"/>
+      <stop offset="72%" stop-color="#5a944a"/>
+      <stop offset="100%" stop-color="#2f5e33"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="110" cy="96" rx="108" ry="96" fill="url(#aura)"/>
+  <!-- Radiant golden harvest ring -->
+  <circle cx="110" cy="74" r="66" fill="none" stroke="url(#goldRim)" stroke-width="1.3" stroke-dasharray="4 6" opacity="0.65"/>
+  <ellipse cx="110" cy="196" rx="64" ry="10" fill="#030a06" opacity="0.65"/>
+  <!-- Pot -->
+  <path d="M62 146L72 192C73 196 89 199 110 199C131 199 147 196 148 192L158 146Z" fill="url(#pot)" stroke="#f0d887" stroke-width="1.2" stroke-opacity="0.6"/>
+  <ellipse cx="110" cy="146" rx="50" ry="12" fill="url(#goldRim)"/>
+  <ellipse cx="110" cy="146" rx="44" ry="9" fill="#322113"/>
+  <path d="M66.5 166C81 171 139 171 153.5 166" fill="none" stroke="#f0d887" stroke-width="2" opacity="0.85"/>
+  <!-- Stalk -->
+  <path d="M110 146V48" stroke="#4f823d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M110 120L64 86M110 120L156 86M110 92L70 54M110 92L150 54" stroke="#447335" stroke-width="4" stroke-linecap="round"/>
+  <!-- Deep canopy leaves with golden edge glow -->
+  <g fill="url(#leaf)" stroke="#1a3d22" stroke-width="1">
+    <path d="M110 130C76 134 48 122 36 100C64 96 90 106 110 130Z"/>
+    <path d="M110 130C144 134 172 122 184 100C156 96 130 106 110 130Z"/>
+    <path d="M72 98C46 94 30 78 24 58C46 60 64 74 72 98Z"/>
+    <path d="M148 98C174 94 190 78 196 58C174 60 156 74 148 98Z"/>
+  </g>
+  <!-- Heavy side colas -->
+  <ellipse cx="64" cy="68" rx="17" ry="26" transform="rotate(-24 64 68)" fill="url(#cola)" stroke="#356633" stroke-width="1.2"/>
+  <ellipse cx="156" cy="68" rx="17" ry="26" transform="rotate(24 156 68)" fill="url(#cola)" stroke="#356633" stroke-width="1.2"/>
+  <ellipse cx="62" cy="102" rx="12" ry="15" transform="rotate(-32 62 102)" fill="#96cb6a" stroke="#285229" stroke-width="1"/>
+  <ellipse cx="158" cy="102" rx="12" ry="15" transform="rotate(32 158 102)" fill="#96cb6a" stroke="#285229" stroke-width="1"/>
+  <!-- Trophy main crown cola -->
+  <path d="M110 12C127 24 135 48 131 76C128 91 120 99 110 102C100 99 92 91 89 76C85 48 93 24 110 12Z" fill="url(#cola)" stroke="#d5b15a" stroke-width="1.4"/>
+  <!-- Sugar leaves -->
+  <g fill="#c2e48f">
+    <path d="M92 66L72 56L91 50Z"/>
+    <path d="M128 66L148 56L129 50Z"/>
+    <path d="M94 42L77 32L95 28Z"/>
+    <path d="M126 42L143 32L125 28Z"/>
+  </g>
+  <!-- Mature amber pistils -->
+  <g stroke="#f0952d" stroke-width="1.7" stroke-linecap="round" fill="none">
+    <path d="M102 26C95 21 96 15 101 13"/>
+    <path d="M118 28C125 23 126 17 121 14"/>
+    <path d="M99 50C91 46 89 41 94 38"/>
+    <path d="M121 52C129 48 131 42 126 40"/>
+    <path d="M55 58C49 51 52 45 58 46"/>
+    <path d="M165 58C171 51 168 45 162 46"/>
+  </g>
+  <!-- Shimmering golden trichome crystal stars -->
+  <g fill="#fff6cf">
+    <path d="M110 18L111.8 23.2L117 25L111.8 26.8L110 32L108.2 26.8L103 25L108.2 23.2Z"/>
+    <path d="M62 52L63.3 55.7L67 57L63.3 58.3L62 62L60.7 58.3L57 57L60.7 55.7Z" opacity="0.9"/>
+    <path d="M158 52L159.3 55.7L163 57L159.3 58.3L158 62L156.7 58.3L153 57L156.7 55.7Z" opacity="0.9"/>
+    <circle cx="105" cy="44" r="2"/>
+    <circle cx="117" cy="58" r="1.9"/>
+    <circle cx="102" cy="74" r="2.1"/>
+    <circle cx="119" cy="80" r="1.7"/>
+    <circle cx="42" cy="36" r="2.2" fill="#f6e3a1"/>
+    <circle cx="178" cy="38" r="2.2" fill="#f6e3a1"/>
+  </g>
+</svg>

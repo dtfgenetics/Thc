@@ -1,0 +1,32 @@
+{
+  "id": "thc-rpg",
+  "title": "THC RPG — The First Seed",
+  "route": "/games/thc-rpg/",
+  "runtime": "static-es-modules",
+  "status": "release-candidate",
+  "version": "2.1.0",
+  "players": "1",
+  "input": ["keyboard", "mouse", "touch"],
+  "artifact": "thc-rpg-production-build",
+  "saveVersion": 6,
+  "features": [
+    "six-chapter cultivation RPG progression",
+    "deterministic phenotype variation",
+    "environment and equipment simulation",
+    "persistent Pheno Grow Journal",
+    "Keeper selection with quest progression",
+    "Keeper cutting propagation and exact phenotype replanting",
+    "Clone Proof post-selection chapter",
+    "Zestberry genetics unlock and advanced trial chapter",
+    "backward-compatible save migration",
+    "responsive keyboard, mouse, and touch controls",
+    "deterministic shipped-UI validation"
+  ],
+  "promotionGate": {
+    "standaloneCI": "required",
+    "deterministicUiValidation": "required",
+    "routeValidation": "required",
+    "centralPackaging": "required",
+    "liveVerification": "required-before-production-ready"
+  }
+}
