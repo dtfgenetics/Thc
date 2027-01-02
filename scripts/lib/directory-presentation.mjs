@@ -74,19 +74,3 @@ export function renderDirectorySection(source, kind, presentation) {
   const section = '<section class="dtf-hub-directory" aria-label="' + spec.title + '"><style>' + directoryCSS + '</style><h2>' + esc(spec.title) + '</h2>' + groups + '</section>';
   return source.replace(pattern, () => section);
 }
-
-/** Keep the main THC Lab entry points visible and tuck the complete directory below. */
-export function renderLabOverview(directory, artwork) {
-  const tiles = directory.thcLab.groups.flatMap(group => group.tiles);
-  const byId = id => {
-    const tile = [...tiles, ...directory.home].find(item => item.id === id);
-    if (!tile) throw new Error('Missing THC Lab destination: ' + id);
-    return tile;
-  };
-  const primary = [byId('encyclopedia'), byId('academy'), {...byId('tools'), label:'Tools', artwork:'light-lab'}, byId('atlas'), {...byId('game-hub'), label:'Games'}];
-  const recommended = ['growlens','grow-doc','ph-meter','tds-meter','vpd-chart','ppfd-chart'].map(byId);
-  const grid = (items,label) => renderDirectoryGrid(items,artwork).replace('aria-label="Directory"','aria-label="'+esc(label)+'"');
-  const all = directory.thcLab.groups.map(group => '<h3>'+esc(group.label)+'</h3>'+grid(group.tiles,group.label)).join('');
-  return '<section class="dtf-lab-overview" aria-label="Explore THC Lab"><h2>Explore THC Lab</h2>'+grid(primary,'Main categories')+'</section><section class="dtf-lab-recommended" aria-label="Recommended tools"><h2>Recommended tools</h2>'+grid(recommended,'Recommended tools')+'</section><details class="dtf-lab-all"><summary>Browse all learning resources and tools</summary>'+all+'</details>';
-}
-export const labOverviewCSS = '.dtf-lab-all{max-width:1200px;margin:24px auto;border:1px solid #29452d;border-radius:12px;padding:12px}.dtf-lab-all summary{cursor:pointer;color:#e2d19a;min-height:44px;display:list-item;padding:10px 4px}.dtf-lab-all summary:focus-visible{outline:3px solid #7ee02c}.dtf-lab-all h3{margin-top:24px}.dtf-lab-overview h2,.dtf-lab-recommended h2{color:#e2d19a}@media(min-width:1000px){.dtf-lab-overview .dtf-directory-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}';
