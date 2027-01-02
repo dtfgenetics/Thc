@@ -42,7 +42,24 @@ jobs:
       - name: Validate live audit script
         run: node --check scripts/verify-thc-rpg-live.mjs
 
+      - name: Validate proposed THC RPG pin
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision_file='site/public-route-patch/games/thc-rpg/source-revision.txt'
+          test -s "$revision_file"
+          grep -Fqx 'repository=dtfgenetics/Thc-rpg' "$revision_file"
+          grep -Fqx 'route=/games/thc-rpg/' "$revision_file"
+          grep -Fqx 'release=2.1.0' "$revision_file"
+          grep -Fqx 'artifact=thc-rpg-production-build' "$revision_file"
+          revision="$(sed -n 's/^commit=//p' "$revision_file")"
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          echo "Proposed THC RPG source pin is structurally valid: $revision"
+          echo "Live exact-revision verification is deferred until after the protected deployment workflow succeeds."
+
       - name: Verify live THC RPG release
+        if: github.event_name != 'pull_request'
         env:
           SITE: https://dtfseeds.com
         run: node scripts/verify-thc-rpg-live.mjs
@@ -54,8 +71,8 @@ jobs:
             echo '## THC RPG production verification'
             echo
             echo '- Route: https://dtfseeds.com/games/thc-rpg/'
-            echo '- Requires the exact pinned standalone source revision and 2.1.0 release manifest.'
+            echo '- Pull requests validate the proposed exact source pin without requiring unmerged code to already be live.'
+            echo '- Post-deploy/manual/scheduled runs require the exact pinned standalone source revision and 2.1.0 release manifest.'
             echo '- Requires six-chapter campaign HTML plus local ES-module runtime assets.'
             echo '- Protects 44px touch targets, safe-area controls, reduced motion, forced colors, and save v6.'
-            echo '- Runs after successful public-suite deployments, on relevant pull requests, on demand, and daily.'
           } >> "$GITHUB_STEP_SUMMARY"
