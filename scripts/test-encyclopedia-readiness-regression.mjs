@@ -24,3 +24,7 @@ row=run(true,true,[a,a,{...b,sha256:'0'.repeat(64)}]);assert.equal(row.visual.ap
 row=run(true,true,[{...a,sha256:'0'.repeat(64)}]);assert.equal(row.visual.approved,false);assert.ok(row.blockers.includes('teaching_visual_not_approved'));
 console.log('Readiness regression fixtures PASS');
 }finally{fs.rmSync(root,{recursive:true,force:true});}
+
+// Run the checker regression tests in CI through this existing entry point.
+const checkerRegression = spawnSync(process.execPath, ["--test", fileURLToPath(new URL("./test-encyclopedia-checker-regressions.mjs", import.meta.url))], {stdio:"inherit"});
+if (checkerRegression.status !== 0) process.exit(checkerRegression.status || 1);

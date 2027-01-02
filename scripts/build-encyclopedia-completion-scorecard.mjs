@@ -4,10 +4,12 @@ import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-l
 import { effectiveLessonAssessment } from './lib/encyclopedia-assessment-v2.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 
+import { curatedVisualInventory, mergeCuratedVisuals } from './lib/encyclopedia-curated-visuals.mjs';
 const root=process.cwd();
 const registryState=loadEncyclopediaRegistry(root);
 const registry={entries:registryState.entries};
 const topics=JSON.parse(fs.readFileSync(path.join(root,'configuration/encyclopedia-topics.json'),'utf8')).topics||[];
+const curatedVisualById=curatedVisualInventory(root,registry.entries);
 const topicByPart=new Map(topics.map(topic=>[Number(topic.part),topic]));
 
 const canonicalLessons=readCanonicalEncyclopediaLessons(root);
@@ -35,7 +37,7 @@ const flattenText=value=>{
   if(typeof value==='object')return Object.values(value).map(flattenText).join(' ');
   return '';
 };
-const wordCount=value=>flattenText(value).trim().split(/\\s+/).filter(Boolean).length;
+const wordCount=value=>flattenText(value).trim().split(/\s+/).filter(Boolean).length;
 const coreScienceOf=l=>arr(l.coreScience).length?arr(l.coreScience):arr(l.sections?.mechanism);
 const cultivationOf=l=>arr(l.cultivationRelevance).length?arr(l.cultivationRelevance):arr(l.sections?.cultivationRelevance);
 const evidenceLimitsOf=l=>arr(l.evidenceLimits).length?arr(l.evidenceLimits):arr(l.sections?.evidenceLimits);
@@ -102,7 +104,7 @@ function scoreLesson(entry){
     criterion(depthMetrics.evidenceLimitsWords>=35,8,'evidence limits'),
     criterion(crossOf(l).length>=2,8,'cross-links'),
     criterion(depthMetrics.sourceCount>=3,12,'source notes / evidence'),
-    criterion(visualsOf(l).some(v=>v?.assetId&&v?.qaStatus==='approved')||Boolean(l.approvedVisualAssetId),8,'approved teaching visual'),
+    criterion(visualsOf(l).some(v=>v?.assetId&&v?.qaStatus==='approved')||Boolean(l.approvedVisualAssetId)||curatedVisualById.has(entry.id),8,'approved teaching visual'),
     criterion(checksOf(l).length>=3,7,'lesson-specific assessment'),
     criterion(Boolean(l.assessmentDesign?.answerRationaleStatus&&l.assessmentDesign.answerRationaleStatus!=='pending_independent_review')||arr(l.assessment?.answerRationales).length>=checksOf(l).length&&checksOf(l).length>=3,3,'assessment rationale / completion'),
     criterion(Boolean(l.reviewControl||l.revision),2,'release control')
