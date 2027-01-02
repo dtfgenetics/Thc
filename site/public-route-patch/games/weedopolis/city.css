@@ -1,0 +1,43 @@
+#cityViewport[hidden]{display:none!important}
+#cityToggle{min-height:44px;margin:.5rem 0}
+#cityViewport{position:relative;overflow:hidden;width:100%;height:clamp(420px,75vh,900px);border-radius:12px;background:#c4dccc}
+#cityViewport canvas{display:block;width:100%;height:100%;touch-action:none}
+#cityLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.city-label{position:absolute;left:0;top:0;pointer-events:auto;min-height:26px;max-width:145px;padding:3px 6px;background:#102d20e8;color:#fff4d4;border:1px solid #c4a65d;border-radius:6px;font-size:10px;line-height:1.2;white-space:normal}
+.city-label[hidden]{display:none}
+.city-hud{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;background:#102d20e8;border-radius:8px;color:white}
+.city-hud strong{flex:1 1 160px}.city-hud button{min-height:44px}
+.city-open .board-frame{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.city-open .game-shell{grid-template-columns:minmax(0,1fr) minmax(260px,310px)}
+@media(max-width:960px){.city-open .game-shell{grid-template-columns:minmax(0,1fr)}#cityViewport{height:60vh;min-height:360px}.city-label{font-size:9px;max-width:100px}}
+
+.city-label-selected{background:#f5e4ad;color:#122d20;border:2px solid #fff4c4;z-index:5;font-size:12px;font-weight:800;box-shadow:0 3px 12px #102d2066}
+.city-open #cityViewport{height:calc(100dvh - 150px);min-height:360px;max-height:none}
+
+.city-open #cityViewport{position:fixed;inset:0;z-index:1000;width:100vw;height:100dvh;min-height:0;border-radius:0}
+.city-open{overflow:hidden}
+.city-balances{position:absolute;top:88px;left:10px;right:10px;display:flex;gap:6px;overflow-x:auto;pointer-events:auto}
+.city-balance{flex:0 0 auto;padding:7px 10px;background:#102d20e8;color:#fff4d4;border:1px solid #7a947a;border-radius:8px;font-size:12px}
+.city-balance.current{border:2px solid #efd276}
+.city-action-panel{position:absolute;bottom:12px;left:12px;right:12px;margin:auto;max-width:720px;max-height:40dvh;overflow:auto;border-radius:12px;padding:12px;background:#102d20ed;color:#fff4d4;border:1px solid #c7a85c}
+.city-action-panel p{margin:5px 0;font-size:13px;line-height:1.4}.city-action-panel strong{font-size:18px}.city-action-panel button{min-height:44px;margin:3px 4px 0 0}.city-action-panel .primary{background:#f0d68a;color:#102d20}
+@media(max-width:600px){.city-hud{gap:4px;padding:5px}.city-hud strong{flex-basis:100%;font-size:12px}.city-hud button{font-size:11px;padding:5px}.city-balances{top:100px}.city-action-panel{bottom:8px;padding:8px}.city-action-panel strong{font-size:16px}}
+
+.city-auction-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}.city-auction-fields label{display:grid;gap:4px;font-size:12px}.city-auction-fields input{width:100%;min-height:44px;box-sizing:border-box;background:#f8efd8;color:#183528;border:1px solid #c7a85c;border-radius:6px;padding:8px}.city-card-notice{border-left:3px solid #efd276;padding:6px 9px;background:#294d37}.city-action-panel [role=status]{color:#ffdf9a}
+
+.city-deed{margin:6px 0;border-top:1px solid #6f856e;padding-top:6px}.city-deed summary{cursor:pointer;padding:6px 0;color:#f0d68a}.city-deed dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:4px 0;font-size:13px}.city-deed dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.city-action-panel select{width:100%;min-height:44px;padding:6px;background:#f8efd8;color:#183528;border:1px solid #c7a85c;border-radius:6px}.city-manage-actions{display:flex;flex-wrap:wrap;gap:4px}.city-label[data-mortgaged=true]{opacity:.7;text-decoration:line-through}
+
+#cityTradeDesk[hidden]{display:none!important}#cityTradeDesk .trade-desk{background:#f5ebd4;color:#183528;margin-top:8px;padding:10px;border-radius:8px}#cityTradeDesk .trade-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}#cityTradeDesk .trade-consent input{width:auto;min-width:22px;min-height:22px}#cityTradeDesk .trade-status{color:#183528}#cityTradeDesk .trade-status.warning{color:#8b321b}
+
+.city-landmark-name{display:block;color:#f0d68a;font-size:12px;letter-spacing:.035em;margin-top:2px}.city-label-selected{box-shadow:0 0 0 2px #8ac17b,0 4px 16px #102d2088}
+
+#cityViewport[data-cinematic=playing] .city-action-panel{opacity:.72}#cityViewport[data-cinematic=playing] .city-action-panel::before{content:'Following the player…';display:block;color:#f0d68a;font-weight:700;margin-bottom:5px}
+
+.city-transaction{position:absolute;top:132px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);background:#163625ed;color:#ffe6a6;border:1px solid #c7a85c;border-radius:10px;padding:9px 14px;text-align:center;font-weight:700;pointer-events:none;z-index:10}.city-transaction:empty{display:none}@media(max-width:600px){.city-transaction{top:146px;font-size:12px}}
+
+/* Keep the expanded HUD compact; scrolling preserves access to each control. */
+.city-hud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.city-hud strong{flex:0 0 auto;max-width:190px;white-space:normal}.city-hud button{flex:0 0 auto;white-space:nowrap}@media(max-width:600px){.city-hud strong{max-width:110px;font-size:11px}.city-balances{top:74px}.city-transaction{top:118px}}
+
+#audioSettings{width:min(90vw,360px);border:1px solid #c7a85c;border-radius:12px;padding:20px;background:#f8efd8;color:#183528}#audioSettings::backdrop{background:#102d20bb}#audioSettings label{display:block;margin-top:12px;color:#183528}#audioSettings input{width:100%;min-height:44px}#audioSettings button{min-height:44px;color:#f8efd5;background:linear-gradient(180deg,#286341,#173f2a);border:1px solid #8d6d2e}
+
+#characterChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0}#characterChoices label{display:grid;gap:4px}#characterChoices select{min-height:44px;max-width:100%;color:#183528;background:#fffaf0}#matchResults{width:min(92vw,640px);max-height:85dvh;overflow:auto;border:1px solid #c7a85c;border-radius:12px;padding:18px;background:#f8efd8;color:#183528}#matchResults::backdrop{background:#102d20bb}#matchResults table{border-collapse:collapse;width:100%;font-size:clamp(10px,2.8vw,14px)}#matchResults th,#matchResults td{padding:6px 4px;text-align:left;border-bottom:1px solid #b7c0a3;overflow-wrap:anywhere}#matchResults button{min-height:44px;margin:10px 6px 0 0}#cityResults[hidden],#matchResultsBtn[hidden],#matchRematch[hidden],#matchOnlineNotice[hidden]{display:none!important}
