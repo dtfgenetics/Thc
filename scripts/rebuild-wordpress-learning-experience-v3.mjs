@@ -353,10 +353,10 @@ async function buildHome() {
   const grid = renderDirectoryGrid(registry.directoryPresentation.home, artwork).replace('aria-label="Directory"', 'aria-label="Explore DTF Genetics"');
   const pattern = /<nav class="dtf-directory-grid" aria-label="Explore DTF Genetics">[\s\S]*?<\/nav>/;
   if (!pattern.test(template)) throw new Error('Canonical homepage directory placeholder missing');
-  const headerPattern = /<header class="directory-header">[\s\S]*?<\/header>/;
-  if (!headerPattern.test(template)) throw new Error('Canonical homepage header placeholder missing');
-  const header = renderDirectoryHeader('DTF Seeds', registry.directoryPresentation.header.searchRoute).replace('aria-label="Search directory"', 'class="directory-search" aria-label="Search directory"');
-  return template.replace(pattern, () => grid).replace(headerPattern, () => header).replace('</style>', directoryCSS + directoryHeaderCSS + '.dtf-home-v2 .dtf-directory-tile{flex-direction:column;gap:12px}</style>');
+  // The shared sitewide header already provides search and the menu, so the homepage
+  // no longer renders the "DTF Seeds" directory title strip. Drop it from older sources too.
+  const headerPattern = /<header class="(?:dtf-)?directory-header">[\s\S]*?<\/header>\n?/;
+  return template.replace(pattern, () => grid).replace(headerPattern, '').replace('</style>', directoryCSS + directoryHeaderCSS + '.dtf-home-v2 .dtf-directory-tile{flex-direction:column;gap:12px}</style>');
 }
 
 async function buildLearn() {

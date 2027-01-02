@@ -14,8 +14,10 @@ const renderer = source.slice(start, end);
 // Execute the actual (possibly owner-transformed) function with a real canonical source read.
 const build = new Function('readFile','join','process','loadDirectoryPresentation','renderDirectoryGrid','directoryCSS','renderDirectoryHeader','directoryHeaderCSS',renderer+'\nreturn buildHome();');
 const html = await build(readFile,join,process,loadDirectoryPresentation,renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS);
-assert.match(html,/class="dtf-directory-header"/);
-assert.match(html,/aria-label="Open navigation menu"/);
+// The duplicate "DTF Seeds" title strip (search icon + hamburger) was removed; the shared header owns search and navigation.
+assert.doesNotMatch(html,/class="(?:dtf-)?directory-header"|aria-label="Open navigation menu"|<h1>DTF Seeds<\/h1>/);
+assert.equal((html.match(/<h1\b/g)||[]).length,1,'Homepage must expose exactly one h1');
+assert.match(html,/<h1 class="thc-lab-title" id="thc-lab-title">/);
 assert.equal(await build(readFile,join,process,loadDirectoryPresentation,renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS),html,'Owner output must be deterministic');
 assert.ok(verifyHomeSalesHold(html).ok, 'Owner output must pass the visitor sales-hold contract');
 assert.match(source,/const homeMarkup = await buildHome\(\)/);

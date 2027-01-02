@@ -36,7 +36,8 @@ export function verifyHomeSalesHold(html, attempt = 1) {
   const noPurchases = !links.some(href => /^(?:https?:\/\/[^/]+)?\/(?:shop|product|cart|checkout)(?:\/|\?|$)|[?&]add-to-cart=/i.test(href));
   const noListings = !/(?:release-grid|release-card|dtf-release-card-image|Current releases|Featured genetics)/i.test(section);
   const lab = directory.length === 1 && /THC Lab/.test(directory[0][0]);
-  const search = [...section.matchAll(/<a\b[^>]*>/gi)].some(m => getHtmlAttribute(m[0], 'href') === '/learn/search/' && getHtmlAttribute(m[0], 'aria-label') === 'Search directory');
+  // Search lives in the hero search form (and the shared header); the old directory title-strip search icon was removed.
+  const search = [...section.matchAll(/<form\b[^>]*>/gi)].some(m => getHtmlAttribute(m[0], 'action') === '/learn/search/' && /\bthc-lab-search\b/.test(getHtmlAttribute(m[0], 'class') || ''));
   return {attempt, bytes:html.length, sectionBytes:section.length, routesOk, hold, noPurchases, noListings, lab, search, ok:Boolean(section)&&routesOk&&hold&&noPurchases&&noListings&&lab&&search};
 }
 
