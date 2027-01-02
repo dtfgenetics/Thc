@@ -123,12 +123,8 @@ jobs:
             body="$RUNNER_TEMP/$slug.html"
             curl -4 --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 3               --header 'Cache-Control: no-cache, no-store, max-age=0'               --header 'Pragma: no-cache'               "$WP_SITE_URL/learn/encyclopedia/$slug/?repair_420=${GITHUB_RUN_ID}" -o "$body"
             grep -Fqi -- "$id" "$body"
-            if grep -Fq -- 'data-thc-lesson-layout="encyclopedia-article-v1"' "$body"; then
-              grep -Fq -- 'id="references"' "$body"
-            else
-              grep -Fqi -- 'Educational reference' "$body"
-              grep -Fqi -- 'Terms to know' "$body"
-            fi
+            grep -Fqi -- 'Educational reference' "$body"
+            grep -Fqi -- 'Terms to know' "$body"
           done < "$RUNNER_TEMP/repair-ids.txt"
 
           for hub in plant-structure-anatomy ipm-biosecurity outdoor-greenhouse breeding-conservation measurement-research; do
