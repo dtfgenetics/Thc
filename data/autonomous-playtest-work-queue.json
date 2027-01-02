@@ -10,9 +10,9 @@
     "promotion": "Do not mark a game agent-ready until structured state, legal actions, telemetry/stall detection, executable agent tests, and game-specific release gates all pass."
   },
   "summary": {
-    "totalGames": 31,
+    "totalGames": 32,
     "agentReady": 6,
-    "remaining": 25
+    "remaining": 26
   },
   "nextRecommended": [
     "pheno-hunter",
@@ -258,6 +258,28 @@
       "rank": 11
     },
     {
+      "gameId": "chess-checkers",
+      "title": "Chess & Checkers",
+      "currentProfile": "planned",
+      "nextTarget": "observable",
+      "estimatedEffortScore": 4,
+      "releasePriority": 0,
+      "gameplayProfile": "board-simulation",
+      "rendererProfile": "dom",
+      "networkProfile": "local",
+      "canonicalRepository": "dtfgenetics/Thc",
+      "sourcePaths": [
+        "site/public-route-patch/games/chess-checkers"
+      ],
+      "publicRoute": "/games/chess-checkers/",
+      "verificationCommands": [
+        "node scripts/test-chess-checkers.mjs",
+        "node --check site/public-route-patch/games/chess-checkers/chess-checkers.js"
+      ],
+      "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
+      "rank": 12
+    },
+    {
       "gameId": "high-life",
       "title": "High Life: From Bagseed to Legacy",
       "currentProfile": "planned",
@@ -276,7 +298,7 @@
         "node games/high-life/test/engine.test.mjs && node games/high-life/test/public-runtime.test.mjs && node --check site/public-route-patch/games/high-life/app.js && cmp games/high-life/src/engine.mjs site/public-route-patch/games/high-life/engine.mjs && cmp games/high-life/data/events.json site/public-route-patch/games/high-life/data/events.json"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 12
+      "rank": 13
     },
     {
       "gameId": "spin-the-strain",
@@ -297,7 +319,7 @@
         "node games/spin-the-strain/scripts/validate-data.mjs && node games/spin-the-strain/test/engine.test.mjs && node games/spin-the-strain/test/public-runtime.test.mjs && node --check site/public-route-patch/games/spin-the-strain/app.js && node --check site/public-route-patch/games/spin-the-strain/runtime.mjs && cmp games/spin-the-strain/src/engine.mjs site/public-route-patch/games/spin-the-strain/engine.mjs"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 13
+      "rank": 14
     },
     {
       "gameId": "terpocalypse",
@@ -318,7 +340,7 @@
         "node games/terpocalypse-integration/validate.mjs && node games/terpocalypse/test/public-runtime.test.mjs && node --check site/public-route-patch/games/terpocalypse/main.js && node --check site/public-route-patch/games/terpocalypse/game-data.js && node --check site/public-route-patch/games/terpocalypse/visibility-pause-v1.js"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 14
+      "rank": 15
     },
     {
       "gameId": "thc-rpg",
@@ -343,7 +365,7 @@
         "npm run validate:release"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 15
+      "rank": 16
     },
     {
       "gameId": "seed-ascent",
@@ -368,7 +390,7 @@
         "npm run typecheck"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 16
+      "rank": 17
     },
     {
       "gameId": "weedopolis",
@@ -391,7 +413,7 @@
         "npm run validate && npm run check:preview && npm run build:preview"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 17
+      "rank": 18
     },
     {
       "gameId": "ganjumanji",
@@ -416,7 +438,7 @@
         "npm run validate:release"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 18
+      "rank": 19
     },
     {
       "gameId": "phenoquest",
@@ -439,7 +461,7 @@
         "canonical repo: npm run check (includes self-contained production build)"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 19
+      "rank": 20
     },
     {
       "gameId": "bud-or-bluff",
@@ -460,7 +482,7 @@
         "node games/bud-or-bluff/test/engine.test.mjs && node games/bud-or-bluff/scripts/build-private-deck.mjs && node games/bud-or-bluff/test/keyboard-v1.test.mjs && node games/bud-or-bluff/test/visual-state-v3.test.mjs && node games/bud-or-bluff/test/online-lobby.test.mjs && node games/bud-or-bluff/test/online-lobby-v2.test.mjs"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 20
+      "rank": 21
     },
     {
       "gameId": "high-land",
@@ -481,7 +503,7 @@
         "npm run test:high-land && npm run build:high-land"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 21
+      "rank": 22
     },
     {
       "gameId": "protect-the-plants",
@@ -502,7 +524,7 @@
         "node games/protect-the-plants/test/burn-buds-branding.test.mjs && node games/protect-the-plants/test/burn-buds-gameplay-v3.test.mjs && node games/protect-the-plants/test/api-copy-contract.test.mjs && node games/protect-the-plants/test/runtime-sync-v1.test.mjs && node games/protect-the-plants/test/v2-extras-sync.test.mjs && node games/protect-the-plants/test/native-targeting-source.test.mjs && node games/protect-the-plants/test/gamefeel-v1.test.mjs && php -l site/public-route-patch/games/protect-the-plants/api.php && php -l site/public-route-patch/games/protect-the-plants/presence.php"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 22
+      "rank": 23
     },
     {
       "gameId": "kush-kings",
@@ -526,7 +548,7 @@
         "pnpm live:check"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 23
+      "rank": 24
     },
     {
       "gameId": "stoner-duck-race",
@@ -549,7 +571,7 @@
         "npm run typecheck"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 24
+      "rank": 25
     },
     {
       "gameId": "thc-u-know",
@@ -575,7 +597,7 @@
         "pnpm live:check"
       ],
       "recommendedWork": "Expose a versioned read-only structured state snapshot without hidden answer/card/authority data.",
-      "rank": 25
+      "rank": 26
     }
   ]
 }
