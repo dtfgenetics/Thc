@@ -1,0 +1,83 @@
+{
+  "id": "THC-ENC-421",
+  "number": 421,
+  "title": "CRISPR/Cas Genome Editing in Cannabis sativa",
+  "objective": "Explain the basic mechanism of CRISPR/Cas genome editing, summarize demonstrated applications in Cannabis sativa, and distinguish laboratory proof-of-concept results from commercial or field-ready outcomes.",
+  "terms": [
+    {
+      "term": "CRISPR/Cas",
+      "definition": "Clustered Regularly Interspaced Short Palindromic Repeats and CRISPR-associated proteins; a programmable nuclease system that creates targeted double-strand breaks guided by a short RNA."
+    },
+    {
+      "term": "Guide RNA (gRNA)",
+      "definition": "The RNA molecule that base-pairs with the target DNA sequence and directs the Cas nuclease to the intended site."
+    },
+    {
+      "term": "Off-target editing",
+      "definition": "Unintended cleavage and repair at sites other than the designed target, which can introduce mutations elsewhere in the genome."
+    },
+    {
+      "term": "Regeneration",
+      "definition": "The process of recovering whole plants from edited cells or tissues, a frequent bottleneck in cannabis transformation and editing pipelines."
+    }
+  ],
+  "coreScience": [
+    "CRISPR/Cas systems, most commonly Cas9 or Cas12 variants, use a guide RNA to locate a complementary DNA sequence and introduce a double-strand break. Cellular repair pathways (non-homologous end joining or homology-directed repair) then produce small insertions, deletions, or, when a donor template is supplied, precise sequence changes. In plants this enables targeted modification of specific genes without the random insertion typical of older transgenic methods.",
+    "In Cannabis sativa, published work has demonstrated delivery of CRISPR components via Agrobacterium-mediated transformation, particle bombardment, or transient protoplast systems, followed by recovery of edited plants. Target genes have included those involved in cannabinoid biosynthesis (for example, attempts to modulate THCAS or CBDAS activity), sex determination pathways, and genes related to plant architecture or stress response. Successful editing has been confirmed by sequencing in several laboratory studies, showing that the molecular machinery functions in cannabis cells.",
+    "The major biological constraints are not the CRISPR reagents themselves but the genotype-dependent efficiency of transformation, tissue culture regeneration, and the high heterozygosity of many cannabis populations. Edited events must still be screened for off-target mutations, chimerism, and stable transmission through seed or vegetative generations. Regulatory classification of the resulting plants varies by jurisdiction and depends on whether foreign DNA remains in the final genome."
+  ],
+  "cultivationRelevance": "For cultivators and breeders, genome editing offers a potential route to introduce precise changes—such as altering cannabinoid ratios, improving disease resistance, or modifying flowering time—without the multi-generation crossing and selection required by conventional breeding. However, no CRISPR-edited cannabis cultivars are currently widely available for commercial production. Any future edited material would still require independent evaluation of phenotype, chemotype stability, agronomic performance, and compliance with local regulations before it could be used in a cultivation program.",
+  "measurementAndRecords": "When evaluating claims about edited cannabis material, record the target gene and guide RNA sequence, the delivery method, the evidence of editing (Sanger or NGS sequencing of the target and potential off-target sites), the regeneration protocol and genotype used, the number of independent events recovered, and any phenotypic or chemotypic measurements performed on the edited plants. Distinguish molecular confirmation of editing from demonstration of a stable, heritable, agronomically useful trait.",
+  "misconceptions": [
+    {
+      "claim": "CRISPR editing instantly produces a commercial strain with any desired trait.",
+      "correction": "Editing creates a genetic change in cells; recovering a stable, non-chimeric plant, confirming the trait, and validating performance under cultivation conditions still require substantial additional work."
+    },
+    {
+      "claim": "All CRISPR-edited plants are transgenic GMOs.",
+      "correction": "Many CRISPR approaches can produce edits without residual foreign DNA. Regulatory treatment depends on the jurisdiction and the specific method used, not on the tool name alone."
+    },
+    {
+      "claim": "Editing a single gene will reliably change cannabinoid content in every genotype.",
+      "correction": "Cannabinoid profiles are influenced by multiple genes, regulatory networks, and environment. Editing one locus may have limited or genotype-dependent effects."
+    }
+  ],
+  "evidenceLimits": "Most published CRISPR work in cannabis consists of laboratory proof-of-concept studies demonstrating editing efficiency and regeneration of a limited number of events. Field performance data, multi-generation stability data, and independent replication across diverse genotypes remain limited. Results obtained in one cultivar or tissue-culture system do not automatically transfer to others.",
+  "crossLinks": {
+    "relatedLessonIds": ["THC-ENC-141", "THC-ENC-221", "THC-ENC-381"],
+    "glossaryTerms": ["genotype", "phenotype", "transformation", "tissue culture"]
+  },
+  "evidence": [
+    {
+      "sourceId": "review-crispr-cannabis",
+      "citation": "Multiple peer-reviewed reports (2020–2026) demonstrating CRISPR-mediated editing and plant regeneration in Cannabis sativa.",
+      "sourceType": "primary-and-review literature",
+      "claimSupport": "Mechanism functionality and laboratory feasibility",
+      "applicabilityLimits": "Genotype- and protocol-specific; limited agronomic validation"
+    }
+  ],
+  "visuals": [],
+  "revision": {
+    "createdAt": "2027-01-01",
+    "lastEvidenceReview": null,
+    "changeSummary": "Initial draft for THC-ENC-421 extension.",
+    "approved": false,
+    "deployed": false,
+    "live": false
+  },
+  "assessment": {
+    "knowledgeCheck": [
+      {
+        "question": "What is the primary molecular action of a CRISPR/Cas system in genome editing?",
+        "options": [
+          "Random insertion of foreign DNA",
+          "Targeted double-strand break guided by RNA",
+          "Permanent deletion of entire chromosomes",
+          "Direct conversion of DNA to RNA"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  "status": "draft"
+}
