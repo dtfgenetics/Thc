@@ -5,8 +5,8 @@
 ## Preflight: existing implementation, not greenfield
 
 - Source-managed community page: `site/wordpress/pages/community.html`; currently contains THC-first Discord CTAs, GrowLens, Grow Doc, games, and learning paths.
-- Official invite documented in `README.md`, `docs/THC_DISCORD_FREE_DISTRIBUTION.md`, and `docs/THC_SOCIAL_CONTENT_FUNNEL.md`: `https://discord.gg/ZzYTUWKKW` (**documented; reconfirm in Discord UI before promotions**).
-- **Invite conflict to resolve:** `scripts/build-public-learning-center.mjs` references `https://discord.gg/xJbUeHFPMt`. Verify both in Discord admin, identify ownership/expiry, then consolidate canonical source; do not replace blindly.
+- Official invite documented in `README.md`, `docs/THC_DISCORD_FREE_DISTRIBUTION.md`, and `docs/THC_SOCIAL_CONTENT_FUNNEL.md`: `https://discord.gg/xJbUeHFPMt` (**documented; reconfirm in Discord UI before promotions**).
+- **Invite conflict resolved 2027-01-01:** Discord reported the previously documented invite as expired; `https://discord.gg/xJbUeHFPMt` resolves to the Teaching-Healthy-Cultivation-THC server with no expiry and is now the single canonical invite.
 - `docs/THC_SOCIAL_CONTENT_FUNNEL.md` reports a previously prepared Facebook queue; **pending is not published**. Inspect current Metricool state before adding posts.
 - This repository alone cannot establish Discord channel/role permissions, member count, active user counts, invite uses, or actual join conversions.
 

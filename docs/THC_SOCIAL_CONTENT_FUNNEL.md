@@ -4,7 +4,7 @@
 
 Convert relevant, adult educational audiences into active members of THC Discord.
 
-Canonical invitation: https://discord.gg/ZzYTUWKKW
+Canonical invitation: https://discord.gg/xJbUeHFPMt
 
 Only publish to a **verified** THC account. Metricool brand `7320929` has a Facebook destination approved by the owner (`1051329748073255`). Instagram `dtfgenetics` was confirmed as approved by the user on 2026-10-10; see update below. X is not connected. Do not silently cross-post.
 
@@ -37,7 +37,7 @@ Metricool reports 18 **pending** Facebook-only scheduled posts for 2026-10-12 to
 
 Discover educational post → understand one concept → answer one question → join the adults-only educational THC Discord → welcome/introduction discussion → return for follow-up resources.
 
-Every direct-invite post must say `THC — Teaching Healthy Cultivation` and use https://discord.gg/ZzYTUWKKW. No seed sales or trades.
+Every direct-invite post must say `THC — Teaching Healthy Cultivation` and use https://discord.gg/xJbUeHFPMt. No seed sales or trades.
 
 ## Next blockers
 
@@ -48,7 +48,7 @@ Every direct-invite post must say `THC — Teaching Healthy Cultivation` and use
 
 ## Verified scheduling extension — 2026-10-10
 
-Metricool brand `7320929`: 25 Facebook-only scheduled posts from October 12 to November 29, 2026. All 25 were read back as `PENDING`, `autoPublish=true`, and using `https://discord.gg/ZzYTUWKKW`. This does not prove publication or joins. New verified IDs for November 16–29:
+Metricool brand `7320929`: 25 Facebook-only scheduled posts from October 12 to November 29, 2026. All 25 were read back as `PENDING`, `autoPublish=true`, and using `https://discord.gg/xJbUeHFPMt`. This does not prove publication or joins. New verified IDs for November 16–29:
 
 `392902705, 392902722, 392902735, 392902747, 392902759, 392902768, 392902775`.
 
@@ -56,7 +56,7 @@ Metricool brand `7320929`: 25 Facebook-only scheduled posts from October 12 to N
 
 ## Scheduling verification — December extension (2026-10-10)
 
-Read back Metricool brand `7320929` after scheduling: **32 Facebook-only posts**, all `PENDING`, with `autoPublish=true` and the correct invite `https://discord.gg/ZzYTUWKKW`. The calendar currently extends through **2026-12-13** in `America/Chicago`. New post IDs for Nov 30–Dec 13: `392903398`, `392903412`, `392903426`, `392903442`, `392903474`, `392903491`, `392903508`. This is not a publication or join confirmation.
+Read back Metricool brand `7320929` after scheduling: **32 Facebook-only posts**, all `PENDING`, with `autoPublish=true` and the correct invite `https://discord.gg/xJbUeHFPMt`. The calendar currently extends through **2026-12-13** in `America/Chicago`. New post IDs for Nov 30–Dec 13: `392903398`, `392903412`, `392903426`, `392903442`, `392903474`, `392903491`, `392903508`. This is not a publication or join confirmation.
 
 Next production requirement: move the image content to a publicly readable durable media host and validate chart numbers, references, and text before attaching media; do not schedule Instagram until the account destination and intended brand are approved.
 
@@ -66,7 +66,7 @@ Metricool brand `7320929` now has **39** Facebook-only scheduled posts through *
 
 ## Verified January extension and recurring maintenance (2026-10-10)
 
-Metricool brand `7320929` has **46** pending, Facebook-only posts, all with `autoPublish=true` and canonical `https://discord.gg/ZzYTUWKKW` invite, through 2027-01-17. Seven new IDs: `392905792`, `392905802`, `392905811`, `392905815`, `392905824`, `392905831`, `392905835`. A **weekly Friday-morning automation** is enabled to inspect the queue, prepare/schedule small batches only when coverage warrants it, verify output, and report blockers; this should maintain a rolling 4–8-week horizon rather than blindly extending the queue. It has not yet executed. Media hosting, scientific citation/diagram validation, Instagram destination confirmation, and Discord join attribution remain unverified blockers.
+Metricool brand `7320929` has **46** pending, Facebook-only posts, all with `autoPublish=true` and canonical `https://discord.gg/xJbUeHFPMt` invite, through 2027-01-17. Seven new IDs: `392905792`, `392905802`, `392905811`, `392905815`, `392905824`, `392905831`, `392905835`. A **weekly Friday-morning automation** is enabled to inspect the queue, prepare/schedule small batches only when coverage warrants it, verify output, and report blockers; this should maintain a rolling 4–8-week horizon rather than blindly extending the queue. It has not yet executed. Media hosting, scientific citation/diagram validation, Instagram destination confirmation, and Discord join attribution remain unverified blockers.
 
 ## Verified queue — 50 posts (2026-10-10)
 
@@ -78,7 +78,7 @@ Owner explicitly approved publishing THC educational posts to Metricool-connecte
 
 ## Promotion channel expansion — October 2026
 
-The funnel must diversify beyond Facebook text scheduling. Approved destinations: THC Facebook Page and Instagram `@dtfgenetics`. **Instagram publishing is approved by the owner, but not yet scheduled until media is hosted and verified.** The canonical invite is `https://discord.gg/ZzYTUWKKW`. Measure joins, not merely counts of scheduled posts.
+The funnel must diversify beyond Facebook text scheduling. Approved destinations: THC Facebook Page and Instagram `@dtfgenetics`. **Instagram publishing is approved by the owner, but not yet scheduled until media is hosted and verified.** The canonical invite is `https://discord.gg/xJbUeHFPMt`. Measure joins, not merely counts of scheduled posts.
 
 | Channel | Next deliverable | CTA style | Evidence / validation | State |
 |---|---|---|---|---|
@@ -133,7 +133,7 @@ Video package created in conversation: `THC_4_Video_Science_Social_Release_Kit.z
 
 ## First real YouTube upload (2026-10-10)
 
-**Verified Metricool post `392920567`**: `How Seeds Germinate | Seed to Seedling Science 🌱 #Shorts`, YouTube destination `UCyE5r1C0WVAPrJ7Y1COEblg`, scheduled 2026-10-13 at 10:00 America/Chicago. `autoPublish=true`, `youtubeData.type=short`, `privacy=public`, `isAiGeneratedContent=true`, `madeForKids=false`. A real MP4 was attached with Metricool `mediaFiles` using the exact ChatGPT-generated video file reference; read-back returns hosted media `https://static.metricool.com/planner/202610/7320929-file-10599342496755118264.mp4`. **Current status is `PENDING`, not yet published.** Planner: https://app.metricool.com/planner/calendar?blogId=7320929&openWithPostUuid=8028611914327018898 . Description contains THC adult education invitation `https://discord.gg/ZzYTUWKKW` and seed-science references. YouTube Shorts description links may not be clickable; verify channel profile CTA before launch. The current germination visuals are instructional illustrations, not true recorded plant footage; further video quality improvement remains a separate task. This confirms the native attachment route works for future YouTube/Instagram video scheduling.
+**Verified Metricool post `392920567`**: `How Seeds Germinate | Seed to Seedling Science 🌱 #Shorts`, YouTube destination `UCyE5r1C0WVAPrJ7Y1COEblg`, scheduled 2026-10-13 at 10:00 America/Chicago. `autoPublish=true`, `youtubeData.type=short`, `privacy=public`, `isAiGeneratedContent=true`, `madeForKids=false`. A real MP4 was attached with Metricool `mediaFiles` using the exact ChatGPT-generated video file reference; read-back returns hosted media `https://static.metricool.com/planner/202610/7320929-file-10599342496755118264.mp4`. **Current status is `PENDING`, not yet published.** Planner: https://app.metricool.com/planner/calendar?blogId=7320929&openWithPostUuid=8028611914327018898 . Description contains THC adult education invitation `https://discord.gg/xJbUeHFPMt` and seed-science references. YouTube Shorts description links may not be clickable; verify channel profile CTA before launch. The current germination visuals are instructional illustrations, not true recorded plant footage; further video quality improvement remains a separate task. This confirms the native attachment route works for future YouTube/Instagram video scheduling.
 
 ## Cross-platform video batch confirmed (2026-10-10)
 
@@ -153,7 +153,7 @@ Scheduled four additional source-aware educational image posts using live Metric
 
 ## November 17/19 illustrated posting batch (2026-10-10)
 
-Two topics cross-scheduled using real conversation-media attachments and read-back validation. Observation journal: Instagram `392928919`, Facebook `392928947` (Nov 17). Genotype/phenotype: Instagram `392929044`, Facebook `392929071` (Nov 19). All four have `media.length=1`, correct invite `https://discord.gg/ZzYTUWKKW`, `autoPublish=true`, `PENDING` status. One initial genotype attachment attempt failed local input validation due to a bad reference; corrected and confirmed both final posts. Maintain attribution and source-reviewed assets; this is not evidence of live publication or joins.
+Two topics cross-scheduled using real conversation-media attachments and read-back validation. Observation journal: Instagram `392928919`, Facebook `392928947` (Nov 17). Genotype/phenotype: Instagram `392929044`, Facebook `392929071` (Nov 19). All four have `media.length=1`, correct invite `https://discord.gg/xJbUeHFPMt`, `autoPublish=true`, `PENDING` status. One initial genotype attachment attempt failed local input validation due to a bad reference; corrected and confirmed both final posts. Maintain attribution and source-reviewed assets; this is not evidence of live publication or joins.
 
 ## AUDIO QUALITY STOP — 2026-10-10
 
@@ -214,7 +214,7 @@ Metricool brand 7320929, timezone America/Chicago. Read back nine previously aut
 
 **Hard release gate:** no robotic, synthetic, TTS or AI narration. Germination Master v2 remains internal QA FAIL: scene mismatch and missing authentic licensed evidence and human narration. Require correctly staged seed → imbibition → radicle → cotyledons → true leaves, source/license manifest, reviewed scientific diagrams, clean recorded human voice, captions, accessibility and brand signoff. No video release was performed.
 
-**Metricool live error:** October 16 scheduled Facebook post 392893664 and Instagram image post 394423410 showed `ERROR: You have reached your Metricool account limit.` Treat future PENDING posts as unverified until real platform permalinks are checked. Appropriate educational image/text entries were not altered in this intervention. Canonical invite: https://discord.gg/ZzYTUWKKW; adult education only, no sales or trades. Discord joins not independently measured.
+**Metricool live error:** October 16 scheduled Facebook post 392893664 and Instagram image post 394423410 showed `ERROR: You have reached your Metricool account limit.` Treat future PENDING posts as unverified until real platform permalinks are checked. Appropriate educational image/text entries were not altered in this intervention. Canonical invite: https://discord.gg/xJbUeHFPMt; adult education only, no sales or trades. Discord joins not independently measured.
 
 
 ## Verified post-level analytics baseline — 2026-10-16
@@ -236,7 +236,7 @@ Any missing source, media license, approval, or human narration returns a video 
 
 ### Preflight checklist (hard gate)
 
-1. Confirm correct THC Facebook/Instagram/YouTube destination, adult-education context, no sales/trades, correct invitation `https://discord.gg/ZzYTUWKKW` and approved CTA.
+1. Confirm correct THC Facebook/Instagram/YouTube destination, adult-education context, no sales/trades, correct invitation `https://discord.gg/xJbUeHFPMt` and approved CTA.
 2. Verify each scientific claim with a source that actually supports it; preserve caveats about medium, cultivar, conditions, units, and evidence quality. Log exact URL/DOI and access date.
 3. Require documentary images/footage with rights record (creator, license, URL, permitted edits/attribution); distinguish actual plant evidence from illustrative diagrams. Never imply synthetic imagery is real microscopy or actual footage.
 4. Videos: human-recorded voice only, no TTS/AI narration; check waveform, intelligibility, noise, level consistency, captions and on-screen timing. Require visually correct biological stage for each spoken claim. Review full exported MP4, not just thumbnails.

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import {spawnSync} from 'node:child_process';
 import {performance} from 'node:perf_hooks';
+import {writeFileSync} from 'node:fs';
 
 const argv=process.argv.slice(2);
 const filesIndex=argv.indexOf('--files');
@@ -14,7 +15,9 @@ if(argv.includes('--full')) plannerArgs.push('--full');
 const planned=spawnSync(process.execPath,plannerArgs,{encoding:'utf8'});
 if(planned.status!==0){process.stderr.write(planned.stderr||String(planned.error||planned.signal||'Planner failed'));process.exit(planned.status??1)}
 const plan=JSON.parse(planned.stdout);
-console.log(JSON.stringify(plan,null,2));
+// Flush the entire plan synchronously before exiting: piped stdout can truncate
+// asynchronous console output on large change sets.
+writeFileSync(1,JSON.stringify(plan,null,2)+'\n');
 if(!argv.includes('--execute')) process.exit(0);
 
 // Diagnostic mode collects failures within a stage; normal CI stays fail-fast.
