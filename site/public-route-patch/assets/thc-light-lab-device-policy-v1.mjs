@@ -69,44 +69,111 @@ export function reportDeviceObservation(doc,id,state){
  const EventType=doc.defaultView?.CustomEvent??CustomEvent;
  doc.dispatchEvent(new EventType(EVENT,{detail:{id,state}}));
 }
-// This disclosure reads API availability and existing quality events. It does
-// not start sensors, ask permission, initiate pairing, or produce a number.
+// A single explicit user action starts an existing measurement source.
+// Availability is merely a candidate; only a fresh screened signal confirms
+// the ambient handshake. Never infer spectrum, diffuser or reference identity.
+export function quickConnectRoute(availability){
+ return availability['hardware-lux']===true?'hardware-lux':
+  availability['external-ble']===true?'external-ble':'manual';
+}
 export function mountWebDeviceAssessment(doc=document,env=globalThis){
  const root=doc.getElementById('lightLabDeviceCheck');
  if(!root)return;
  const list=doc.getElementById('lightLabDeviceRoutes'),next=doc.getElementById('lightLabDeviceNext');
  const action=doc.getElementById('lightLabDeviceAction');
  const assessment=createWebDeviceAssessment(env);
- let recommended='manual';
+ const quick=doc.getElementById('lightLabQuickConnect'),connect=doc.getElementById('lightLabConnect');
+ const status=doc.getElementById('lightLabConnectStatus'),calibrate=doc.getElementById('lightLabCalibrationLink');
+ let recommended='manual',phoneRequested=false,wizardOpened=false;
+ const element=id=>doc.getElementById(id);
+ function pickPhone(){
+  element('phoneOptions').open=true;
+  const source=element('phoneLightSource');
+  if(source.value!=='sensor'){
+   source.value='sensor';
+   source.dispatchEvent(new env.Event('change',{bubbles:true}));
+  }
+ }
+ function renderQuick(plan){
+  if(!quick||!connect||!status||!calibrate)return;
+  const phone=plan.routes.find(r=>r.id==='hardware-lux');
+  const state=phone.state;
+  const running=element('stopPhoneLux')?.disabled===false;
+  const label=running?'Disconnect phone sensor':'Connect & calibrate';
+  if(connect.textContent!==label)connect.textContent=label;
+  calibrate.hidden=!(running&&state==='screened');
+  let message='Automatically find an available phone sensor or compatible Bluetooth meter.';
+  if(phoneRequested||running){
+   if(state==='screened'&&running){
+    message='Phone signal detected. Reference calibration requires a calibrated quantum meter and the same setup.';
+    if(phoneRequested&&!wizardOpened){
+     wizardOpened=true;
+     element('luxCalibrationWizard').open=true;
+    }
+   }else if(state==='failed')message='Phone sensor unavailable or permission denied. Retry or use another measurement option.';
+   else if(state==='stopped'&&!running)message='Phone sensor disconnected. Reconnect for a fresh reading.';
+   else if(state==='unstable'||state==='stale')message='Waiting for a fresh, stable light signal. Uncover the sensor and hold still.';
+   else message='Connecting to phone sensor and checking signal…';
+  }else if(quickConnectRoute(inspectWebCapabilities(env))==='manual'){
+   message='No compatible automatic sensor detected. Enter a meter reading below.';
+  }
+  // Do not repeatedly announce identical status on every sensor event.
+  if(status.textContent!==message)status.textContent=message;
+ }
  function render(){
   const plan=assessment.report();
   recommended=plan.recommendedRoute;
-  list.replaceChildren(...plan.routes.map(r=>{
-   const li=doc.createElement('li');li.dataset.route=r.id;li.dataset.state=r.state;
-   li.textContent=r.label+': '+r.status+' — '+r.scope;return li;
-  }));
-  next.textContent='Suggested next step: '+plan.routes.find(r=>r.id===recommended).label+'.';
+  if(root.open||!list.children.length){
+   list.replaceChildren(...plan.routes.map(r=>{
+    const li=doc.createElement('li');li.dataset.route=r.id;li.dataset.state=r.state;
+    li.textContent=r.label+': '+r.status+' — '+r.scope;return li;
+   }));
+   next.textContent='Suggested next step: '+plan.routes.find(r=>r.id===recommended).label+'.';
+  }
+  renderQuick(plan);
  }
- doc.addEventListener(EVENT,e=>{assessment.observe(e.detail?.id,e.detail?.state);if(root.open)render()});
+ doc.addEventListener(EVENT,e=>{assessment.observe(e.detail?.id,e.detail?.state);render()});
  root.addEventListener('toggle',()=>{if(root.open)render()});
- doc.getElementById('lightLabDeviceRefresh').addEventListener('click',render);
+ element('lightLabDeviceRefresh').addEventListener('click',render);
  action.addEventListener('click',()=>{
   const route=recommended;
   if(route==='hardware-lux'||route==='camera-diagnostic'){
-   doc.getElementById('phoneOptions').open=true;
-   if(route==='camera-diagnostic')doc.getElementById('phoneCameraDiagnostics').open=true;
-   else {
-    const source=doc.getElementById('phoneLightSource');
-    if(source&&source.value!=='sensor'){source.value='sensor';source.dispatchEvent(new Event('change',{bubbles:true}));}
-   }
+   element('phoneOptions').open=true;
+   if(route==='camera-diagnostic')element('phoneCameraDiagnostics').open=true;
+   else pickPhone();
   }
-  const target=doc.getElementById({'hardware-lux':'startPhoneLux','camera-diagnostic':'startPhoneCamera',
+  const target=element({'hardware-lux':'startPhoneLux','camera-diagnostic':'startPhoneCamera',
    'external-ble':'externalMeterPanel',manual:'ppfd'}[route]);
-  // Use existing page navigation for sections located in another view.
   const link=doc.querySelector('a[href="#'+(route==='external-ble'?'externalMeterPanel':route==='manual'?'ppfd':'phone-light-meter')+'"]');
   if(link)link.click();
   target?.scrollIntoView({block:'center'});target?.focus();
  });
- env.setInterval(()=>{if(root.open&&!doc.hidden)render()},1000);
+ if(quick&&connect&&status&&calibrate){
+  quick.hidden=false;
+  connect.addEventListener('click',()=>{
+   if(element('stopPhoneLux')?.disabled===false){
+    element('stopPhoneLux').click();render();return;
+   }
+   const route=quickConnectRoute(inspectWebCapabilities(env));
+   if(route==='hardware-lux'){
+    phoneRequested=true;wizardOpened=false;
+    pickPhone();
+    element('startPhoneLux').click();
+    render();
+   }else if(route==='external-ble'){
+    phoneRequested=false;
+    // Preserve the browser's user gesture for its Bluetooth chooser.
+    // Open the existing instrument disclosure and navigate, then invoke the
+    // same connection handler synchronously (no extra permission prompts).
+    element('instrumentsOptions').open=true;
+    env.location.hash='#externalMeterPanel';
+    element('externalMeterPanel').querySelector('[data-ble-connect]').click();
+   }else{
+    phoneRequested=false;render();
+    element('ppfd').focus();
+   }
+  });
+ }
+ env.setInterval(()=>{if(!doc.hidden)render()},1000);
  render();
 }

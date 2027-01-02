@@ -1,4 +1,7 @@
 /* Light Lab application shell. Scoped to avoid changes to other tool routes. */
+/* Route and disclosure navigation should settle immediately: shared smooth
+   scrolling can move the target under a user's second tap. */
+html{scroll-behavior:auto}
 .lightlab-app .topin{min-height:54px;gap:8px;padding-block:8px;align-items:center}
 .lightlab-app .top .nav a{font-size:.88rem;padding:6px 9px}
 .lightlab-app .lightlab-heading{padding:18px 0 12px;background:#0d2017}
@@ -13,6 +16,12 @@
 .lightlab-view{min-width:0}
 .lightlab-view[hidden]{display:none!important}
 .lightlab-view-title{font-size:1.35rem;line-height:1.25;margin:0 0 10px;letter-spacing:-.015em}
+#lightLabQuickConnect[hidden],#lightLabCalibrationLink[hidden]{display:none!important}
+#lightLabQuickConnect{margin:0 0 10px}
+#lightLabConnect{width:100%}
+#lightLabConnectStatus{margin:8px 0 0}
+#lightLabCalibrationLink:not([hidden]){display:inline-flex;align-items:center;margin-top:8px;text-decoration:none}
+#lightLabOtherSources .lightlab-source-links{padding:10px;margin:0}
 .lightlab-source-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .lightlab-source-links .toolbtn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;text-align:center;text-decoration:none;white-space:normal}
 .lightlab-app .workspace,.lightlab-app .mapper{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 0 12px}
